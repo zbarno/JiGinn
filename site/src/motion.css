@@ -33,7 +33,7 @@
 }
 @media (max-width: 430px) {
   .header-actions { gap: 5px }
-  .header-actions .button.small .download { display: none }
+  .header-actions .button.small .icon { display: none }
 }
 @media (max-width: 360px) {
   .header-actions .button.small { padding-inline: 9px; font-size: 13px }

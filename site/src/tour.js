@@ -4,7 +4,7 @@ const steps = [
   {
     name: 'Plan', image: 'plan',
     alt: 'The Plan tab lists a single file and the required content check. Approval is pending.',
-    copy: 'Write a short line to a text file with exactly one trailing newline. JiGinn shows the file, the assumption, and the check for approval.',
+    copy: 'Ask for a one-line file ending in exactly one newline. In the Plan tab, review the proposed file and check before approving the plan.',
   },
   {
     name: 'Review', image: 'review',
@@ -18,7 +18,7 @@ const steps = [
   },
   {
     name: 'Repair', image: 'repair',
-    alt: 'The activity pane shows a second attempt. Revision three is selected and the check count reads one of one.',
+    alt: 'The activity pane shows a second attempt. Revision three is selected as the reviewed repair runs.',
     copy: 'A scripted review finding triggers a repair even after a passing check. JiGinn reviews the next revision before it runs again.',
   },
   {

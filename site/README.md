@@ -32,7 +32,7 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 ## Release and benchmark data
 
-Edit [src/publication.js](src/publication.js) independently of the layout. Both exports start at `null`. A missing release shows GitHub notification instructions and the downloadable [starter spec](public/reading-list.md). A missing report shows the measurement method and pending status.
+Edit [src/publication.js](src/publication.js) independently of the layout. Both exports start at `null`. A missing release shows **Release info**, GitHub notification instructions and the downloadable [starter spec](public/reading-list.md). A public release switches all three buttons to **Get JiGinn**. With no report, the site explains the method and why the comparison is paused. Update the status in [index.html](index.html) and its browser test if the comparison resumes before a report is public.
 
 | Export | Fields to provide |
 | --- | --- |

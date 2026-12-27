@@ -46,6 +46,11 @@ export function initConnections() {
 
 export function initDistribution(release) {
   if (!release) return
+  for (const button of document.querySelectorAll('[data-open="get"]')) {
+    button.querySelector('span').textContent = 'Get JiGinn'
+    button.querySelector('svg').classList.add('download')
+    button.querySelector('use').setAttribute('href', '/icons/ui.svg#download')
+  }
   const box = document.querySelector('#distribution')
   const link = box.querySelector('a')
   box.querySelector('p').textContent = release.version + ' · ' + release.platform

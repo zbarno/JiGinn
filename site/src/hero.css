@@ -199,7 +199,7 @@ a.wordmark { gap: 0; font-size: 32px; font-weight: 800; letter-spacing: -.068em;
 }
 @media (max-width: 385px) {
   .actions { gap: 9px }
-  .actions .button { padding-inline: 12px; font-size: 15px; gap: 8px }
+  .actions .button { padding-inline: 10px; font-size: 15px; gap: 8px }
   .hero .eyebrow { font-size: 10px }
   .logos button { font-size: 16px }
   .bar .wordmark { font-size: 24px }

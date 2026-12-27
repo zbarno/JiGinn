@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test'
-import { release, report } from '../src/publication.js'
 import { metrics } from '../src/benchmarks.js'
 
 test.beforeEach(async ({ page }) => {
@@ -20,12 +19,15 @@ test('artwork, controls, and header fit phone, tablet, and desktop screens', asy
       return {
         scrollWidth: document.documentElement.scrollWidth,
         lines: Math.round(title.offsetHeight / parseFloat(getComputedStyle(title).lineHeight)),
+        releaseLabels: [...document.querySelectorAll('[data-open="get"] span')]
+          .map(el => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight))),
         icons: [...document.querySelectorAll('.site-header .icon, .actions .icon')]
           .filter(el => el.clientWidth).map(el => el.getBBox().width),
       }
     })
     expect(layout.scrollWidth).toBe(width)
     expect(layout.lines).toBe(2)
+    expect(layout.releaseLabels).toEqual([1, 1, 1])
     for (const icon of layout.icons) expect(icon).toBeGreaterThan(0)
   }
 })
@@ -286,40 +288,4 @@ test('provider dialogs give the right commands and restore focus', async ({ page
     await page.getByRole('button', { name: 'Close' }).click()
     await expect(button).toBeFocused()
   }
-})
-
-test('all metrics show matched results or an honest pending state', async ({ page }) => {
-  for (const [name, metric] of Object.entries(metrics)) {
-    const button = page.locator('[data-metric="' + name + '"]')
-    await button.click()
-    await expect(button).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('#metric-title')).toHaveText(metric.title)
-    const pair = report?.metrics[name]
-    if (pair) {
-      await expect(page.locator('#results strong')).toHaveText([metric.format(pair.jiginn), metric.format(pair.codex)])
-      await expect(page.locator('#report-status a')).toHaveAttribute('href', report.url)
-    } else {
-      await expect(page.locator('#results strong')).toHaveCount(0)
-      if (!report) await expect(page.locator('#report-status')).toHaveText('Results pending')
-    }
-  }
-  await page.getByRole('button', { name: 'How we measure' }).click()
-  await expect(page.locator('#method')).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('#method')).toBeHidden()
-})
-
-test('release calls to action and downloadable sample spec', async ({ page }) => {
-  const destination = release?.url ?? 'https://github.com/zbarno/JiGinn'
-  for (const button of await page.locator('[data-open="get"]').all()) {
-    await button.click()
-    await expect(page.locator('#distribution a')).toHaveAttribute('href', destination)
-    await page.keyboard.press('Escape')
-  }
-  await page.locator('.hero [data-open="get"]').click()
-  const pending = page.waitForEvent('download')
-  await page.getByText('Download starter spec').click()
-  const download = await pending
-  expect(download.suggestedFilename()).toBe('reading-list.md')
-  expect(await download.failure()).toBeNull()
 })

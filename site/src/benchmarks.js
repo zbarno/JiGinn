@@ -3,13 +3,13 @@ import { animateChange } from './motion.js'
 export const metrics = {
   quality: {
     title: 'How well does it work?',
-    detail: 'An independent reviewer grades each delivered project against the same 500-point rubric without seeing which harness built it.',
+    detail: 'An independent reviewer scores each qualifying delivery on a 500-point rubric without seeing which harness built it.',
     max: 500,
     format: n => n + ' / 500',
   },
   delivery: {
     title: 'Did it finish the job?',
-    detail: 'The delivery rate counts assignments that produced a reviewed result in the project folder. A blocked run counts as unfinished, even if some tests passed.',
+    detail: 'Delivery rate is the share of started assignments that put reviewed changes in the project folder. A delivered project can still have defects.',
     max: 100,
     format: n => n + '%',
   },

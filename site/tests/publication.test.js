@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { metrics, comparisonRows } from '../src/benchmarks.js'
 import { release, report } from '../src/publication.js'
 
@@ -10,14 +11,22 @@ function nonempty(value) {
 
 function publicUrl(value) {
   nonempty(value)
-  assert.equal(new URL(value).protocol, 'https:')
+  const url = new URL(value)
+  assert.equal(url.protocol, 'https:')
+  assert.ok(!url.username && !url.password, 'Public URLs must omit credentials')
 }
 
 test('a published Linux build needs an explicit version, platform and URL', () => {
   if (release === null) return
   nonempty(release.version)
   nonempty(release.platform)
+  assert.match(release.platform, /\bLinux\b/i)
   publicUrl(release.url)
+})
+
+test('the initial quality description agrees with the interactive metric', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  assert.ok(html.includes('<p id="metric-detail">' + metrics.quality.detail + '</p>'))
 })
 
 test('a public report needs a citation and matched, in-range measurements', () => {
@@ -37,6 +46,7 @@ test('a public report needs a citation and matched, in-range measurements', () =
 
 test('missing pairs produce no chart and measured zeros stay visible', () => {
   assert.deepEqual(comparisonRows('quality', null), [])
+  for (const key of Object.keys(metrics)) assert.deepEqual(comparisonRows(key, undefined), [])
   const zeroes = comparisonRows('cost', { jiginn: 0, codex: 0 })
   assert.deepEqual(zeroes.map(row => row.percentage), [0, 0])
   assert.equal(zeroes[1].text, '$0')
