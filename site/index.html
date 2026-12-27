@@ -243,7 +243,8 @@
           </details>
           <details>
             <summary>Can JiGinn keep part of a rejected draft?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Suppose a reviewer finds one faulty test in a proposed change to four files. The experimental Jig can ask for just the test correction. It checks the original file versions, keeps the other proposed edits, and sends all four files back for review before anything runs. We verified this workflow locally with scripted replies.</p>
+            <p>Yes. Suppose an edit refers to a line that doesn’t exist in the original file. When that’s the only mismatch, the experimental Jig can show the model that file with numbered lines and ask it to correct just that file. It checks that the other proposed files stay byte-for-byte identical.</p>
+            <p>A reviewer can also flag one faulty test in a four-file draft. The Jig can request just the test correction and send all four files back for review before anything runs. We tested this review step locally with scripted replies.</p>
           </details>
           <details>
             <summary>What if a reviewer is wrong?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
