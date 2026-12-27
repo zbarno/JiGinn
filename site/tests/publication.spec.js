@@ -85,6 +85,16 @@ test('the FAQ distinguishes ordinary repair from an optional review check', asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
+test('the draft FAQ keeps review and execution separate', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  const answer = page.locator('details').filter({ hasText: 'part of a rejected draft' })
+  await answer.locator('summary').press('Enter')
+  await expect(answer.locator('p')).toBeVisible()
+  await expect(answer).toContainText('back for review before anything runs')
+  await expect(answer).toContainText('scripted replies')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
 test('the planning FAQ explains which files the model can see', async ({ page }) => {
   await page.locator('summary').filter({ hasText: 'during planning' }).press('Enter')
   const answer = page.locator('details[open]')

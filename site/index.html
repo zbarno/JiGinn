@@ -224,6 +224,10 @@
             <p>Yes. A test might check a calculation and miss how someone uses it through a command or screen. In autonomous runs, a separate review can flag gaps before delivery. The experimental Jig points that review toward parts of your spec with the least direct evidence.</p>
           </details>
           <details>
+            <summary>Can JiGinn keep part of a rejected draft?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>Suppose a reviewer finds one faulty test in a proposed change to four files. The experimental Jig can ask for just the test correction. It checks the original file versions, keeps the other proposed edits, and sends all four files back for review before anything runs. We verified this workflow locally with scripted replies.</p>
+          </details>
+          <details>
             <summary>What if a reviewer is wrong?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Suppose a reviewer says <code>parse("")</code> raises the wrong error. If you opt into the experimental Jig, it can offer to test that call on an isolated copy. You can approve or skip the test. If the evidence contradicts the reviewer, the Jig can request fresh checks on unchanged code. Independent review can still block delivery. We tested this flow locally with scripted model replies.</p>
           </details>
