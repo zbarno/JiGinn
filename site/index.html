@@ -198,11 +198,22 @@
           </details>
           <details>
             <summary>Which files can the model see during planning?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>JiGinn shares a file list and a limited selection of common source and project files. Some files appear by name only. Naming a file in your spec can give it priority if it’s eligible. This grants no extra access. Keep credentials and unrelated private files outside the project.</p>
+            <p>The model sees a file list and selected file contents. Some files appear by name only. Mentioning a path in your spec can give that file and related tests priority. This grants no extra access and doesn’t guarantee inclusion.</p>
+            <fieldset class="priority-example">
+              <legend>Try an example path</legend>
+              <label><input type="radio" name="example-path" value="cart" checked>@/src/cart.ts</label>
+              <label><input type="radio" name="example-path" value="search">@/src/search.ts</label>
+              <output aria-atomic="true">JiGinn may prioritize
+                <span><code>src/cart.ts</code> and <code>cart.test.ts</code>.</span>
+                <span><code>src/search.ts</code> and <code>search.test.ts</code>.</span>
+              </output>
+            </fieldset>
+            <p>To make <code>.dsl</code> files eligible, add <code>--source-extension dsl</code> to a new <code>jiginn auto</code> run. Keep credentials and unrelated private files outside the project.</p>
           </details>
           <details>
             <summary>When does JiGinn change my files?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>It starts with a snapshot. A reviewed script runs on an isolated copy with no external network access. JiGinn checks the result and looks for conflicting changes before applying approved work to the original folder.</p>
+            <p>If a proposed edit gives an empty original for a missing file, the experimental Jig can send it for review as a new file. Creation stops if the file already exists.</p>
           </details>
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>

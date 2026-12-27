@@ -87,10 +87,26 @@ test('the FAQ distinguishes ordinary repair from an optional review check', asyn
 
 test('the planning FAQ explains which files the model can see', async ({ page }) => {
   await page.locator('summary').filter({ hasText: 'during planning' }).press('Enter')
-  const answer = page.locator('details[open] p')
+  const answer = page.locator('details[open]')
   await expect(answer).toContainText('by name only')
   await expect(answer).toContainText('grants no extra access')
+  await expect(answer).toContainText('doesn’t guarantee inclusion')
+  await expect(answer).toContainText('--source-extension dsl')
   await expect(answer).toContainText('Keep credentials and unrelated private files outside the project')
+})
+
+test('arrow keys switch the planning example and its related test at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.locator('summary').filter({ hasText: 'Which files' }).press('Enter')
+  const example = page.getByRole('group', { name: 'Try an example path' })
+  const result = example.getByRole('status')
+  await page.keyboard.press('Tab')
+  await expect(example.getByRole('radio', { name: '@/src/cart.ts' })).toBeFocused()
+  await expect(result).toHaveText('JiGinn may prioritize src/cart.ts and cart.test.ts.', { useInnerText: true })
+  await page.keyboard.press('ArrowRight')
+  await expect(example.getByRole('radio', { name: '@/src/search.ts' })).toBeChecked()
+  await expect(result).toHaveText('JiGinn may prioritize src/search.ts and search.test.ts.', { useInnerText: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
 test('the verification FAQ explains the limit of passing tests', async ({ page }) => {
