@@ -12,8 +12,10 @@ body dialog {
   margin: auto;
   overscroll-behavior: contain;
 }
-dialog[open] { animation: appear .18s ease-out }
-dialog::backdrop { background: #010112cb; backdrop-filter: blur(8px) }
+/* A transformed dialog would clip its viewport-sized particle layer. */
+dialog[open] { animation: fade-in .18s ease-out }
+@keyframes fade-in { from { opacity: .35 } }
+dialog::backdrop { background: radial-gradient(ellipse, #150f29c0, #020213e3) }
 dialog > .close { position: absolute; right: 14px; top: 14px }
 dialog .close { background: #ffffff0a }
 dialog .close:hover { background: #ffffff1c }

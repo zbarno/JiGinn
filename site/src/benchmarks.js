@@ -1,3 +1,5 @@
+import { animateChange } from './motion.js'
+
 export const metrics = {
   quality: {
     title: 'How well does it work?',
@@ -73,7 +75,11 @@ export function initBenchmarks(report) {
     }
   }
   for (const button of buttons) {
-    button.addEventListener('click', () => show(button.dataset.metric))
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return
+      show(button.dataset.metric)
+      animateChange(button.closest('.comparison'))
+    })
   }
   show('quality')
 }

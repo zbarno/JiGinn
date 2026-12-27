@@ -1,0 +1,254 @@
+/* Keep every illustration and control usable before JS and with motion off. */
+.motion-toggle {
+  color: #d0c5ff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex: none;
+}
+.motion-toggle:hover { color: var(--cyan); background: #8871ff24 }
+.motion-toggle[hidden], [data-effects] .play-symbol,
+:root:not([data-effects]) .motion-toggle :is(.pause-symbol, .orbit) { display: none }
+/* Reserve the toggle's space while JS loads. Show the pen stroke when it starts. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-toggle[hidden] { display: inline-flex; visibility: hidden }
+  html:has(.motion-toggle[hidden]) .flourish { visibility: hidden }
+}
+.orbit { transform-origin: center; animation: orbit 5s linear infinite }
+@keyframes orbit { to { transform: rotate(1turn) } }
+@supports (animation-timeline: scroll()) {
+  [data-effects] .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #985bff, #68eaff);
+    transform-origin: left;
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@media (max-width: 960px) and (min-width: 856px) {
+  .header-actions { gap: 12px }
+}
+@media (max-width: 430px) {
+  .header-actions { gap: 5px }
+  .header-actions .button.small .download { display: none }
+}
+@media (max-width: 360px) {
+  .header-actions .button.small { padding-inline: 9px; font-size: 13px }
+  .bar .wordmark img { width: 32px; height: 32px }
+}
+
+.sky {
+  pointer-events: none;
+  position: absolute;
+  display: block;
+  object-fit: cover;
+}
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+.scene .sky { z-index: 1 }
+.versus, .closing { position: relative; isolation: isolate }
+.versus .sky, .closing .sky { inset: 0; width: 100%; height: 100%; z-index: -1 }
+:root:not([data-effects]) .sky { visibility: hidden }
+:root:not([data-effects]) { scroll-behavior: auto }
+:root:not([data-effects]) *::before,
+:root:not([data-effects]) *::after,
+:root:not([data-effects]) * { transition: none !important; animation: none !important }
+:is([data-suspended] main, [data-suspended] header, main > section:not([data-onscreen])) *,
+:is([data-suspended] main, [data-suspended] header, main > section:not([data-onscreen])) *::before,
+:is([data-suspended] main, [data-suspended] header, main > section:not([data-onscreen])) *::after {
+  animation-play-state: paused !important;
+}
+
+.arrive { animation: arrive .65s cubic-bezier(.18,.74,.23,1) backwards }
+@keyframes arrive {
+  from { opacity: .1; transform: translateY(22px) }
+}
+@media (min-width: 761px) {
+  .architecture article.arrive:nth-child(2) { animation-delay: .09s }
+  .architecture article.arrive:nth-child(3) { animation-delay: .18s }
+}
+
+.hero h1 .gradient {
+  position: relative;
+  background-image: linear-gradient(105deg, #c78bff 1%, #9377ff 18%, #77adff 35%, #53e5ff 48%, #e2ffff 57%, #8f73ff 77%, #dd98ff);
+  background-size: 200% 100%;
+  animation: spectrum 7s ease-in-out infinite;
+}
+@keyframes spectrum {
+  0%, 17%, 90%, 100% { background-position: 0 0 }
+  55%, 62% { background-position: 100% 0 }
+}
+.flourish {
+  width: 71%;
+  position: absolute;
+  bottom: -.015em;
+  left: 33%;
+  filter: drop-shadow(0 0 6px #7450ffb0);
+  pointer-events: none;
+  overflow: visible;
+}
+.flourish path:first-of-type {
+  stroke-dasharray: 1;
+  animation: draw .8s .32s cubic-bezier(.36,.01,.16,1) backwards;
+}
+@keyframes draw { from { stroke-dashoffset: 1 } }
+.flourish path:last-of-type {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.5s .87s ease-in-out infinite backwards;
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(.2) rotate(0); opacity: 0 }
+  12% { transform: scale(1.38) rotate(90deg); opacity: 1 }
+  25%, 75% { transform: scale(.88) rotate(180deg); opacity: .92 }
+  90% { transform: scale(1) rotate(180deg); opacity: 1 }
+}
+.hero .sparkles { animation: sparkle 2.8s ease-in-out infinite }
+@keyframes sparkle {
+  50% { transform: scale(1.18) rotate(12deg); filter: drop-shadow(0 0 6px #ac66ff) }
+}
+main .button.primary { position: relative; overflow: hidden; isolation: isolate }
+main .button.primary::after {
+  content: "";
+  position: absolute;
+  inset: -15% 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 27%, #ffffff35 49%, transparent 65%);
+  animation: shine 5.8s .85s ease-in-out infinite backwards;
+}
+@keyframes shine {
+  0% { transform: translateX(-90%) }
+  24%, 100% { transform: translateX(90%) }
+}
+[data-effects] .button:hover .download { animation: drop .65s ease }
+@keyframes drop {
+  35% { transform: translateY(4px) }
+  70% { transform: translateY(-2px) }
+}
+.logos .mark { transition: transform .35s, filter .35s }
+.logos button:hover .mark { filter: brightness(0) invert() drop-shadow(0 0 7px #997aff) }
+[data-effects] .logos button:hover .mark { transform: rotate(-9deg) scale(1.09) }
+
+/* A soft light picks up the color of each artifact as the pointer moves. */
+@media (hover: hover) and (pointer: fine) {
+  [data-effects] .architecture article {
+    position: relative;
+    transition: transform .32s ease-out, border-color .35s, box-shadow .35s;
+  }
+  [data-effects] .architecture article:hover {
+    transform: perspective(950px) translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    box-shadow: 0 15px 45px color-mix(in srgb, var(--accent) 13%, transparent);
+  }
+  [data-effects] .architecture article::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+    background: radial-gradient(260px circle at var(--light-x) var(--light-y), color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+  }
+  [data-effects] .architecture article:hover::after { opacity: 1 }
+}
+[data-effects] .artifact::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 2px var(--accent), 0 0 18px 5px var(--accent);
+  offset-path: ellipse(31% 16% at 50% 57%);
+  animation: trace 5s linear infinite;
+}
+.artifact { position: relative }
+.architecture article:nth-child(2) .artifact::after { animation-delay: -2s }
+.architecture article:nth-child(3) .artifact::after { animation-delay: -3.8s }
+@keyframes trace {
+  0%, 48%, 100% { opacity: 0 }
+  12%, 36% { opacity: 1 }
+  100% { offset-distance: 100% }
+}
+
+.vs { position: relative }
+.vs::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  background: conic-gradient(transparent 10%, #ffc677 24%, white 25%, transparent 26% 60%, #ffc677 74%, white 75%, transparent 76%);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  animation: orbit 5s linear infinite;
+}
+.comparison.changing .vs::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--gold);
+  border-radius: inherit;
+  box-shadow: 0 0 18px #ff9d4480;
+  animation: ripple .38s ease-out both;
+}
+@keyframes ripple {
+  from { opacity: .9 }
+  to { opacity: 0; transform: scale(1.85) }
+}
+.metrics { position: relative }
+.metrics::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 25%;
+  height: 2px;
+  background: linear-gradient(90deg, #ab77ff, #66eeff);
+  box-shadow: 0 0 12px #a27fff;
+  transform: translateX(var(--tab, 0%));
+  transition: transform .36s cubic-bezier(.23,.9,.32,1);
+}
+.metrics:has([data-metric="delivery"][aria-pressed=true]) { --tab: 100% }
+.metrics:has([data-metric="cost"][aria-pressed=true]) { --tab: 200% }
+.metrics:has([data-metric="time"][aria-pressed=true]) { --tab: 300% }
+.metrics button[aria-pressed=true] .icon, .tour-steps button[aria-pressed=true] span {
+  animation: pop .45s ease-out;
+}
+@keyframes pop { 40% { transform: scale(1.25); color: var(--cyan) } }
+#results > div > div > div { transform-origin: left; animation: grow .7s ease-out }
+@keyframes grow { from { transform: scaleX(0) } }
+
+.terminal-screen { position: relative }
+.terminal-screen::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, #a073ff, #56edff);
+  box-shadow: 0 0 12px #7450ff;
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  transition: transform .5s cubic-bezier(.18,.86,.3,1);
+}
+.tour.changing .terminal-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, #9869ff15 47%, #70faff4d 50%, transparent 50.4%);
+  animation: scan .48s ease-out both;
+}
+@keyframes scan {
+  from { transform: translateY(-55%) }
+  to { transform: translateY(65%) }
+}
+.tour.changing #step-copy, .comparison.changing .metric-copy { animation: enter-copy .38s ease-out }
+@keyframes enter-copy {
+  from { opacity: .3; transform: translateX(12px) }
+}

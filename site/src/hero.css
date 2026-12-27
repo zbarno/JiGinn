@@ -3,9 +3,8 @@
   top: 0;
   z-index: 20;
   height: var(--bar);
-  background: #040412f5;
+  background: #040412;
   border-bottom: 1px solid #9794df1e;
-  backdrop-filter: blur(18px);
 }
 .bar, .header-actions, .site-header nav { display: flex; align-items: center }
 .bar { height: 100%; justify-content: space-between }
@@ -53,7 +52,7 @@ a.wordmark { gap: 0; font-size: 32px; font-weight: 800; letter-spacing: -.068em;
   min-height: clamp(575px, 46vw, 820px);
 }
 .scene { position: absolute; inset: 0; z-index: -1; max-width: 2000px; margin: 0 auto }
-.scene img {
+.scene :is(img, canvas) {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
@@ -102,16 +101,7 @@ a.wordmark { gap: 0; font-size: 32px; font-weight: 800; letter-spacing: -.068em;
   font-weight: 620;
   box-shadow: 0 1px 16px #8551ff7d;
 }
-.scene .portal, .stardust { z-index: 1 }
-.stardust { position: absolute; inset: 0; pointer-events: none }
-.stardust i {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 10px 2px currentColor;
-}
+.scene .portal { z-index: 2 }
 .hero .hero-content { position: relative; pointer-events: none; padding-block: 54px 76px }
 .hero-content > * { width: fit-content; pointer-events: auto }
 .hero .eyebrow { color: #c2a1ff; letter-spacing: .135em }
@@ -149,7 +139,7 @@ a.wordmark { gap: 0; font-size: 32px; font-weight: 800; letter-spacing: -.068em;
   .hero .lead { max-width: 43vw }
   .hero .hero-content { padding-block: 56px 76px }
   .providers .wrap { padding: 0 }
-  .scene img { height: calc(100% - 38px); object-position: 48% bottom }
+  .scene :is(img, canvas) { height: calc(100% - 38px); object-position: 48% bottom }
   .site-header nav { font-size: 14px; gap: 22px }
   .header-actions { gap: 20px }
 }
@@ -161,7 +151,7 @@ a.wordmark { gap: 0; font-size: 32px; font-weight: 800; letter-spacing: -.068em;
   .hero .lead { font-size: 17px }
   .actions { margin-top: 25px; gap: 12px }
   .actions .button { min-width: 0; min-height: 49px; padding: 0 19px; font-size: 16px }
-  .scene img { object-position: 48% bottom; height: calc(100% - 60px) }
+  .scene :is(img, canvas) { object-position: 48% bottom; height: calc(100% - 60px) }
   .scene::after { background: linear-gradient(0deg, #060611, transparent 12%), linear-gradient(90deg,#04031cd4,transparent 60%) }
   .bar .wordmark { font-size: 28px }
   .bar .wordmark img { width: 42px; height: 42px }
@@ -198,7 +188,7 @@ a.wordmark { gap: 0; font-size: 32px; font-weight: 800; letter-spacing: -.068em;
   .actions { gap: 13px; margin-top: 25px }
   .actions .button { padding-inline: 20px; min-height: 50px }
   .scene { position: relative; width: min(100%, 560px); aspect-ratio: 1.19; margin-top: 12px }
-  .scene img { height: 100%; object-position: 99% bottom; mask-image: linear-gradient(transparent, black 9%, black 96%, transparent) }
+  .scene :is(img, canvas) { height: 100%; object-position: 99% bottom; mask-image: linear-gradient(transparent, black 9%, black 96%, transparent) }
   .scene .portal { left: 4%; width: 31% }
   .portal span { top: 77% }
   .scene::after { background: linear-gradient(0deg,#060611,transparent 10%) }

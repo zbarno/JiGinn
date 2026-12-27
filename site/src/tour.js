@@ -1,3 +1,5 @@
+import { animateChange } from './motion.js'
+
 const steps = [
   {
     name: 'Plan', image: 'plan',
@@ -31,41 +33,56 @@ export function initTour() {
   const capture = document.querySelector('#capture')
   const zoom = document.querySelector('#zoom')
   const detail = zoom.querySelector('img')
+  const captions = document.querySelectorAll('#step-copy, #zoom-description')
   let index = 0
 
   function show(next) {
+    const previous = index
     index = (next + steps.length) % steps.length
     const step = steps[index]
     for (const [i, button] of [...list.children].entries()) {
       button.setAttribute('aria-pressed', i === index)
+      for (const caption of captions) caption.children[i].setAttribute('aria-hidden', i !== index)
     }
     capture.src = '/terminal/' + step.image + '.png'
     capture.alt = step.alt
+    capture.parentElement.style.setProperty('--progress', (index + 1) / steps.length)
     document.querySelector('#phase').textContent = step.name.toLowerCase()
-    document.querySelector('#step-copy').textContent = step.copy
     document.querySelector('#zoom-title').textContent = (index + 1) + ' / ' + steps.length + ' · ' + step.name
-    document.querySelector('#zoom-description').textContent = step.copy
     if (zoom.open) updateDetail()
+    else if (previous !== index) animateChange(list.closest('.tour'))
   }
 
   function updateDetail() {
     detail.src = capture.src
     detail.alt = capture.alt
-    // On narrow screens, start on the pane that shows the selected step.
-    const script = index > 0 && index < steps.length - 1
-    detail.parentElement.scrollTo(index ? detail.clientWidth : 0, script ? detail.clientHeight * .39 : 0)
+  }
+
+  function selectStep(next) {
+    // Keep #tour for landing on the section. Release it before swapping images
+    // without navigating, changing scroll position, or adding a history entry.
+    if (location.hash === '#tour') {
+      history.replaceState(history.state, '', location.pathname + location.search)
+    }
+    show(next)
   }
 
   steps.forEach((step, i) => {
     const button = document.createElement('button')
+    button.type = 'button'
     const number = document.createElement('span')
     number.textContent = String(i + 1).padStart(2, '0')
     button.append(number, step.name)
-    button.addEventListener('click', () => show(i))
+    button.addEventListener('click', () => selectStep(i))
     list.append(button)
+    for (const caption of captions) {
+      const text = document.createElement('span')
+      text.textContent = step.copy
+      caption.append(text)
+    }
   })
   for (const button of document.querySelectorAll('[data-step]')) {
-    button.addEventListener('click', () => show(index + Number(button.dataset.step)))
+    button.addEventListener('click', () => selectStep(index + Number(button.dataset.step)))
   }
   for (const button of document.querySelectorAll('[data-open="zoom"]')) {
     button.addEventListener('click', updateDetail)
@@ -75,8 +92,8 @@ export function initTour() {
       if (event.target.matches('.zoom-scroll')) return
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
       event.preventDefault()
-      show(index + (event.key === 'ArrowRight' ? 1 : -1))
-      if (section === list) list.children[index].focus()
+      selectStep(index + (event.key === 'ArrowRight' ? 1 : -1))
+      if (section === list) list.children[index].focus({ preventScroll: true })
     })
   }
   show(0)

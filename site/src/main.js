@@ -1,3 +1,4 @@
+import { initMotion } from './motion.js'
 import { initBenchmarks } from './benchmarks.js'
 import { release, report } from './publication.js'
 import { initTour } from './tour.js'
@@ -27,15 +28,16 @@ function initNavigation() {
     }
   })
 
+  let indicated
   function indicateSection() {
     const active = sections.findIndex(section => {
       const { top, bottom } = section.getBoundingClientRect()
       return top <= 120 && bottom > 120
     })
-    links.forEach((link, i) => {
-      if (i === active) link.setAttribute('aria-current', 'location')
-      else link.removeAttribute('aria-current')
-    })
+    if (indicated === links[active]) return
+    indicated?.removeAttribute('aria-current')
+    indicated = links[active]
+    indicated?.setAttribute('aria-current', 'location')
   }
   window.addEventListener('scroll', indicateSection, { passive: true })
   indicateSection()
@@ -68,41 +70,9 @@ function initDialogs() {
   document.querySelector('#demo').addEventListener('close', () => video.pause())
 }
 
-// The illustration stays still. Brief trails of light follow a pointer or tap.
-function initStardust() {
-  const scene = document.querySelector('.scene')
-  const dust = scene.querySelector('.stardust')
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const colors = ['#6ef6ff', '#ffc169', '#e9a9ff', '#fee6b9']
-  let last = 0
-  function sparkle(event, burst) {
-    if (reduced.matches || dust.childElementCount > 50) return
-    const { left, top } = scene.getBoundingClientRect()
-    const star = document.createElement('i')
-    star.style.color = colors[Math.floor(Math.random() * colors.length)]
-    star.style.left = event.clientX - left + 'px'
-    star.style.top = event.clientY - top + 'px'
-    dust.append(star)
-    const dx = (Math.random() - .5) * (burst ? 280 : 32)
-    const dy = Math.random() * (burst ? 210 : 55) + 15
-    star.animate([
-      { opacity: .9, transform: 'scale(' + (Math.random() + .3) + ')' },
-      { opacity: 0, transform: 'translate(' + dx + 'px, -' + dy + 'px) scale(.1)' },
-    ], { duration: 550 + Math.random() * 800, easing: 'ease-out' }).onfinish = () => star.remove()
-  }
-  scene.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || event.timeStamp - last < 50) return
-    last = event.timeStamp
-    sparkle(event, false)
-  })
-  scene.addEventListener('click', event => {
-    for (let i = 0; i < 15; i++) sparkle(event, true)
-  })
-}
-
 initNavigation()
 initDialogs()
-initStardust()
+initMotion()
 initDistribution(release)
 initConnections()
 initBenchmarks(report)

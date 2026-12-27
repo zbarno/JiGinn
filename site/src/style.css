@@ -1,6 +1,7 @@
 @import "./hero.css";
 @import "./sections.css";
 @import "./dialogs.css";
+@import "./motion.css";
 
 @font-face {
   font-family: "DM Sans";

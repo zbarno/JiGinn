@@ -29,6 +29,14 @@
         <a class="mobile-github" href="https://github.com/zbarno/JiGinn">GitHub <svg class="icon arrow-up-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-up-right"></use></svg></a>
       </nav>
       <div class="header-actions">
+        <button class="motion-toggle" hidden aria-label="Pause effects">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" opacity=".4"/>
+            <path class="pause-symbol" d="M13 11v10m6-10v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="play-symbol" d="M13 10l9 6-9 6Z" fill="currentColor"/>
+            <circle class="orbit" cx="16" cy="3" r="2.2" fill="#66e6ff"/>
+          </svg>
+        </button>
         <a class="github-link" href="https://github.com/zbarno/JiGinn" aria-label="JiGinn on GitHub"><img class="mark" src="/icons/github.svg" alt="" width="21" height="21"></a>
         <button class="button small" data-open="get">Get JiGinn <svg class="icon download" aria-hidden="true"><use href="/icons/ui.svg#download"></use></svg></button>
         <button class="icon-button menu-button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true"><use href="/icons/ui.svg#menu"></use></svg><svg class="icon x" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
@@ -44,11 +52,19 @@
         <button class="portal" data-open="demo" aria-label="Play the terminal demo">
           <span><svg class="icon play" aria-hidden="true"><use href="/icons/ui.svg#play"></use></svg> Play demo</span>
         </button>
-        <div class="stardust" aria-hidden="true"></div>
+        <canvas class="sky" data-sky="genie" width="1900" height="828" aria-hidden="true"></canvas>
       </div>
       <div class="wrap hero-content">
         <p class="eyebrow"><svg class="icon sparkles" aria-hidden="true"><use href="/icons/ui.svg#sparkles"></use></svg> Autonomous coding harness</p>
-        <h1 id="hero-title">Small models.<br><span class="gradient">Big builds.</span></h1>
+        <h1 id="hero-title">Small models.<br><span class="gradient">Big builds.<svg class="flourish" aria-hidden="true" viewBox="0 0 360 34">
+          <defs>
+            <linearGradient id="ink" x2="100%" y2="0">
+              <stop stop-color="#bf76ff"/><stop offset=".5" stop-color="#8698ff"/><stop offset="1" stop-color="#60f6ff"/>
+            </linearGradient>
+          </defs>
+          <path pathLength="1" d="M4 26Q128 2 311 15C342 17 340 22 317 23" fill="none" stroke="url(#ink)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M346 4Q346 17 359 17Q346 17 346 30Q346 17 333 17Q346 17 346 4" fill="#acfaff"/>
+        </svg></span></h1>
         <p class="lead">Give JiGinn a spec. AI plans the work, then reviewed scripts build, test, and repair code in an isolated workspace.</p>
         <div class="actions">
           <button class="button primary" data-open="get"><svg class="icon download" aria-hidden="true"><use href="/icons/ui.svg#download"></use></svg> Get JiGinn</button>
@@ -113,6 +129,7 @@
         </div>
         <div class="comparison">
           <div class="versus">
+            <canvas class="sky" data-sky="duel" width="1600" height="380" aria-hidden="true"></canvas>
             <div><img src="/images/genie.png" width="56" height="56" alt="">JiGinn</div>
             <span class="vs">vs</span>
             <div><img class="mark" src="/icons/codex.svg" width="46" height="46" alt="">Codex</div>
@@ -156,10 +173,10 @@
         </button>
       </div>
       <div class="caption">
-        <p id="step-copy" aria-live="polite"></p>
+        <p id="step-copy" aria-live="polite" aria-atomic="true"></p>
         <div class="step-controls">
-          <button class="icon-button" data-step="-1" aria-label="Previous step"><svg class="icon arrow-left" aria-hidden="true"><use href="/icons/ui.svg#arrow-left"></use></svg></button>
-          <button class="icon-button" data-step="1" aria-label="Next step"><svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
+          <button class="icon-button" type="button" data-step="-1" aria-label="Previous step"><svg class="icon arrow-left" aria-hidden="true"><use href="/icons/ui.svg#arrow-left"></use></svg></button>
+          <button class="icon-button" type="button" data-step="1" aria-label="Next step"><svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
         </div>
       </div>
     </section>
@@ -200,6 +217,7 @@
     </section>
 
     <section class="closing center" aria-labelledby="closing-title">
+      <canvas class="sky" data-sky="city" width="2172" height="724" aria-hidden="true"></canvas>
       <h2 id="closing-title">What will you build?</h2>
       <p>Bring a spec, a model, and a Linux terminal.</p>
       <button class="button primary" data-open="get"><svg class="icon download" aria-hidden="true"><use href="/icons/ui.svg#download"></use></svg> Get JiGinn</button>
@@ -252,10 +270,10 @@
       <img alt="" width="1440" height="800">
     </div>
     <div class="media-footer">
-      <p id="zoom-description" aria-live="polite"></p>
+      <p id="zoom-description" aria-live="polite" aria-atomic="true"></p>
       <div class="step-controls">
-        <button class="icon-button" data-step="-1" aria-label="Previous step"><svg class="icon arrow-left" aria-hidden="true"><use href="/icons/ui.svg#arrow-left"></use></svg></button>
-        <button class="icon-button" data-step="1" aria-label="Next step"><svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
+        <button class="icon-button" type="button" data-step="-1" aria-label="Previous step"><svg class="icon arrow-left" aria-hidden="true"><use href="/icons/ui.svg#arrow-left"></use></svg></button>
+        <button class="icon-button" type="button" data-step="1" aria-label="Next step"><svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
       </div>
     </div>
   </dialog>

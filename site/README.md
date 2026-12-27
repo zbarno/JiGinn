@@ -24,6 +24,12 @@ npm run preview
 
 The build includes the Node tests. Browser tests use the production output on an isolated preview server. To test the [Azure emulator](https://learn.microsoft.com/en-us/azure/static-web-apps/local-development) instead, start `swa start ./dist --swa-config-location ./dist` and use `SITE_TEST_URL=http://localhost:4280 npm run test:browser` from a second terminal.
 
+## Motion
+
+Move the pointer across the page to draw a trail. Following a link to another section starts a single burst when the page scrolls. Keyboard navigation centers the burst on the link. Dialogs, tabs, and ordinary scrolling leave the effect off. **Pause effects** in the header turns off the animations and saves that choice in the browser. A system preference for reduced motion takes priority and hides the toggle.
+
+The [scene animations](src/sky.js) use the illustrations’ native coordinates. Keep the canvas dimensions and light paths aligned with the artwork if you replace it. The [particle layer](src/particles.js) follows the active dialog and leaves the page when the last particle fades. Both use the same [light sprites](src/lights.js).
+
 ## Release and benchmark data
 
 Edit [src/publication.js](src/publication.js) independently of the layout. Both exports start at `null`. A missing release shows GitHub notification instructions and the downloadable [starter spec](public/reading-list.md). A missing report shows the measurement method and pending status.
