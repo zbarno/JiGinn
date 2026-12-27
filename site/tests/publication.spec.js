@@ -71,18 +71,18 @@ test('the reading-list spec is available independently of the binary', async ({ 
   expect(await download.failure()).toBeNull()
 })
 
-test('the FAQ distinguishes ordinary repair from an optional review check', async ({ page }) => {
+test('the FAQ explains repairs and testing a disputed review finding', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
   const workflow = page.locator('details').filter({ hasText: 'What happens if a check fails?' })
   await workflow.locator('summary').press('Enter')
-  await expect(workflow).toContainText('Classic is the default')
-  await expect(workflow).toContainText('two runs that report the same failure')
-  await expect(workflow).toContainText('review and fresh checks before delivery')
+  await expect(workflow).toContainText('repeat the same approved check')
+  await expect(workflow).toContainText('staged files and saved evidence')
+  await expect(workflow).toContainText('approved checks still have to pass before delivery')
   const review = page.locator('details').filter({ hasText: 'What if a reviewer is wrong?' })
   await review.locator('summary').press('Enter')
   await expect(review.locator('p')).toBeVisible()
-  await expect(review).toContainText('opt into the experimental Jig')
-  await expect(review).toContainText('approve or skip')
+  await expect(review).toContainText('A fresh Jig can inspect')
+  await expect(review).toContainText('use an approved check')
   await expect(review).toContainText('Independent review can still block delivery')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
@@ -105,28 +105,34 @@ test('keyboard users can trace the scripted repair one step at a time', async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
-test('keyboard users can compare a saved change with the review', async ({ page }) => {
+test('keyboard users can inspect the scripted command approval example', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
-  const answer = page.locator('details').filter({ hasText: 'before approving an edit' })
+  const answer = page.locator('details').filter({ hasText: 'before approving a Jig' })
   await answer.locator('summary').press('Enter')
   const full = answer.getByRole('link', { name: /full-size approval/ })
   await page.keyboard.press('Tab')
   await expect(full).toBeFocused()
-  await expect(answer).toContainText('deny this change')
+  await expect(answer).toContainText('I to inspect the Jig')
+  await expect(answer).toContainText('deny it')
+  await expect(answer.locator('figcaption')).toContainText('Scripted example')
+  await expect(answer.locator('figcaption')).toContainText('run the Python check repeatedly')
+  await expect(answer.locator('figcaption')).toContainText('project hooks')
   await expect(full).toHaveAttribute('href', '/terminal/replacement.png')
-  await expect.poll(() => full.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
+  const image = full.locator('img')
+  await expect(image).toHaveAttribute('alt', /Jig 2.*Python check.*interactive-result\.txt/)
+  await expect.poll(() => image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([1220, 720])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
-test('the draft FAQ keeps review and execution separate', async ({ page }) => {
+test('the recovery FAQ distinguishes rejected proposals from partial work', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
-  const answer = page.locator('details').filter({ hasText: 'part of a rejected draft' })
+  const answer = page.locator('details').filter({ hasText: 'survives an unfinished Jig' })
   await answer.locator('summary').press('Enter')
-  await expect(answer.locator('p').first()).toContainText('numbered lines')
-  await expect(answer.locator('p').first()).toContainText('byte-for-byte identical')
-  await expect(answer).toContainText('two files already checked in staging')
-  await expect(answer.locator('p').last()).toContainText('back for review before anything runs')
-  await expect(answer).toContainText('scripted replies')
+  await expect(answer.locator('p').first()).toContainText('A rejected proposal never runs')
+  await expect(answer.locator('p').first()).toContainText('unchanged workspace')
+  await expect(answer).toContainText('inspect the files it left behind')
+  await expect(answer.locator('p').last()).toContainText('load a saved helper')
+  await expect(answer).toContainText('Private helpers stay out of the delivered project')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
@@ -157,19 +163,19 @@ test('arrow keys switch the planning example and its related test at 320px', asy
 test('the verification FAQ explains the limit of passing tests', async ({ page }) => {
   const question = page.locator('summary').filter({ hasText: 'pass its tests' })
   await question.press('Enter')
-  await expect(page.locator('details[open] p')).toContainText('least direct evidence')
+  await expect(page.locator('details[open] p')).toContainText('missed requirement can still block delivery')
   await question.press('Space')
   await expect(page.locator('details[open]')).toHaveCount(0)
 })
 
-test('a proposed test disagreement goes back to review before approval', async ({ page }) => {
+test('a test disagreement requires checking the spec and preserving approval', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   const item = page.locator('details').filter({ hasText: 'a mistake in a proposed test' })
   await item.locator('summary').press('Enter')
   await expect(item.locator('p')).toBeVisible()
-  await expect(item).toContainText('supported Python comparisons')
-  await expect(item).toContainText('without running your project')
-  await expect(item).toContainText('You still see the full plan')
+  await expect(item).toContainText('compare the two calculations')
+  await expect(item).toContainText('against your spec')
+  await expect(item).toContainText('requires a new approval')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
@@ -189,11 +195,11 @@ test('the playlist example keeps expected errors separate from successful plays'
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
-test('the file change FAQ explains when a changed input stops writes', async ({ page }) => {
+test('the file change FAQ separates verification and write permission', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   const item = page.locator('details').filter({ hasText: 'When does JiGinn change my files?' })
   await item.locator('summary').press('Enter')
-  await expect(item).toContainText('without rewriting it')
-  await expect(item).toContainText('before the first write')
+  await expect(item).toContainText('match the verified version')
+  await expect(item).toContainText('never authorizes overwriting an existing file')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })

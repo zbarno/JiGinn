@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050514">
   <title>JiGinn — Autonomous coding harness for small models</title>
-  <meta name="description" content="Give small models a full engineering workflow. JiGinn pairs AI reasoning with reviewed scripts to build, test and repair code in an isolated Linux workspace.">
+  <meta name="description" content="JiGinn lets AI models write Python programs that build, test and repair software in an isolated Linux workspace. Follow every step in your terminal.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="JiGinn — Small models. Big builds.">
   <meta property="og:description" content="See how JiGinn takes a spec from planning to a checked diff, right in your terminal.">
@@ -88,8 +88,8 @@
     <section class="section wrap why" id="why" aria-labelledby="why-title">
       <div class="center">
         <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#layers"></use></svg> Why JiGinn</p>
-        <h2 id="why-title">Give the model a <span class="gradient">smaller job.</span></h2>
-        <p class="intro">A model can spend a turn on every edit, command, and retry. JiGinn lets one reviewed program handle a whole sequence between model calls.</p>
+        <h2 id="why-title">One model turn. <span class="gradient">Many steps.</span></h2>
+        <p class="intro">A Jig is a Python program the model writes for your project. One Jig can trace a bug, try a fix and check the result before the model needs to step in again.</p>
       </div>
       <div class="architecture">
         <article>
@@ -97,7 +97,7 @@
           <div class="layer-copy">
             <p class="eyebrow">01 / AI models</p>
             <h3>Make the judgment calls</h3>
-            <p>The model turns your spec into a plan. You review the files and checks before approving it. The model proposes code and reviews the result in a separate pass.</p>
+            <p>You approve the scope and checks. The model chooses what to investigate or build next and writes a fresh Jig for that work.</p>
           </div>
         </article>
         <article>
@@ -105,7 +105,7 @@
           <div class="layer-copy">
             <p class="eyebrow">02 / Python</p>
             <h3>Run the repeatable work</h3>
-            <p>A reviewed Python script applies edits and runs checks in order. If a check fails, JiGinn can use the output to guide a repair.</p>
+            <p>Each Jig can read files, edit code and repeat approved checks. It can branch on the result and save tools for the next Jig.</p>
           </div>
         </article>
         <article>
@@ -113,7 +113,7 @@
           <div class="layer-copy">
             <p class="eyebrow">03 / Rust</p>
             <h3>Enforce the boundaries</h3>
-            <p>Rust checks permissions, isolates execution, and records what actually ran. Changes reach your project only after review and required approvals.</p>
+            <p>Rust enforces permissions and isolates each run. Fresh checks and independent review guard delivery to your project.</p>
           </div>
         </article>
       </div>
@@ -158,8 +158,8 @@
     <section class="section wrap tour" id="tour" aria-labelledby="tour-title">
       <div class="center">
         <p class="eyebrow"><svg class="icon terminal" aria-hidden="true"><use href="/icons/ui.svg#terminal"></use></svg> Terminal tour</p>
-        <h2 id="tour-title">Follow a fix <span class="gradient">from spec to disk.</span></h2>
-        <p class="intro">Step through a scripted test run in the JiGinn terminal. See what happens when a reviewer asks for a repair after a check passes.</p>
+        <h2 id="tour-title">Follow a file <span class="gradient">from spec to disk.</span></h2>
+        <p class="intro">Step through a scripted run in the JiGinn terminal. See how a reviewer catches an unrelated deletion and why a one-line file gets checked twice.</p>
       </div>
       <div class="tour-steps" role="group" aria-label="Choose a step"></div>
       <div class="terminal-frame">
@@ -169,7 +169,7 @@
           <button class="icon-button" data-open="zoom" aria-label="Enlarge terminal screenshot"><svg class="icon maximize" aria-hidden="true"><use href="/icons/ui.svg#maximize"></use></svg></button>
         </div>
         <button class="terminal-screen" data-open="zoom" aria-label="Inspect terminal at full size">
-          <img id="capture" src="/terminal/plan.png" alt="JiGinn plans a text file change" width="1440" height="800" loading="lazy">
+          <img id="capture" src="/terminal/plan.png" alt="The Plan tab shows a request to create interactive-result.txt and check its contents. Approval is pending." width="1440" height="800" loading="lazy">
         </button>
       </div>
       <div class="caption">
@@ -212,24 +212,24 @@
           </details>
           <details>
             <summary>When does JiGinn change my files?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>It starts with a snapshot. A reviewed script runs on an isolated copy with no external network access. JiGinn checks the result and looks for conflicting changes before applying approved work to the original folder.</p>
-            <p>If a proposed edit gives an empty original for a missing file, the experimental Jig can send it for review as a new file. Creation stops if the file already exists.</p>
-            <p>If a draft repeats an input file unchanged alongside real edits, the experimental Jig can check that input without rewriting it. A mismatch stops the whole edit before the first write.</p>
+            <p>JiGinn starts with a snapshot. Each Jig works on an isolated copy without external network access. A safety check can trigger extra review before a Jig runs.</p>
+            <p>When the work is ready, JiGinn runs fresh checks and requests an independent review. Rust checks that the staged files still match the verified version.</p>
+            <p>Before applying changes, JiGinn checks permissions and looks for conflicts in your project. Permission to run a test never authorizes overwriting an existing file.</p>
           </details>
           <details>
-            <summary>What should I check before approving an edit?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Check the target file and the proposed change. For a small, single replacement in a supported repair script, the terminal shows the saved text before and after the edit. Press <kbd>I</kbd> to inspect the full script.</p>
+            <summary>What should I check before approving a Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>Read the target, command and possible effects. Press <kbd>I</kbd> to inspect the Jig and press it again to return. If the request goes beyond your plan, deny it.</p>
             <figure class="approval-example">
               <a href="/terminal/replacement.png" aria-label="Open the full-size approval example">
-                <img src="/terminal/replacement.png" width="1220" height="720" loading="lazy" alt="In config.txt the proposal changes size from 10 to 12. The reviewer says 20.">
+                <img src="/terminal/replacement.png" width="1220" height="720" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">
               </a>
-              <figcaption><strong>Scripted example</strong> · The reviewer says 20. The actual edit says 12. If you expected 20, deny this change.</figcaption>
+              <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly, including any project hooks it triggers.</figcaption>
             </figure>
           </details>
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Classic is the default workflow. It keeps the failed attempt and can use the output to guide a repair. If an edit breaks an earlier check, JiGinn can return to a verified copy. Retries are limited.</p>
-            <p>With the experimental Jig, two runs that report the same failure can lead to a focused edit. If the Jig can match the reported cases to their tests, it can try the code change first and leave the tests alone. The proposed fix still needs review and fresh checks before delivery.</p>
+            <p>A Jig can read a failure, try a correction and repeat the same approved check. It can also ask the model to investigate further. The next Jig starts with the staged files and saved evidence.</p>
+            <p>A new test can be wrong. A Jig can compare the result with the spec and test another explanation. The approved checks still have to pass before delivery.</p>
             <fieldset class="faq-example repair-example">
               <legend>Scripted example · Choose a step</legend>
               <label><input type="radio" name="repair-step" value="start" checked>Start</label>
@@ -245,7 +245,7 @@
           </details>
           <details>
             <summary>Can JiGinn spot a mistake in a proposed test?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Sometimes. Suppose an example expects 9, but its reference calculation gives 7. For supported Python comparisons, JiGinn can flag that disagreement before approval without running your project. The reviewer has to check the rule against your spec. It can keep other commands unchanged. You still see the full plan and decide whether to approve it.</p>
+            <p>Sometimes. Suppose a test expects 9 and a separate calculation gives 7. A Jig can compare the two calculations against your spec. The disagreement alone cannot tell you which one is right. Changing an approved check requires a new approval.</p>
             <fieldset class="faq-example pairing">
               <legend>Example · Pick a song from a playlist</legend>
               <label><input type="radio" name="pairing" value="all" checked>All pairs</label>
@@ -257,22 +257,22 @@
                   <span>2 songs</span><b>OK</b><b>OK</b>
                 </span>
                 <span class="all"><strong>One impossible request.</strong> Mixing every list size with every position asks a one-song playlist to play a second song. A test expecting music would reject a correct player.</span>
-                <span class="linked"><strong>Three plays and one error.</strong> The experimental Jig can keep each list size with a valid position and test the missing song separately. The reviewer still has to check the pairs against your spec.</span>
+                <span class="linked"><strong>Three plays and one error.</strong> A Jig can pair list sizes with valid positions and test the missing song separately. A reviewer still has to check the pairs against your spec.</span>
               </output>
             </fieldset>
           </details>
           <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. A test might check a calculation and miss how someone uses it through a command or screen. In autonomous runs, a separate review can flag gaps before delivery. The experimental Jig points that review toward parts of your spec with the least direct evidence.</p>
+            <p>Yes. A test might check a calculation and miss how someone uses it through a command or screen. An independent reviewer compares the staged product and fresh evidence against your original request. A missed requirement can still block delivery.</p>
           </details>
           <details>
-            <summary>Can JiGinn keep part of a rejected draft?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. Suppose an edit refers to a line that doesn’t exist in the original file. When that’s the only mismatch, the experimental Jig can show the model that file with numbered lines and ask it to correct just that file. It checks that the other proposed files stay byte-for-byte identical.</p>
-            <p>Suppose a four-file project needs a new test and a guide update. If a reviewer flags the guide, the Jig can keep the proposed test and the two files already checked in staging. It sends the correction back for review before anything runs. We tested this locally with scripted replies.</p>
+            <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>A rejected proposal never runs. JiGinn keeps the reason so the model can write a new Jig against the unchanged workspace.</p>
+            <p>If a Jig runs and stops halfway, the next Jig can inspect the files it left behind. It can also load a saved helper, such as a tool for renaming symbols. Private helpers stay out of the delivered project.</p>
           </details>
           <details>
             <summary>What if a reviewer is wrong?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Suppose a reviewer says <code>parse("")</code> raises the wrong error. If you opt into the experimental Jig, it can offer to test that call on an isolated copy. You can approve or skip the test. If the evidence contradicts the reviewer, the Jig can request fresh checks on unchanged code. Independent review can still block delivery. We tested this flow locally with scripted model replies.</p>
+            <p>Suppose a reviewer says <code>parse("")</code> raises the wrong error. A fresh Jig can inspect the implementation and use an approved check to test that claim. The model can use the result to explain or correct the behavior. Independent review can still block delivery.</p>
           </details>
           <details>
             <summary>Does my code stay on my machine?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>

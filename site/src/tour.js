@@ -3,33 +3,33 @@ import { animateChange } from './motion.js'
 const steps = [
   {
     name: 'Plan', image: 'plan',
-    alt: 'The Plan tab lists a single file and the required content check. Approval is pending.',
-    copy: 'Ask for a one-line file ending in exactly one newline. In the Plan tab, review the proposed file and check before approving the plan.',
+    alt: 'The Plan tab shows a request to create interactive-result.txt and check its contents. Approval is pending.',
+    copy: 'Ask for a file containing local-flow-ok followed by one newline. Before approving the plan, check that it covers only the requested file.',
   },
   {
     name: 'Review', image: 'review',
-    alt: 'A generated Python script awaits review in the right pane.',
-    copy: 'The first Python script goes to a separate review pass. In this test, the reviewer asks for a more explicit check of the file contents.',
+    alt: 'Jig 1 shows a command to delete clock.py. The reviewer flags the unrelated file and the model starts writing Jig 2.',
+    copy: 'The first Jig would delete clock.py, a file outside the plan. A safety reviewer rejects it before it runs. The model writes a fresh Jig.',
   },
   {
     name: 'Run', image: 'execution',
-    alt: 'The revised script is executing on attempt one, with output streaming to the activity pane.',
-    copy: 'The revised script writes the file and checks its exact bytes in an isolated workspace. The command and its output stay with the run.',
+    alt: 'Jig 2 is running on attempt one. Its Python code writes the requested line to interactive-result.txt.',
+    copy: 'After approval, Jig 2 writes the file in the isolated workspace. When the Jig finishes, JiGinn runs the approved check on the staged file.',
   },
   {
     name: 'Repair', image: 'repair',
-    alt: 'The activity pane shows a second attempt. Revision three is selected as the reviewed repair runs.',
-    copy: 'A scripted review finding triggers a repair even after a passing check. JiGinn reviews the next revision before it runs again.',
+    alt: 'On attempt two, Jig 3 reads the staged file and checks the exact bytes, including the final newline.',
+    copy: 'The check passes, but the scripted result reviewer asks for another attempt. Jig 3 verifies the bytes without rewriting the file.',
   },
   {
     name: 'Deliver', image: 'completed',
     alt: 'The Deliver tab confirms that the reviewed changes were applied after two attempts.',
-    copy: 'The reviewed file reaches the project folder. The run keeps the earlier attempts, the checks, and the final change together.',
+    copy: 'The fresh check and independent review both pass. JiGinn applies the file to the project. The Deliver tab shows the single added line.',
   },
   {
     name: 'Analytics', image: 'analytics',
-    alt: 'Analytics shows two executed drafts and one returned for changes. Bars show each role’s share of model time in the scripted run.',
-    copy: 'Two of three drafts ran. Press M in Analytics to compare time, requests and output tokens by role. Jig decisions appear separately when recorded.',
+    alt: 'Analytics shows Jig 1 rejected, Jigs 2 and 3 executed, and both final checks passed. Bars show each role’s share of model time.',
+    copy: 'Two of three Jigs ran. Both attempts passed the final check. Press M in Analytics to compare time, requests and output tokens by role.',
   },
 ]
 

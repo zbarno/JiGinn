@@ -206,7 +206,7 @@ test.describe('touch navigation', () => {
     const analytics = page.getByRole('button', { name: /06 Analytics/ })
     await analytics.tap()
     await expect(analytics).toBeInViewport({ ratio: 1 })
-    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText('Jig decisions')
+    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText('Two of three Jigs ran')
     await page.locator('.terminal-screen').tap()
     await expect(page.locator('#zoom [data-close]')).toBeInViewport({ ratio: 1 })
     const next = page.locator('#zoom [data-step="1"]')
@@ -238,11 +238,23 @@ test('the demo plays, pauses on close, and leads to the six-step tour', async ({
   await page.locator('#demo a').click()
   await expect(page).toHaveURL(/#tour$/)
   await expect.poll(() => video.evaluate(v => v.paused)).toBe(true)
+  await expect(page.locator('#tour .intro')).toContainText('scripted run')
   const steps = page.locator('.tour-steps button')
   await expect(steps).toHaveCount(6)
-  for (const step of await steps.all()) {
+  const frames = [
+    ['plan', 'only the requested file'],
+    ['review', 'rejects it before it runs'],
+    ['execution', 'Jig 2 writes the file'],
+    ['repair', 'without rewriting the file'],
+    ['completed', 'fresh check and independent review'],
+    ['analytics', 'Both attempts passed the final check'],
+  ]
+  for (const [index, [file, caption]] of frames.entries()) {
+    const step = steps.nth(index)
     await step.click()
     await expect(step).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#capture')).toHaveAttribute('src', '/terminal/' + file + '.png')
+    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText(caption)
     const size = await page.locator('#capture').evaluate(async img => {
       await img.decode()
       return [img.naturalWidth, img.naturalHeight]
