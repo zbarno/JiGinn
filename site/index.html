@@ -214,6 +214,7 @@
             <summary>When does JiGinn change my files?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>It starts with a snapshot. A reviewed script runs on an isolated copy with no external network access. JiGinn checks the result and looks for conflicting changes before applying approved work to the original folder.</p>
             <p>If a proposed edit gives an empty original for a missing file, the experimental Jig can send it for review as a new file. Creation stops if the file already exists.</p>
+            <p>If a draft repeats an input file unchanged alongside real edits, the experimental Jig can check that input without rewriting it. A mismatch stops the whole edit before the first write.</p>
           </details>
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>

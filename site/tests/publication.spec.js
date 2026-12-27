@@ -137,3 +137,12 @@ test('a proposed test disagreement goes back to review before approval', async (
   await expect(item).toContainText('You still see the full plan')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
+
+test('the file change FAQ explains when a changed input stops writes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  const item = page.locator('details').filter({ hasText: 'When does JiGinn change my files?' })
+  await item.locator('summary').press('Enter')
+  await expect(item).toContainText('without rewriting it')
+  await expect(item).toContainText('before the first write')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
