@@ -217,6 +217,16 @@
             <p>If a draft repeats an input file unchanged alongside real edits, the experimental Jig can check that input without rewriting it. A mismatch stops the whole edit before the first write.</p>
           </details>
           <details>
+            <summary>What should I check before approving an edit?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>Check the target file and the proposed change. For a small, single replacement in a supported repair script, the terminal shows the saved text before and after the edit. Press <kbd>I</kbd> to inspect the full script.</p>
+            <figure class="approval-example">
+              <a href="/terminal/replacement.png" aria-label="Open the full-size approval example">
+                <img src="/terminal/replacement.png" width="1220" height="720" loading="lazy" alt="In config.txt the proposal changes size from 10 to 12. The reviewer says 20.">
+              </a>
+              <figcaption><strong>Scripted example</strong> · The reviewer says 20. The actual edit says 12. If you expected 20, deny this change.</figcaption>
+            </figure>
+          </details>
+          <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Classic is the default workflow. It keeps the failed attempt and can use the output to guide a repair. If an edit breaks an earlier check, JiGinn can return to a verified copy. Retries are limited.</p>
             <p>With the experimental Jig, two runs that report the same failure can lead to a focused edit. If the Jig can match the reported cases to their tests, it can try the code change first and leave the tests alone. The proposed fix still needs review and fresh checks before delivery.</p>
@@ -244,7 +254,7 @@
           <details>
             <summary>Can JiGinn keep part of a rejected draft?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Yes. Suppose an edit refers to a line that doesn’t exist in the original file. When that’s the only mismatch, the experimental Jig can show the model that file with numbered lines and ask it to correct just that file. It checks that the other proposed files stay byte-for-byte identical.</p>
-            <p>A reviewer can also flag one faulty test in a four-file draft. The Jig can request just the test correction and send all four files back for review before anything runs. We tested this review step locally with scripted replies.</p>
+            <p>Suppose a four-file project needs a new test and a guide update. If a reviewer flags the guide, the Jig can keep the proposed test and the two files already checked in staging. It sends the correction back for review before anything runs. We tested this locally with scripted replies.</p>
           </details>
           <details>
             <summary>What if a reviewer is wrong?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>

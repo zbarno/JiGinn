@@ -192,6 +192,11 @@
 .questions .plus { color: var(--purple); transition: transform .25s }
 .questions details[open] .plus { transform: rotate(45deg) }
 .questions p { padding: 0 7% 24px 0; font-size: 16.5px; animation: appear .25s }
+.approval-example { max-width: 560px; margin: 0 0 26px }
+.approval-example a { display: block; cursor: zoom-in }
+.approval-example img { border: 1px solid var(--line); border-radius: 10px; width: 100%; height: auto }
+.approval-example figcaption { margin-top: 12px; font-size: 15px; color: var(--text) }
+.approval-example strong { color: var(--gold) }
 .faq-example {
   display: flex;
   flex-wrap: wrap;

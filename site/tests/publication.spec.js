@@ -105,12 +105,26 @@ test('keyboard users can trace the scripted repair one step at a time', async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
+test('keyboard users can compare a saved change with the review', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  const answer = page.locator('details').filter({ hasText: 'before approving an edit' })
+  await answer.locator('summary').press('Enter')
+  const full = answer.getByRole('link', { name: /full-size approval/ })
+  await page.keyboard.press('Tab')
+  await expect(full).toBeFocused()
+  await expect(answer).toContainText('deny this change')
+  await expect(full).toHaveAttribute('href', '/terminal/replacement.png')
+  await expect.poll(() => full.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
 test('the draft FAQ keeps review and execution separate', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
   const answer = page.locator('details').filter({ hasText: 'part of a rejected draft' })
   await answer.locator('summary').press('Enter')
   await expect(answer.locator('p').first()).toContainText('numbered lines')
   await expect(answer.locator('p').first()).toContainText('byte-for-byte identical')
+  await expect(answer).toContainText('two files already checked in staging')
   await expect(answer.locator('p').last()).toContainText('back for review before anything runs')
   await expect(answer).toContainText('scripted replies')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
