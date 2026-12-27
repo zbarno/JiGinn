@@ -87,6 +87,24 @@ test('the FAQ distinguishes ordinary repair from an optional review check', asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
+test('keyboard users can trace the scripted repair one step at a time', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.locator('summary').filter({ hasText: 'a check fails' }).press('Enter')
+  const example = page.getByRole('group', { name: /Scripted example/ })
+  const result = example.getByRole('status')
+  await page.keyboard.press('Tab')
+  const steps = [['Start', '2 of 4 passed'], ['Code fix', '3 of 4 passed'], ['Test fix', '4 of 4 passed']]
+  for (const [step, count] of steps) {
+    if (step !== 'Start') await page.keyboard.press('ArrowRight')
+    const radio = example.getByRole('radio', { name: step })
+    await expect(radio).toBeFocused()
+    await expect(radio).toBeChecked()
+    await expect(result.locator('strong:visible')).toHaveText(count + '.')
+  }
+  await expect(result).toContainText('independent reviewer', { useInnerText: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
 test('the draft FAQ keeps review and execution separate', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
   const answer = page.locator('details').filter({ hasText: 'part of a rejected draft' })

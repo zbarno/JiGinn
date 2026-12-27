@@ -199,7 +199,7 @@
           <details>
             <summary>Which files can the model see during planning?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>The model sees a file list and selected file contents. Some files appear by name only. Mentioning a path in your spec can give that file and related tests priority. This grants no extra access and doesn’t guarantee inclusion.</p>
-            <fieldset class="priority-example">
+            <fieldset class="faq-example priority-example">
               <legend>Try an example path</legend>
               <label><input type="radio" name="example-path" value="cart" checked>@/src/cart.ts</label>
               <label><input type="radio" name="example-path" value="search">@/src/search.ts</label>
@@ -219,7 +219,19 @@
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Classic is the default workflow. It keeps the failed attempt and can use the output to guide a repair. If an edit breaks an earlier check, JiGinn can return to a verified copy. Retries are limited.</p>
-            <p>With the experimental Jig, two runs that report the same failure can lead to a focused edit. The model sees the changed files and the failing check. A test can be wrong too, so the proposed fix still needs review and fresh checks before delivery.</p>
+            <p>With the experimental Jig, two runs that report the same failure can lead to a focused edit. If the Jig can match the reported cases to their tests, it can try the code change first and leave the tests alone. The proposed fix still needs review and fresh checks before delivery.</p>
+            <fieldset class="faq-example repair-example">
+              <legend>Scripted example · Choose a step</legend>
+              <label><input type="radio" name="repair-step" value="start" checked>Start</label>
+              <label><input type="radio" name="repair-step" value="code">Code fix</label>
+              <label><input type="radio" name="repair-step" value="test">Test fix</label>
+              <output aria-atomic="true">
+                <span class="cases" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span>
+                <span class="start"><strong>2 of 4 passed.</strong> Cases 2 and 3 fail. The proposed repair changes the code and both new tests.</span>
+                <span class="code"><strong>3 of 4 passed.</strong> Fixing the code alone clears case 2. Its test was right all along. Case 3 still fails.</span>
+                <span class="test"><strong>4 of 4 passed.</strong> An independent reviewer works out the expected value for case 3 from the spec. It matches the proposed edit, so the Jig keeps just that test correction.</span>
+              </output>
+            </fieldset>
           </details>
           <details>
             <summary>Can JiGinn spot a mistake in a proposed test?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
