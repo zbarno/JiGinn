@@ -85,6 +85,14 @@ test('the FAQ distinguishes ordinary repair from an optional review check', asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
+test('the planning FAQ explains which files the model can see', async ({ page }) => {
+  await page.locator('summary').filter({ hasText: 'during planning' }).press('Enter')
+  const answer = page.locator('details[open] p')
+  await expect(answer).toContainText('by name only')
+  await expect(answer).toContainText('grants no extra access')
+  await expect(answer).toContainText('Keep credentials and unrelated private files outside the project')
+})
+
 test('the verification FAQ explains the limit of passing tests', async ({ page }) => {
   const question = page.locator('summary').filter({ hasText: 'pass its tests' })
   await question.press('Enter')
