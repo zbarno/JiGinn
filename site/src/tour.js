@@ -26,6 +26,11 @@ const steps = [
     alt: 'The Deliver tab confirms that the reviewed changes were applied after two attempts.',
     copy: 'The reviewed file reaches the project folder. The run keeps the earlier attempts, the checks, and the final change together.',
   },
+  {
+    name: 'Analytics', image: 'analytics',
+    alt: 'Analytics shows two executed drafts and one returned for changes. Bars show each role’s share of model time in the scripted run.',
+    copy: 'Two of three drafts ran. Press M in Analytics to compare time, requests and output tokens by role. Jig decisions appear separately when recorded.',
+  },
 ]
 
 export function initTour() {

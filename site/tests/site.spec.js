@@ -12,12 +12,14 @@ test.afterEach(async ({ page }) => {
 test('artwork, controls, and header fit phone, tablet, and desktop screens', async ({ page }) => {
   const hero = page.locator('.scene img')
   await expect.poll(() => hero.evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
-  for (const width of [320, 375, 390, 760, 768, 855, 856, 1024, 1280, 1440, 1920]) {
+  for (const width of [320, 375, 390, 480, 481, 760, 761, 768, 855, 856, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 })
     const layout = await page.evaluate(() => {
       const title = document.querySelector('h1')
       return {
         scrollWidth: document.documentElement.scrollWidth,
+        stepsFit: [...document.querySelectorAll('.tour-steps, .tour-steps button')]
+          .every(el => el.scrollWidth <= el.clientWidth && el.clientHeight >= 44),
         lines: Math.round(title.offsetHeight / parseFloat(getComputedStyle(title).lineHeight)),
         releaseLabels: [...document.querySelectorAll('[data-open="get"] span')]
           .map(el => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight))),
@@ -26,6 +28,7 @@ test('artwork, controls, and header fit phone, tablet, and desktop screens', asy
       }
     })
     expect(layout.scrollWidth).toBe(width)
+    expect(layout.stepsFit).toBe(true)
     expect(layout.lines).toBe(2)
     expect(layout.releaseLabels).toEqual([1, 1, 1])
     for (const icon of layout.icons) expect(icon).toBeGreaterThan(0)
@@ -191,6 +194,20 @@ test.describe('animated scenes', () => {
 test.describe('touch navigation', () => {
   test.use({ hasTouch: true, reducedMotion: 'no-preference', viewport: { width: 390, height: 844 } })
 
+  test('Analytics and the enlarged tour controls fit a small phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 })
+    const analytics = page.getByRole('button', { name: /06 Analytics/ })
+    await analytics.tap()
+    await expect(analytics).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText('Jig decisions')
+    await page.locator('.terminal-screen').tap()
+    await expect(page.locator('#zoom [data-close]')).toBeInViewport({ ratio: 1 })
+    const next = page.locator('#zoom [data-step="1"]')
+    await expect(next).toBeInViewport({ ratio: 1 })
+    await next.tap()
+    await expect(page.locator('#zoom-title')).toHaveText('1 / 6 · Plan')
+  })
+
   test('tapping a menu link triggers a burst, opening the menu or pausing does not', async ({ page }) => {
     const layer = page.locator('.particles')
     await page.getByRole('button', { name: 'Navigation menu' }).tap()
@@ -207,7 +224,7 @@ test.describe('touch navigation', () => {
   })
 })
 
-test('the demo plays, pauses on close, and leads to the five-step tour', async ({ page }) => {
+test('the demo plays, pauses on close, and leads to the six-step tour', async ({ page }) => {
   await page.getByRole('button', { name: 'Watch demo', exact: true }).click()
   const video = page.locator('video')
   await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(0)
@@ -215,19 +232,24 @@ test('the demo plays, pauses on close, and leads to the five-step tour', async (
   await expect(page).toHaveURL(/#tour$/)
   await expect.poll(() => video.evaluate(v => v.paused)).toBe(true)
   const steps = page.locator('.tour-steps button')
-  await expect(steps).toHaveCount(5)
+  await expect(steps).toHaveCount(6)
   for (const step of await steps.all()) {
     await step.click()
     await expect(step).toHaveAttribute('aria-pressed', 'true')
-    await expect.poll(() => page.locator('#capture').evaluate(img => img.naturalWidth)).toBe(1440)
+    const size = await page.locator('#capture').evaluate(async img => {
+      await img.decode()
+      return [img.naturalWidth, img.naturalHeight]
+    })
+    expect(size).toEqual([1440, 800])
   }
   await page.getByRole('button', { name: 'Inspect terminal at full size' }).click()
-  await expect(page.locator('#zoom img')).toHaveAttribute('src', /completed\.png$/)
+  await expect(page.locator('#zoom-title')).toHaveText('6 / 6 · Analytics')
+  await expect(page.locator('#zoom img')).toHaveAttribute('src', /analytics\.png$/)
   await page.keyboard.press('ArrowLeft')
-  await expect(page.locator('#zoom img')).toHaveAttribute('src', /repair\.png$/)
+  await expect(page.locator('#zoom img')).toHaveAttribute('src', /completed\.png$/)
   await page.keyboard.press('Escape')
   await page.locator('.caption [data-step="1"]').click()
-  await expect(page.locator('#capture')).toHaveAttribute('src', /completed\.png$/)
+  await expect(page.locator('#capture')).toHaveAttribute('src', /analytics\.png$/)
 })
 
 test('tour controls preserve the page position and the manually panned screenshot', async ({ page }) => {
@@ -261,7 +283,7 @@ test('tour controls preserve the page position and the manually panned screensho
   })
   const initial = await position()
   expect(initial.slice(1, 3)).toEqual([180, 77])
-  for (const phase of ['run', 'repair', 'deliver', 'plan', 'review']) {
+  for (const phase of ['run', 'repair', 'deliver', 'analytics', 'plan', 'review']) {
     await page.locator('#zoom [data-step="1"]').click()
     await expect(page.locator('#phase')).toHaveText(phase)
     await image.evaluate(img => img.decode())
