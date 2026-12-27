@@ -84,3 +84,11 @@ test('the FAQ distinguishes ordinary repair from an optional review check', asyn
   await expect(review).toContainText('Independent review can still block delivery')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
+
+test('the verification FAQ explains the limit of passing tests', async ({ page }) => {
+  const question = page.locator('summary').filter({ hasText: 'pass its tests' })
+  await question.press('Enter')
+  await expect(page.locator('details[open] p')).toContainText('least direct evidence')
+  await question.press('Space')
+  await expect(page.locator('details[open]')).toHaveCount(0)
+})
