@@ -1,0 +1,59 @@
+html:has(dialog[open]) { overflow: hidden }
+body dialog {
+  width: min(92vw, 530px);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 38px;
+  border-radius: 22px;
+  border: 1px solid #ae9afd66;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 15% 0%,#25174c 0,transparent 56%),#101022;
+  box-shadow: 0 32px 100px #01010fa8;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+dialog[open] { animation: appear .18s ease-out }
+dialog::backdrop { background: #010112cb; backdrop-filter: blur(8px) }
+dialog > .close { position: absolute; right: 14px; top: 14px }
+dialog .close { background: #ffffff0a }
+dialog .close:hover { background: #ffffff1c }
+dialog h2 { font-size: clamp(27px,3.5vw,35px); letter-spacing: -.045em; margin: 18px 0 12px }
+dialog p { color: #c6c6df }
+dialog h3 { font-size: 20px; margin-bottom: 8px }
+#method h3 { margin-top: 24px }
+#distribution .button { margin-top: 24px; font-size: 16px; min-height: 50px; padding-inline: 20px }
+.starter { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px }
+.starter a { margin-top: 16px }
+.command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  background: #070714;
+  padding: 6px 8px 6px 18px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+.command code { color: var(--cyan); user-select: all }
+.copy-status { display: block; margin-top: 8px; font-size: 14px; color: #b7b7d9 }
+body .media-dialog { width: min(94vw, 1240px); background: #100f22; padding: 0 }
+.media-bar { padding: 10px 14px 10px 24px; border-bottom: 1px solid var(--line) }
+.media-bar h2 { font-size: 19px; margin: 0; letter-spacing: -.02em }
+.media-dialog video { display: block; width: 100%; height: auto; max-height: 70dvh; background: #000 }
+.media-footer { padding: 18px 24px; border-top: 1px solid var(--line); gap: 22px }
+.media-footer p, .media-footer .text-link { font-size: 15px }
+.zoom-scroll { overflow: auto; max-height: 65dvh; background: #080810 }
+.zoom-scroll:focus-visible { outline-offset: -3px }
+.zoom-scroll img { width: 100%; height: auto; min-width: 1100px }
+@media (max-width: 640px) {
+  body dialog { padding: 35px 24px 28px }
+  dialog .dialog-logo { width: 55px; height: 55px }
+  dialog p { font-size: 15px }
+  .media-footer { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px }
+  .media-footer .step-controls { align-self: center }
+  .media-bar { padding-left: 16px }
+  .media-bar h2 { font-size: 17px }
+  #connection .command { padding-left: 12px }
+  .command code { font-size: 14px }
+  .zoom-scroll { max-height: 51dvh }
+}

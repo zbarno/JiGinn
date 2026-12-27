@@ -1,0 +1,217 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--bar);
+  background: #040412f5;
+  border-bottom: 1px solid #9794df1e;
+  backdrop-filter: blur(18px);
+}
+.bar, .header-actions, .site-header nav { display: flex; align-items: center }
+.bar { height: 100%; justify-content: space-between }
+a.wordmark { gap: 0; font-size: 32px; font-weight: 800; letter-spacing: -.068em; line-height: 1 }
+.wordmark span { color: #42dfff }
+.wordmark img { margin-right: 7px; margin-left: -4px; transition: transform .35s }
+.wordmark:hover img { transform: rotate(-10deg) }
+.site-header nav { gap: clamp(26px, 2.8vw, 53px); font-size: 15.5px; font-weight: 540; color: #d0cfe4 }
+.site-header nav a { position: relative; padding: 13px 0 }
+.site-header nav a:hover, .site-header nav [aria-current] { color: white }
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: #9966ff;
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+.site-header nav a:is(:hover,[aria-current])::after { transform: scaleX(1) }
+.header-actions { gap: 25px }
+.header-actions .github-link { opacity: .9; padding: 10px 0 }
+.github-link img { width: 24px; height: 24px }
+.header-actions .github-link:hover { opacity: 1; transform: translateY(-2px) }
+.header-actions .button.small {
+  padding: 0 19px;
+  min-height: 43px;
+  font-size: 15px;
+  gap: 9px;
+  border: 1px solid #ab91fe6b;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #201836, #1a162f);
+}
+.header-actions .button:hover { border-color: #af8eff; box-shadow: 0 0 18px #7340ff40 }
+.site-header .menu-button, .mobile-github { display: none }
+
+.hero {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  background: #020113;
+  overflow: hidden;
+  min-height: clamp(575px, 46vw, 820px);
+}
+.scene { position: absolute; inset: 0; z-index: -1; max-width: 2000px; margin: 0 auto }
+.scene img {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: calc(100% - clamp(14px, 2.2vw, 42px));
+  object-fit: cover;
+  object-position: 44% bottom;
+  user-select: none;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent,black 5%,black 96%,transparent);
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg,#060611,transparent 10%),
+              linear-gradient(90deg,#08072852,transparent 57%);
+}
+@media (min-width: 2000px) {
+  .scene { mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent) }
+}
+/* Keep the play target inside the painted terminal, including its tighter mobile crop. */
+.scene .portal {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: 16%;
+  height: 24%;
+  border-radius: 13%;
+  background: radial-gradient(closest-side at 38% 52%,#48ebff55,transparent);
+  opacity: 0;
+  transition: opacity .25s;
+}
+.scene .portal:is(:hover,:focus-visible) { opacity: 1 }
+.portal span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  top: 93%;
+  gap: 7px;
+  background: #100a25;
+  border-radius: 22px;
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 620;
+  box-shadow: 0 1px 16px #8551ff7d;
+}
+.scene .portal, .stardust { z-index: 1 }
+.stardust { position: absolute; inset: 0; pointer-events: none }
+.stardust i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px 2px currentColor;
+}
+.hero .hero-content { position: relative; pointer-events: none; padding-block: 54px 76px }
+.hero-content > * { width: fit-content; pointer-events: auto }
+.hero .eyebrow { color: #c2a1ff; letter-spacing: .135em }
+.hero .sparkles { width: 21px; height: 21px; fill: #b793ff; stroke-width: 1.15 }
+.hero h1 {
+  font-size: clamp(68px, 6.55vw, 115px);
+  font-weight: 715;
+  letter-spacing: -.06em;
+  word-spacing: .018em;
+  line-height: 1.02;
+  margin: 20px 0 23px -.045em;
+}
+.hero .gradient { display: inline-block; padding-inline: .02em .07em; padding-bottom: .12em; margin-bottom: -.12em }
+.hero .lead {
+  max-width: min(39vw, 540px);
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.58;
+  color: #c9c9e2;
+  letter-spacing: -.012em;
+}
+.actions { display: flex; align-items: center; gap: 16px; margin-top: 35px }
+.actions .button { min-width: 175px }
+.providers { background: #080816; border-block: 1px solid var(--line) }
+.providers .wrap, .logos { display: flex; align-items: center; justify-content: space-between }
+.providers .wrap { gap: 7%; min-height: clamp(108px, 8.1vw, 140px); padding-inline: 2.5% }
+.providers h2.eyebrow { font-size: 12px; letter-spacing: .15em; color: #a3a1c1; white-space: nowrap }
+.logos { flex: 1; gap: 16px }
+.logos button { font-size: clamp(21px,1.7vw,28px); font-weight: 630; letter-spacing: -.045em; color: #ebecff; opacity: .74; min-height: 52px }
+.logos button:hover, .logos button:focus-visible { transform: translateY(-2px); opacity: 1 }
+.logos .mark { object-fit: contain; opacity: .92 }
+.logos [data-provider="claude"] { font-family: Georgia, serif; letter-spacing: -.036em; font-weight: 600 }
+.logos [data-provider="vllm"] { font-weight: 760 }
+
+@media (max-width: 1120px) {
+  .hero .lead { max-width: 43vw }
+  .hero .hero-content { padding-block: 56px 76px }
+  .providers .wrap { padding: 0 }
+  .scene img { height: calc(100% - 38px); object-position: 48% bottom }
+  .site-header nav { font-size: 14px; gap: 22px }
+  .header-actions { gap: 20px }
+}
+@media (max-width: 960px) {
+  .hero { min-height: clamp(474px, 57vw, 548px) }
+  .hero .hero-content { padding-block: 52px 66px }
+  .hero .eyebrow { font-size: 11px }
+  .hero h1 { font-size: 7vw; margin-block: 17px }
+  .hero .lead { font-size: 17px }
+  .actions { margin-top: 25px; gap: 12px }
+  .actions .button { min-width: 0; min-height: 49px; padding: 0 19px; font-size: 16px }
+  .scene img { object-position: 48% bottom; height: calc(100% - 60px) }
+  .scene::after { background: linear-gradient(0deg, #060611, transparent 12%), linear-gradient(90deg,#04031cd4,transparent 60%) }
+  .bar .wordmark { font-size: 28px }
+  .bar .wordmark img { width: 42px; height: 42px }
+  .header-actions .button.small { font-size: 14px; min-height: 40px; padding-inline: 15px }
+  .site-header nav { gap: 19px }
+  .providers .wrap { gap: 5%; min-height: 96px }
+  .logos button { font-size: 19px; gap: 7px }
+  .logos .mark { width: 26px; height: 26px }
+}
+@media (max-width: 855px) {
+  .site-header nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #09091a;
+    padding: 14px 6% 24px;
+    font-size: 17px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 30px 36px #02021399;
+  }
+  .site-header nav[data-visible] { display: grid; gap: 0 }
+  .mobile-github { display: flex; align-items: center; gap: 8px }
+  .header-actions { gap: 12px }
+  .site-header .menu-button { display: inline-flex; margin-right: -9px; font-size: 20px }
+  .header-actions .github-link, .menu-button[aria-expanded="false"] .x, .menu-button[aria-expanded="true"] .menu { display: none }
+}
+@media (max-width: 760px) {
+  .bar .wordmark img { width: 38px; height: 38px; margin-right: 5px }
+  .header-actions .button.small { font-size: 14px; padding-inline: 13px; min-height: 38px }
+  .hero { display: flex; flex-direction: column-reverse; min-height: 0; background: #030215 }
+  .hero .hero-content { padding-block: 51px 0; display: flex; align-items: center; flex-direction: column; text-align: center }
+  .hero h1 { font-size: clamp(40px,13.45vw,76px); margin-block: 16px; letter-spacing: -.06em }
+  .hero .lead { max-width: min(97%, 425px); font-size: clamp(16px, 3.6vw, 18px); line-height: 1.55; text-wrap: balance }
+  .actions { gap: 13px; margin-top: 25px }
+  .actions .button { padding-inline: 20px; min-height: 50px }
+  .scene { position: relative; width: min(100%, 560px); aspect-ratio: 1.19; margin-top: 12px }
+  .scene img { height: 100%; object-position: 99% bottom; mask-image: linear-gradient(transparent, black 9%, black 96%, transparent) }
+  .scene .portal { left: 4%; width: 31% }
+  .portal span { top: 77% }
+  .scene::after { background: linear-gradient(0deg,#060611,transparent 10%) }
+  .providers .wrap { flex-direction: column; gap: 14px; padding-block: 27px }
+  .providers h2.eyebrow { font-size: 11px }
+  .logos { width: min(100%, 430px); display: grid; grid-template-columns: auto auto; justify-content: space-around; gap: 8px 16px }
+  .logos button { min-height: 40px; font-size: 19px }
+}
+@media (max-width: 385px) {
+  .actions { gap: 9px }
+  .actions .button { padding-inline: 12px; font-size: 15px; gap: 8px }
+  .hero .eyebrow { font-size: 10px }
+  .logos button { font-size: 16px }
+  .bar .wordmark { font-size: 24px }
+  .header-actions { gap: 5px }
+}

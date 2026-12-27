@@ -1,0 +1,83 @@
+const steps = [
+  {
+    name: 'Plan', image: 'plan',
+    alt: 'The Plan tab lists a single file and the required content check. Approval is pending.',
+    copy: 'Write a short line to a text file with exactly one trailing newline. JiGinn shows the file, the assumption, and the check for approval.',
+  },
+  {
+    name: 'Review', image: 'review',
+    alt: 'A generated Python script awaits review in the right pane.',
+    copy: 'The first Python script goes to a separate review pass. In this test, the reviewer asks for a more explicit check of the file contents.',
+  },
+  {
+    name: 'Run', image: 'execution',
+    alt: 'The revised script is executing on attempt one, with output streaming to the activity pane.',
+    copy: 'The revised script writes the file and checks its exact bytes in an isolated workspace. The command and its output stay with the run.',
+  },
+  {
+    name: 'Repair', image: 'repair',
+    alt: 'The activity pane shows a second attempt. Revision three is selected and the check count reads one of one.',
+    copy: 'A scripted review finding triggers a repair even after a passing check. JiGinn reviews the next revision before it runs again.',
+  },
+  {
+    name: 'Deliver', image: 'completed',
+    alt: 'The Deliver tab confirms that the reviewed changes were applied after two attempts.',
+    copy: 'The reviewed file reaches the project folder. The run keeps the earlier attempts, the checks, and the final change together.',
+  },
+]
+
+export function initTour() {
+  const list = document.querySelector('.tour-steps')
+  const capture = document.querySelector('#capture')
+  const zoom = document.querySelector('#zoom')
+  const detail = zoom.querySelector('img')
+  let index = 0
+
+  function show(next) {
+    index = (next + steps.length) % steps.length
+    const step = steps[index]
+    for (const [i, button] of [...list.children].entries()) {
+      button.setAttribute('aria-pressed', i === index)
+    }
+    capture.src = '/terminal/' + step.image + '.png'
+    capture.alt = step.alt
+    document.querySelector('#phase').textContent = step.name.toLowerCase()
+    document.querySelector('#step-copy').textContent = step.copy
+    document.querySelector('#zoom-title').textContent = (index + 1) + ' / ' + steps.length + ' · ' + step.name
+    document.querySelector('#zoom-description').textContent = step.copy
+    if (zoom.open) updateDetail()
+  }
+
+  function updateDetail() {
+    detail.src = capture.src
+    detail.alt = capture.alt
+    // On narrow screens, start on the pane that shows the selected step.
+    const script = index > 0 && index < steps.length - 1
+    detail.parentElement.scrollTo(index ? detail.clientWidth : 0, script ? detail.clientHeight * .39 : 0)
+  }
+
+  steps.forEach((step, i) => {
+    const button = document.createElement('button')
+    const number = document.createElement('span')
+    number.textContent = String(i + 1).padStart(2, '0')
+    button.append(number, step.name)
+    button.addEventListener('click', () => show(i))
+    list.append(button)
+  })
+  for (const button of document.querySelectorAll('[data-step]')) {
+    button.addEventListener('click', () => show(index + Number(button.dataset.step)))
+  }
+  for (const button of document.querySelectorAll('[data-open="zoom"]')) {
+    button.addEventListener('click', updateDetail)
+  }
+  for (const section of [list, zoom]) {
+    section.addEventListener('keydown', event => {
+      if (event.target.matches('.zoom-scroll')) return
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      event.preventDefault()
+      show(index + (event.key === 'ArrowRight' ? 1 : -1))
+      if (section === list) list.children[index].focus()
+    })
+  }
+  show(0)
+}
