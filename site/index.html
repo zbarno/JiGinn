@@ -246,6 +246,20 @@
           <details>
             <summary>Can JiGinn spot a mistake in a proposed test?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Sometimes. Suppose an example expects 9, but its reference calculation gives 7. For supported Python comparisons, JiGinn can flag that disagreement before approval without running your project. The reviewer has to check the rule against your spec. It can keep other commands unchanged. You still see the full plan and decide whether to approve it.</p>
+            <fieldset class="faq-example pairing">
+              <legend>Example · Pick a song from a playlist</legend>
+              <label><input type="radio" name="pairing" value="all" checked>All pairs</label>
+              <label><input type="radio" name="pairing" value="linked">Linked pairs</label>
+              <output aria-atomic="true">
+                <span class="song-grid" aria-hidden="true">
+                  <span>List size</span><span>Play 1st</span><span>Play 2nd</span>
+                  <span>1 song</span><b>OK</b><b class="exception"><span class="all">Missing</span><span class="linked">Error test</span></b>
+                  <span>2 songs</span><b>OK</b><b>OK</b>
+                </span>
+                <span class="all"><strong>One impossible request.</strong> Mixing every list size with every position asks a one-song playlist to play a second song. A test expecting music would reject a correct player.</span>
+                <span class="linked"><strong>Three plays and one error.</strong> The experimental Jig can keep each list size with a valid position and test the missing song separately. The reviewer still has to check the pairs against your spec.</span>
+              </output>
+            </fieldset>
           </details>
           <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>

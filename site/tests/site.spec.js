@@ -127,10 +127,17 @@ test.describe('animated scenes', () => {
   test('after navigating to #tour, switching images never returns to the section anchor', async ({ page }) => {
     await page.locator('nav a[href="#tour"]').click()
     await expect(page).toHaveURL(/#tour$/)
-    await expect.poll(() => page.locator('#tour').evaluate(el => {
+    // Firefox can travel the last two pixels of a smooth scroll over
+    // several frames. Finish that navigation before panning away from it.
+    await expect.poll(() => page.locator('#tour').evaluate(async el => {
       const bar = document.querySelector('.site-header')
-      return Math.abs(el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom)
-    })).toBeLessThan(2)
+      const position = scrollY
+      for (let frame = 0; frame < 4; frame++) {
+        await new Promise(resolve => requestAnimationFrame(resolve))
+        if (scrollY !== position) return false
+      }
+      return Math.abs(el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom) < 2
+    })).toBe(true)
     const steps = page.locator('.tour-steps button')
     await steps.first().evaluate(el => scrollBy({ top: el.getBoundingClientRect().top - 130, behavior: 'instant' }))
     const position = () => page.evaluate(() => [scrollY, history.length])

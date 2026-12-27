@@ -173,6 +173,22 @@ test('a proposed test disagreement goes back to review before approval', async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
+test('the playlist example keeps expected errors separate from successful plays', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.locator('summary').filter({ hasText: 'a mistake in a proposed test' }).press('Enter')
+  const pair = page.getByRole('group', { name: /Pick a song/ })
+  const result = pair.getByRole('status')
+  await page.keyboard.press('Tab')
+  await expect(pair.getByRole('radio', { name: 'All pairs' })).toBeFocused()
+  await expect(result.getByText('Missing', { exact: true })).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(pair.getByRole('radio', { name: 'Linked pairs' })).toBeChecked()
+  await expect(result.getByText('Error test', { exact: true })).toBeVisible()
+  await expect(result.getByText('Missing', { exact: true })).toBeHidden()
+  await expect(result).toContainText('reviewer still has to check', { useInnerText: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
 test('the file change FAQ explains when a changed input stops writes', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   const item = page.locator('details').filter({ hasText: 'When does JiGinn change my files?' })

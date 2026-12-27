@@ -227,7 +227,7 @@
 .priority-example + p code { white-space: nowrap }
 .priority-example:has([value="cart"]:checked) output span:last-child,
 .priority-example:has([value="search"]:checked) output span:first-child { display: none }
-.repair-example label {
+.pairing label, .repair-example label {
   flex: 1;
   justify-content: center;
   min-height: 44px;
@@ -256,6 +256,33 @@
 .repair-example:has([value="start"]:not(:checked)) .start,
 .repair-example:has([value="code"]:not(:checked)) .code,
 .repair-example:has([value="test"]:not(:checked)) .test { visibility: hidden }
+.pairing { max-width: 510px }
+.pairing output { display: grid }
+.pairing output > span:not(.song-grid) { grid-area: 2 / 1 }
+.pairing:has([value="all"]:checked) .linked,
+.pairing:has([value="linked"]:checked) .all { visibility: hidden }
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 14px;
+  text-align: center;
+  font: 490 13px/2.5 var(--mono);
+}
+.song-grid b {
+  color: var(--cyan);
+  background: #66e6ff10;
+  border-radius: 6px;
+  border: 1px solid #66e6ff36;
+}
+.song-grid .exception { display: grid; color: var(--gold); border-color: #ffc67466; background: #ffc67410 }
+.song-grid .exception span { grid-area: 1 / 1 }
+.pairing:has([value="linked"]:checked) .exception {
+  color: #ccbbff;
+  border: 1px dashed var(--purple);
+  background: #9369ff19;
+}
 .closing {
   padding: clamp(60px,5.5vw,110px) 6% clamp(125px,12vw,200px);
   background: linear-gradient(#060611,transparent 18%,transparent 95%,#060611), url("/images/skyline.webp") center / cover;
