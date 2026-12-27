@@ -126,3 +126,14 @@ test('the verification FAQ explains the limit of passing tests', async ({ page }
   await question.press('Space')
   await expect(page.locator('details[open]')).toHaveCount(0)
 })
+
+test('a proposed test disagreement goes back to review before approval', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  const item = page.locator('details').filter({ hasText: 'a mistake in a proposed test' })
+  await item.locator('summary').press('Enter')
+  await expect(item.locator('p')).toBeVisible()
+  await expect(item).toContainText('supported Python comparisons')
+  await expect(item).toContainText('without running your project')
+  await expect(item).toContainText('You still see the full plan')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})

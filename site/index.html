@@ -220,6 +220,10 @@
             <p>Classic is the default workflow. It keeps the failed attempt and can use the output to guide a repair. If an edit breaks an earlier check, JiGinn can return to a verified copy and try again. Retries are limited.</p>
           </details>
           <details>
+            <summary>Can JiGinn spot a mistake in a proposed test?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>Sometimes. Suppose an example expects 9, but its reference calculation gives 7. For supported Python comparisons, JiGinn can flag that disagreement before approval without running your project. The reviewer has to check the rule against your spec. It can keep other commands unchanged. You still see the full plan and decide whether to approve it.</p>
+          </details>
+          <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Yes. A test might check a calculation and miss how someone uses it through a command or screen. In autonomous runs, a separate review can flag gaps before delivery. The experimental Jig points that review toward parts of your spec with the least direct evidence.</p>
           </details>
