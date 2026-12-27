@@ -120,7 +120,7 @@ test('keyboard users can inspect the scripted command approval example', async (
   await expect(full).toHaveAttribute('href', '/terminal/replacement.png')
   const image = full.locator('img')
   await expect(image).toHaveAttribute('alt', /Jig 2.*Python check.*interactive-result\.txt/)
-  await expect.poll(() => image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([1220, 720])
+  await expect.poll(() => image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([1440, 800])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
