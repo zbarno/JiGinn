@@ -213,8 +213,15 @@ function drawTrail(ctx, trail, time) {
     }
     if (band) ctx.stroke()
   }
-  // Clear only the previous trail and its soft glow on the next frame.
-  return { x: left - 50, y: top - 50, width: right - left + 100, height: bottom - top + 100 }
+  // Fade the combined trail so even overlapping lights stay at half opacity.
+  const bounds = { x: left - 50, y: top - 50, width: right - left + 100, height: bottom - top + 100 }
+  ctx.save()
+  ctx.globalCompositeOperation = 'destination-out'
+  ctx.globalAlpha = .5
+  ctx.fillStyle = '#000'
+  ctx.fillRect(bounds.x, bounds.y, bounds.width, bounds.height)
+  ctx.restore()
+  return bounds
 }
 
 export function initParticles() {
@@ -269,8 +276,8 @@ export function initParticles() {
     }
     if (dirty) ctx.clearRect(dirty.x, dirty.y, dirty.width, dirty.height)
     else ctx.clearRect(0, 0, width, height)
-    if (activeBurst && !activeBurst(ctx, time)) activeBurst = null
     dirty = drawTrail(ctx, trail, time)
+    if (activeBurst && !activeBurst(ctx, time)) activeBurst = null
     if (activeBurst) dirty = null
     if (trail.length || activeBurst) request()
     else stop()
