@@ -23,6 +23,13 @@ dialog h2 { font-size: clamp(27px,3.5vw,35px); letter-spacing: -.045em; margin: 
 dialog p { color: #c6c6df }
 dialog h3 { font-size: 20px; margin-bottom: 8px }
 #method h3 { margin-top: 24px }
+.trial-pairs { width: 100%; margin: 20px 0; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.trial-pairs caption { text-align: left; color: #c6c6df; font-size: 14px; padding-bottom: 8px }
+.trial-pairs :is(td, th) { padding: 10px 4px; border-bottom: 1px solid var(--line); text-align: right }
+.trial-pairs th { font-size: 14px; color: #dcd2ff }
+.trial-pairs th:first-child { text-align: left }
+.trial-pairs td { font-size: 20px; font-weight: 600 }
+.trial-pairs span { display: block; font-size: 14px; font-weight: 400; color: #c6c6df }
 #distribution .button { margin-top: 24px; font-size: 16px; min-height: 50px; padding-inline: 20px }
 .starter { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px }
 .starter a { margin-top: 16px }

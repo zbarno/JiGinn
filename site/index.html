@@ -223,7 +223,7 @@
               <a href="/terminal/replacement.png" aria-label="Open the full-size approval example">
                 <img src="/terminal/replacement.png" width="1440" height="800" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">
               </a>
-              <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly, including project hooks, isolated copies of the original files and temporary edits.</figcaption>
+              <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly. It can run project hooks and try the same temporary edits on copies of the original and staged files.</figcaption>
             </figure>
           </details>
           <details>
@@ -264,7 +264,7 @@
           </details>
           <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. A test might check a calculation and miss how someone uses it through a command or screen. An independent reviewer compares the staged product and fresh evidence against your original request. If a claim is uncertain, the reviewer can propose a read-only Jig to test it on isolated copies. The investigation needs authorization and cannot approve delivery. A missed requirement can still block delivery.</p>
+            <p>Yes. A test might check a calculation and miss how someone uses it through a command or screen. An independent reviewer compares the staged product and fresh evidence against your original request. If a claim is uncertain, the reviewer can propose a read-only Jig to test it on isolated copies. The investigation needs authorization. A fresh reviewer checks how the Jig reached its conclusions before deciding whether the evidence supports delivery. A missed requirement can still block delivery.</p>
           </details>
           <details>
             <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -365,14 +365,24 @@
     <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
     <h2 id="method-title">How we measure</h2>
-    <h3>What the first 18 development runs showed</h3>
-    <p>We tested successive builds on synthetic tasks. JiGinn delivered nine projects. One met all acceptance criteria. Seven passed external checks, but independent review found missing behavior or tests. One kept the original file permissions, which the evaluator rejected. A later check in isolation found a defect in that project. Nine runs ended without delivery. The formal benchmark remains paused.</p>
-    <p>Of 195 Jigs, 101 changed files and ran a check. Nine combined edits with multiple checks. These counts exclude Rust’s fresh verification.</p>
-    <h3>What the latest tests missed</h3>
-    <p>The latest delivery passed all 19 groups of external checks. Two independent reviewers noticed that it could silently drop an error at the end of a stream. We replayed the same input on isolated copies. The original program reported the error and the new one skipped it. The delivery scored 454/500 and missed acceptance.</p>
-    <h3>One earlier comparison</h3>
-    <p>Only the accepted delivery qualified for a Codex comparison. Both used the same model at medium reasoning effort and passed all 23 independent checks. Blind reviewers scored JiGinn 486/500 and Codex 480/500. Codex lacked a required temporary directory and used a different one for testing. This difference and the selection of a successful run prevent a fair performance claim.</p>
-    <p>Estimated API costs on that task were $0.0441 for JiGinn and $0.0073 for Codex. Across all 18 JiGinn runs, 268 metered requests cost an estimated $0.6063. One interrupted request had no usage data, so total cost is unknown. External grading is separate.</p>
+    <h3>What the first 20 development runs showed</h3>
+    <p>We tested successive builds on synthetic tasks. JiGinn delivered eleven projects. Three met all acceptance criteria. Seven passed external checks, but independent review found missing behavior or tests. One kept the original file permissions, which the evaluator rejected. A later check in isolation found a defect in that project. Nine runs ended without delivery. The formal benchmark remains paused.</p>
+    <p>Of 202 Jigs, 108 changed files and ran a check. Sixteen combined edits with multiple checks. These counts exclude Rust’s fresh verification.</p>
+    <h3>Two recent comparisons</h3>
+    <p>Only accepted JiGinn deliveries qualified for comparison. Both tools passed all 26 groups of external checks on the C17 project and all 16 on the Python project.</p>
+    <table class="trial-pairs">
+      <caption>Blind scores out of 500 and estimated API cost</caption>
+      <thead><tr><th scope="col">Project</th><th scope="col">JiGinn</th><th scope="col">Codex</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">C17</th><td>473<span>$0.0139</span></td><td>479<span>$0.0063</span></td></tr>
+        <tr><th scope="row">Python</th><td>474<span>$0.0203</span></td><td>480<span>$0.0054</span></td></tr>
+      </tbody>
+    </table>
+    <p>Codex led by six points on each task. Documentation accounted for the difference on C17. On Python, Codex kept a starter command test that JiGinn replaced. JiGinn used more output tokens and less cached input on both tasks.</p>
+    <p>JiGinn recorded 5 and 7 requests to its model broker. Codex recorded 17 and 9 usage increments respectively. A broker request can include multiple internal calls.</p>
+    <h3>One provisional comparison</h3>
+    <p>On an earlier C17 project, JiGinn scored 486/500 at $0.0441 and Codex scored 480/500 at $0.0073. Codex used a different temporary directory when the required one was missing. That difference and the small, selected sample prevent a fair performance claim.</p>
+    <p>Across all 20 JiGinn runs, 280 metered requests cost an estimated $0.6405. One interrupted request had no usage data, so total cost is unknown. External grading is separate.</p>
     <h3>Match the starting point</h3>
     <p>Both harnesses get the same task, starter files, model, and reasoning effort. Each run starts in a fresh workspace without coaching from the evaluator.</p>
     <h3>Review the delivered work</h3>
