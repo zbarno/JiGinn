@@ -19,8 +19,9 @@ test('each metric distinguishes the paused comparison from published pairs', asy
     await expect(page.locator('#metric-title')).toHaveText(metric.title)
     await expect(page.locator('#metric-detail')).toHaveText(metric.detail)
     if (!report) {
-      await expect(status).toContainText('Comparison paused')
-      await expect(status).toContainText('No JiGinn delivery qualified for scoring against Codex')
+      await expect(status).toContainText('Formal comparison paused')
+      await expect(status).toContainText('different test environments')
+      await expect(page.locator('#method')).toContainText('prevent a fair performance claim')
       await expect(page.locator('#results')).toBeEmpty()
       continue
     }

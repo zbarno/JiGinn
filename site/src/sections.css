@@ -142,7 +142,7 @@
   margin: 42px auto 24px;
   max-width: 850px;
 }
-.tour-steps button { font-weight: 620; padding: 10px 17px; color: var(--text); border-radius: 10px }
+.tour-steps button { scroll-margin-top: 2px; font-weight: 620; padding: 10px 17px; color: var(--text); border-radius: 10px }
 .tour-steps button:hover { background: #ae8eff0d }
 .tour-steps button span { font: 13px var(--mono); color: var(--faint) }
 .tour-steps button[aria-pressed=true] { background: #9369ff26; color: #fff; box-shadow: inset 0 0 0 1px #9771ff63 }

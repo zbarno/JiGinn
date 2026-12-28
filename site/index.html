@@ -148,7 +148,7 @@
             <div id="results"></div>
           </div>
           <div class="bench-footer">
-            <span id="report-status"><span><strong>Comparison paused.</strong> No JiGinn delivery qualified for scoring against Codex.</span></span>
+            <span id="report-status"><span><strong>Formal comparison paused.</strong> One early trial had different test environments.</span></span>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
           </div>
         </div>
@@ -364,6 +364,10 @@
     <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
     <h2 id="method-title">How we measure</h2>
+    <h3>What the first paired trial showed</h3>
+    <p>In the first seven development runs of the revised harness, JiGinn delivered two projects. One passed all acceptance checks and opened a Codex comparison. Both used the same model at medium reasoning effort and passed all 23 independent checks. Blind reviewers scored JiGinn 486/500 and Codex 480/500.</p>
+    <p>Codex lacked a required temporary directory and used a different one for testing. That difference and the selection of a successful run prevent a fair performance claim. The formal benchmark remains paused.</p>
+    <p>On this task the estimated API cost was $0.0441 for JiGinn and $0.0073 for Codex. All seven JiGinn runs together cost an estimated $0.1852. These figures exclude external grading.</p>
     <h3>Match the starting point</h3>
     <p>Both harnesses get the same task, starter files, model, and reasoning effort. Each run starts in a fresh workspace without coaching from the evaluator.</p>
     <h3>Review the delivered work</h3>
