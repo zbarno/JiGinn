@@ -105,7 +105,7 @@
           <div class="layer-copy">
             <p class="eyebrow">02 / Python</p>
             <h3>Run the repeatable work</h3>
-            <p>A Jig can try temporary edits, run an approved browser check and use the results to refine a fix. Later Jigs can reuse its functions.</p>
+            <p>A Jig can compile code, test a fix in a browser and try another approach. Later Jigs can import its Python modules and reuse saved data.</p>
           </div>
         </article>
         <article>
@@ -233,12 +233,13 @@
           <details>
             <summary>When does JiGinn change my files?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>JiGinn starts with a snapshot. Each Jig works on an isolated copy without external network access. A safety check can trigger extra review before a Jig runs.</p>
+            <p>For a new assignment, you can authorize a specific public download or read-only MCP tool call. Rust saves the response for the Jig. The program gets the data without access to your browser, credentials or network.</p>
             <p>When the work is ready, JiGinn runs fresh checks and requests an independent review. Rust checks that the staged files still match the verified version.</p>
             <p>Before applying changes, JiGinn checks permissions and looks for conflicts in your project. Permission to run a test never authorizes overwriting an existing file. Replacing or deleting a file and restoring a deleted Git file each need explicit confirmation.</p>
           </details>
           <details>
             <summary>What should I check before approving a Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Read the target, command and possible effects. Press <kbd>I</kbd> to inspect the Jig and press it again to return. If the request goes beyond your plan, deny it.</p>
+            <p>Read the target, command and possible effects. Check whether you are allowing local tools, subprocesses and private files for one Jig or the rest of the session. Press <kbd>I</kbd> to inspect the Jig and press it again to return. If the request goes beyond your plan, deny it.</p>
             <figure class="approval-example">
               <button class="screenshot" type="button" data-open="zoom" data-zoom-title="Approval example" aria-label="Open the full-size approval example">
                 <img src="/terminal/replacement.png" width="1440" height="800" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">
@@ -290,7 +291,7 @@
           <details>
             <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>A rejected proposal never runs. JiGinn keeps the reason so the model can write a new Jig against the unchanged workspace.</p>
-            <p>If a Jig runs and stops halfway, the next Jig can inspect the files it left behind. It can also load a saved helper, such as a tool for renaming symbols. Private helpers stay out of the delivered project.</p>
+            <p>If a Jig runs and stops halfway, the next Jig can inspect the files it left behind. It can load a saved helper, open a database or read the full test log. The model can work from a short summary. Private helpers stay out of the delivered project.</p>
           </details>
           <details>
             <summary>What if a reviewer is wrong?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -404,10 +405,11 @@
     <h3>One provisional comparison</h3>
     <p>On an earlier C17 project, JiGinn scored 486/500 at $0.0441 and Codex scored 480/500 at $0.0073. Codex used a different temporary directory when the required one was missing. That difference and the small, selected sample prevent a fair performance claim.</p>
     <p>Across the first 20 synthetic JiGinn runs, 280 metered requests cost an estimated $0.6405. One interrupted request had no usage data, so total cost is unknown. External grading is separate.</p>
-    <h3>Four further synthetic runs</h3>
+    <h3>Five further synthetic runs</h3>
     <p>A command-line project passed all 18 external checks. The evaluator expected a generated file the task excluded. A separate audit found two untested promises. The next delivery passed its internal checks and only 8 of 23 external checks. Independent review found two defects that silently changed the output.</p>
     <p>Neither delivery qualified for comparison. In the third run, review caught an unwanted build file. The fourth run needed a browser file outside the approved list. Both runs stopped before publication.</p>
-    <p>Across 24 synthetic runs, JiGinn delivered 13 projects and three met all acceptance criteria. The 341 metered requests cost an estimated $0.8329.</p>
+    <p>The fifth run produced a delivery that scored 476/500 in blind review. One extra caption broke the same requirement in ten browser checks. Seven of 17 groups passed, so the delivery did not qualify for comparison.</p>
+    <p>Across 25 synthetic runs, JiGinn delivered 14 projects and three met all acceptance criteria. The 350 metered requests cost an estimated $0.8571. One request remains unpriced.</p>
     <h3>One larger development task</h3>
     <p>Across four attempts on one web application, JiGinn made no delivery. Three earlier builds used an estimated $1.5514 in total. The revised harness used $0.1263 across 35 requests to its model broker. Using the same model and reasoning effort, Codex delivered a submission that scored 275/500 at an estimated $0.0178.</p>
     <p>On the fourth attempt, 22 of 26 Jigs ran multiple checks. The suite passed, but independent review found unresolved defects. We stopped after repeated investigations left the application unchanged. There is no JiGinn delivery score for this task.</p>
