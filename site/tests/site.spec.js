@@ -62,6 +62,19 @@ test('the painted terminal opens the video and respects reduced motion', async (
   await expect(portal).toBeFocused()
 })
 
+// The active navigation link can change before smooth scrolling finishes.
+async function settleSection(page, target) {
+  await expect.poll(() => page.locator(target).evaluate(async el => {
+    const bar = document.querySelector('.site-header')
+    const position = scrollY
+    for (let frame = 0; frame < 4; frame++) {
+      await new Promise(resolve => requestAnimationFrame(resolve))
+      if (scrollY !== position) return false
+    }
+    return Math.abs(el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom) < 2
+  })).toBe(true)
+}
+
 test.describe('animated scenes', () => {
   test.use({ reducedMotion: 'no-preference' })
 
@@ -116,8 +129,19 @@ test.describe('animated scenes', () => {
     })
     await expect(link).toHaveAttribute('aria-current', 'location')
     await expect(layer).toHaveCount(0)
+    await settleSection(page, '#benchmarks')
+    const before = await page.evaluate(() => scrollY)
     await link.press('Enter')
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    await expect(layer).toHaveCount(0, { timeout: 350 })
+    await settleSection(page, '#benchmarks')
+    expect(await page.evaluate(() => scrollY)).toBe(before)
+    // Reproduce the one-pixel focus adjustment seen in WebKit.
+    await link.focus()
+    await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), before - 1)
+    expect(await page.evaluate(() => scrollY)).toBe(before - 1)
+    await link.press('Enter')
+    await settleSection(page, '#benchmarks')
     await expect(layer).toHaveCount(0, { timeout: 350 })
     await page.locator('header .wordmark').press('Enter')
     await expect(layer).toBeVisible()
@@ -127,17 +151,7 @@ test.describe('animated scenes', () => {
   test('after navigating to #tour, switching images never returns to the section anchor', async ({ page }) => {
     await page.locator('nav a[href="#tour"]').click()
     await expect(page).toHaveURL(/#tour$/)
-    // Firefox can travel the last two pixels of a smooth scroll over
-    // several frames. Finish that navigation before panning away from it.
-    await expect.poll(() => page.locator('#tour').evaluate(async el => {
-      const bar = document.querySelector('.site-header')
-      const position = scrollY
-      for (let frame = 0; frame < 4; frame++) {
-        await new Promise(resolve => requestAnimationFrame(resolve))
-        if (scrollY !== position) return false
-      }
-      return Math.abs(el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom) < 2
-    })).toBe(true)
+    await settleSection(page, '#tour')
     const steps = page.locator('.tour-steps button')
     await steps.first().evaluate(el => scrollBy({ top: el.getBoundingClientRect().top - 130, behavior: 'instant' }))
     const position = () => page.evaluate(() => [scrollY, history.length])

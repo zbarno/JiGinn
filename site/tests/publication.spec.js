@@ -22,9 +22,10 @@ test('each metric distinguishes the paused comparison from published pairs', asy
       await expect(status).toContainText('Formal comparison paused')
       await expect(status).toContainText('different test environments')
       await expect(page.locator('#method')).toContainText('prevent a fair performance claim')
-      await expect(page.locator('#method')).toContainText('first 12 development runs')
-      await expect(page.locator('#method')).toContainText('159 Jigs')
-      await expect(page.locator('#method')).toContainText('$0.4720 in total')
+      await expect(page.locator('#method')).toContainText('first 15 development runs')
+      await expect(page.locator('#method')).toContainText('178 Jigs')
+      await expect(page.locator('#method')).toContainText('240 metered requests cost an estimated $0.5320')
+      await expect(page.locator('#method')).toContainText('total cost is unknown')
       await expect(page.locator('#results')).toBeEmpty()
       continue
     }

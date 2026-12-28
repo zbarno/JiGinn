@@ -287,6 +287,9 @@ export function initParticles() {
     request()
   }, { passive: true })
 
+  // Keyboard focus can nudge a settled anchor a few pixels. Only animate
+  // navigation when the intended and observed movement both clear that range.
+  const minTravel = 8
   // Capture the origin before a mobile menu or dialog hides the link. Only
   // start the burst once fragment navigation actually moves the document.
   document.addEventListener('click', event => {
@@ -300,7 +303,7 @@ export function initParticles() {
     const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
     const destination = Math.max(0, Math.min(root.scrollHeight - innerHeight,
       scrollY + target.getBoundingClientRect().top - padding))
-    if (Math.abs(destination - scrollY) < 1) return
+    if (Math.abs(destination - scrollY) < minTravel) return
     const rect = link.getBoundingClientRect()
     pendingLink = {
       event, hash: link.hash, from: scrollY, until: now() + .5,
@@ -309,7 +312,7 @@ export function initParticles() {
     }
   }, true)
   window.addEventListener('scroll', () => {
-    if (!pendingLink || pendingLink.from === scrollY) return
+    if (!pendingLink || Math.abs(pendingLink.from - scrollY) < minTravel) return
     const link = pendingLink
     pendingLink = null
     if (link.event.defaultPrevented || now() > link.until || location.hash !== link.hash) return
