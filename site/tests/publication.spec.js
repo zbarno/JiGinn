@@ -356,3 +356,31 @@ test('the measurement dialog describes tests without presenting results', async 
   await expect(trigger).toBeFocused()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
+
+test('score reasons survive keyboard scrolling with motion enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.locator('[data-study=baseline]').press('Enter')
+  await page.locator('[data-open=method]').focus()
+  for (const [index, task] of development.entries()) {
+    await page.keyboard.press('Tab')
+    const score = page.locator('.score').nth(index)
+    await expect(score).toBeFocused()
+    await expect(score).toBeInViewport({ ratio: 0.95 })
+    await expect(page.getByRole('tooltip')).toContainText(task.codex.reason)
+  }
+})
+
+test.describe('short landscape screens', () => {
+  test.use({ hasTouch: true, viewport: { width: 568, height: 320 } })
+  test('a second tap on the same spot dismisses an overlapping reason', async ({ page }) => {
+    const score = page.locator('.score').first()
+    await score.evaluate(button => button.scrollIntoView({ block: 'center' }))
+    const box = await score.boundingBox()
+    const tap = () => page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
+    await tap()
+    await expect(page.getByRole('tooltip')).toContainText(development[0].codex.reason)
+    await tap()
+    await expect(page.getByRole('tooltip')).toHaveCount(0)
+  })
+})

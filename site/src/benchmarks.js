@@ -134,7 +134,14 @@ function scoreNotes() {
     position()
   }
   function connect(button) {
-    button.addEventListener('focus', () => show(button))
+    button.addEventListener('focus', () => {
+      // A smooth keyboard scroll can otherwise dismiss the tip before it arrives.
+      if (button.matches(':focus-visible')) {
+        button.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      }
+      show(button)
+    })
+    button.nextElementSibling.addEventListener('click', close)
     button.addEventListener('blur', () => { if (active === button) close() })
     button.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') show(button)
