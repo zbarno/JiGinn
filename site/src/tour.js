@@ -18,8 +18,8 @@ const steps = [
   },
   {
     name: 'Repair', image: 'repair',
-    alt: 'On attempt two, Jig 3 reads the staged file and checks the exact bytes, including the final newline.',
-    copy: 'The check passes, but the scripted result reviewer asks for another attempt. Jig 3 verifies the bytes without rewriting the file.',
+    alt: 'Jig 3 checks the file and its final newline, then asks for independent verification of the existing bytes.',
+    copy: 'The scripted reviewer asks for a rewrite. Jig 3 checks the bytes and challenges the request without rewriting the file.',
   },
   {
     name: 'Deliver', image: 'completed',

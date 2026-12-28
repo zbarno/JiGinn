@@ -259,7 +259,7 @@ test('the demo plays, pauses on close, and leads to the six-step tour', async ({
     ['plan', 'only the requested file'],
     ['review', 'rejects it before it runs'],
     ['execution', 'Jig 2 writes the file'],
-    ['repair', 'without rewriting the file'],
+    ['repair', 'challenges the request without rewriting the file'],
     ['completed', 'fresh check and independent review'],
     ['analytics', 'Both attempts passed the final check'],
   ]
