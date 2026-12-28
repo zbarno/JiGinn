@@ -237,11 +237,11 @@ test('the file change FAQ separates verification and write permission', async ({
 
 test('OpsBoard includes every failed start with time, cost and an accessible reason', async ({ page }) => {
   const table = page.getByRole('table', { name: 'OpsBoard deliveries' })
-  await expect(page.locator('#study-scope')).toHaveText('JiGinn 0 of 9 · Codex 1 of 1')
+  await expect(page.locator('#study-scope')).toHaveText('JiGinn 0 of 10 · Codex 1 of 1')
   await expect(table.getByRole('columnheader')).toHaveText(['Run', 'Score / 500', 'Time', 'Est. cost'])
   const task = development.find(task => task.name === 'OpsBoard')
   const rows = table.locator('#results tr')
-  await expect(rows).toHaveCount(10)
+  await expect(rows).toHaveCount(11)
   for (const [index, run] of [task.codex, ...task.jiginn.toReversed()].entries()) {
     const row = rows.nth(index)
     await expect(row.getByRole('button')).toHaveText(String(run.score))
@@ -263,7 +263,8 @@ test('scores explain themselves on hover and keyboard focus with Escape dismissa
   await trigger.focus()
   await expect(tooltip).toBeVisible()
   await page.keyboard.press('Tab')
-  await expect(tooltip).toContainText('JiGinn #9')
+  await expect(tooltip).toContainText('JiGinn #10')
+  await expect(tooltip).toContainText(development[0].jiginn.at(-1).reason)
   await page.keyboard.press('Escape')
   await expect(tooltip).toHaveCount(0)
   await expect(page.locator('.score').nth(1)).toBeFocused()

@@ -47,6 +47,10 @@ export const development = [
         attempt: 9, status: 'failed', score: 0, seconds: 2104, usd: 0.02004011,
         reason: 'No delivery. A check waited for a running service to exit and repeatedly timed out.',
       },
+      {
+        attempt: 10, status: 'failed', score: 0, seconds: 2351, usd: 0.09889476,
+        reason: 'No delivery. Repeated changes to button names broke other checks without fixing the accessibility issue.',
+      },
     ],
   },
   {
