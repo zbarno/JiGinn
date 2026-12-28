@@ -288,6 +288,8 @@ test('the verification FAQ explains the limit of passing tests', async ({ page }
   await expect(answer).toContainText('investigation needs authorization')
   await expect(answer).toContainText('saves the full report and shows excerpts')
   await expect(answer).toContainText('A fresh reviewer checks the method')
+  await expect(answer).toContainText('reuse it in a newly authorized investigation')
+  await expect(answer).toContainText('still needs fresh evidence')
   await expect(answer).toContainText('missed requirement can still block delivery')
   await question.press('Space')
   await expect(page.locator('details[open]')).toHaveCount(0)
