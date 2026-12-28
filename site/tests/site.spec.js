@@ -220,7 +220,7 @@ test.describe('touch navigation', () => {
     const analytics = page.getByRole('button', { name: /07 Analytics/ })
     await analytics.tap()
     await expect(analytics).toBeInViewport({ ratio: 1 })
-    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText('4 Jigs, 3 executions and 9 model requests')
+    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText('4 Jigs, 3 executions and 10 model requests')
     await page.locator('.terminal-screen').tap()
     await expect(page.locator('#zoom [data-close]')).toBeInViewport({ ratio: 1 })
     const next = page.locator('#zoom [data-step="1"]')

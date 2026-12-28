@@ -19,7 +19,7 @@ const steps = [
   {
     name: 'Probe', image: 'probe',
     alt: 'The Review tab shows Jig 3 waiting for approval to compare the staged file with the requested bytes.',
-    copy: 'A reviewer designs a read-only probe from the original request. Once approved, Jig 3 checks all 14 bytes, including the final newline.',
+    copy: 'An observer uses the request and current check results to design a read-only probe. Once approved, Jig 3 checks all 14 bytes, including the final newline.',
   },
   {
     name: 'Repair', image: 'repair',
@@ -34,7 +34,7 @@ const steps = [
   {
     name: 'Analytics', image: 'analytics',
     alt: 'Analytics shows Jig 1 rejected, Jigs 2 through 4 executed, and all three final checks passed. Bars show each role’s share of model time.',
-    copy: 'JiGinn logged 4 Jigs, 3 executions and 9 model requests. All three final checks passed. Press M to compare activity by role.',
+    copy: 'JiGinn logged 4 Jigs, 3 executions and 10 model requests. All three final checks passed. Press M to compare activity by role.',
   },
 ]
 
