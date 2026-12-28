@@ -21,11 +21,6 @@ test('each metric distinguishes the paused comparison from published pairs', asy
     if (!report) {
       await expect(status).toContainText('Formal comparison paused')
       await expect(status).toContainText('different test environments')
-      await expect(page.locator('#method')).toContainText('prevent a fair performance claim')
-      await expect(page.locator('#method')).toContainText('first 15 development runs')
-      await expect(page.locator('#method')).toContainText('178 Jigs')
-      await expect(page.locator('#method')).toContainText('240 metered requests cost an estimated $0.5320')
-      await expect(page.locator('#method')).toContainText('total cost is unknown')
       await expect(page.locator('#results')).toBeEmpty()
       continue
     }
@@ -43,6 +38,29 @@ test('each metric distinguishes the paused comparison from published pairs', asy
   await expect(page.locator('#method')).toContainText('Blocked runs count as unfinished')
   await page.keyboard.press('Escape')
   await expect(page.locator('#method')).toBeHidden()
+})
+
+test('the paused benchmark separates development runs from the earlier comparison', async ({ page }) => {
+  test.skip(Boolean(report), 'A matched report is now available')
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.getByRole('button', { name: 'How we measure' }).click()
+  const method = page.getByRole('dialog', { name: 'How we measure' })
+  await expect(method).toContainText('first 16 development runs')
+  await expect(method).toContainText('successive builds on synthetic tasks')
+  await expect(method).toContainText('delivered seven projects. One met all acceptance criteria.')
+  await expect(method).toContainText('Five passed external checks, but independent review found missing behavior or tests')
+  await expect(method).toContainText('Nine runs ended without delivery')
+  await expect(method).toContainText('185 Jigs, 93 changed files and ran a check. Seven combined edits with multiple checks')
+  const latest = method.locator('p').filter({ hasText: 'latest delivery' })
+  await expect(latest).toContainText('passed all 18 groups of external checks')
+  await expect(latest).toContainText('product tests caught the original bug')
+  await expect(latest).toContainText('all nine product tests passed and three groups of external checks failed')
+  await expect(latest).toContainText('withheld acceptance')
+  await expect(method).toContainText('Only the accepted delivery qualified for a Codex comparison')
+  await expect(method).toContainText('prevent a fair performance claim')
+  await expect(method).toContainText('252 metered requests cost an estimated $0.5651')
+  await expect(method).toContainText('total cost is unknown')
+  expect(await method.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
 
 test('all release buttons offer a download only when a Linux build is published', async ({ page }) => {
