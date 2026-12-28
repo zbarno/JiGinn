@@ -32,7 +32,9 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 ## Release and benchmark data
 
-Edit [src/publication.js](src/publication.js) independently of the layout. Both exports start at `null`. A missing release shows **Release info**, GitHub notification instructions and the downloadable [starter spec](public/reading-list.md). A public release switches all three buttons to **Get JiGinn**. With no report, the site explains the method and why the comparison is paused. Update the status in [index.html](index.html) and its browser test if the comparison resumes before a report is public.
+Edit [src/publication.js](src/publication.js) independently of the layout. The `release` and `report` exports start at `null`. A missing release shows **Release info**, GitHub notification instructions and the downloadable [starter spec](public/reading-list.md). A public release switches all three buttons to **Get JiGinn**. With no report, the site explains the method and why the comparison is paused. Update the status in [index.html](index.html) and its browser test if the comparison resumes before a report is public.
+
+The expandable Codex baseline is independent of the paired report. Group assignment scores under `codexBaseline.final`, `.provisional` or `.restricted`. The mean uses only final grades. See [AGENTS.md](AGENTS.md) for publication and interaction guidelines.
 
 | Export | Fields to provide |
 | --- | --- |

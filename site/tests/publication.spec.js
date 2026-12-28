@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { release, report } from '../src/publication.js'
+import { codexBaseline, release, report } from '../src/publication.js'
 import { metrics } from '../src/benchmarks.js'
 
 test.beforeEach(async ({ page }) => {
@@ -38,6 +38,36 @@ test('each metric distinguishes the paused comparison from published pairs', asy
   await expect(page.locator('#method')).toContainText('Blocked runs count as unfinished')
   await page.keyboard.press('Escape')
   await expect(page.locator('#method')).toBeHidden()
+})
+
+test('the Codex scores expand independently of the matched comparison', async ({ page }) => {
+  const baseline = page.locator('#benchmarks .baseline')
+  const summary = baseline.locator('summary')
+  await expect(summary).toContainText('Codex quality baseline')
+  await expect(summary).toContainText('GPT-6-Luna · Medium effort')
+  await expect(summary).toContainText('343.6 / 500')
+  await expect(summary).toContainText('Mean of 10 final scores')
+  await expect(summary).toContainText('View 15 scores', { useInnerText: true })
+  await expect(baseline.locator('.score-groups')).toBeHidden()
+  await summary.press('Enter')
+  for (const [group, scores] of Object.entries(codexBaseline)) {
+    const list = baseline.locator('#' + group + '-scores')
+    await expect(list).toBeVisible()
+    await expect(list.locator('dt')).toHaveText(Object.keys(scores))
+    await expect(list.locator('dd')).toHaveText(Object.values(scores).map(String))
+    const bars = await list.locator('meter').evaluateAll(items => items.map(m => [m.value, m.max]))
+    expect(bars).toEqual(Object.values(scores).map(score => [score, 500]))
+  }
+  await expect(baseline).toContainText('Only final scores count toward the average')
+  for (const width of [1280, 761, 390, 320]) {
+    await page.setViewportSize({ width, height: 700 })
+    const tracks = await baseline.locator('meter').evaluateAll(items => items.map(m => m.clientWidth))
+    expect(Math.min(...tracks)).toBeGreaterThan(50)
+    expect(Math.max(...tracks) - Math.min(...tracks)).toBeLessThanOrEqual(1)
+    expect(await baseline.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  }
+  await summary.click()
+  await expect(baseline.locator('.score-groups')).toBeHidden()
 })
 
 test('the paused benchmark separates development runs from the earlier comparison', async ({ page }) => {
@@ -139,7 +169,7 @@ test('keyboard users can inspect the scripted command approval example', async (
   await page.setViewportSize({ width: 320, height: 720 })
   const answer = page.locator('details').filter({ hasText: 'before approving a Jig' })
   await answer.locator('summary').press('Enter')
-  const full = answer.getByRole('link', { name: /full-size approval/ })
+  const full = answer.getByRole('button', { name: /full-size approval/ })
   await page.keyboard.press('Tab')
   await expect(full).toBeFocused()
   await expect(answer).toContainText('I to inspect the Jig')
@@ -148,11 +178,43 @@ test('keyboard users can inspect the scripted command approval example', async (
   await expect(answer.locator('figcaption')).toContainText('run the Python check repeatedly')
   await expect(answer.locator('figcaption')).toContainText('project hooks and try the same temporary edits on copies of the original and staged files')
   await expect(page.locator('details').filter({ hasText: 'What happens if a check fails?' })).toContainText('disposable copy')
-  await expect(full).toHaveAttribute('href', '/terminal/replacement.png')
+  await expect(full).toHaveAttribute('aria-haspopup', 'dialog')
   const image = full.locator('img')
   await expect(image).toHaveAttribute('alt', /Jig 2.*Python check.*interactive-result\.txt/)
   await expect.poll(() => image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([1440, 800])
+  const url = page.url()
+  await full.press('Enter')
+  const zoom = page.getByRole('dialog', { name: 'Approval example' })
+  await expect(zoom).toBeVisible()
+  await expect(zoom.locator('img')).toHaveAttribute('src', /replacement\.png$/)
+  await expect(zoom.locator('img')).toHaveAttribute('alt', await image.getAttribute('alt'))
+  await expect(zoom.locator('#zoom-description')).toHaveText(await answer.locator('figcaption').textContent())
+  await expect(zoom.locator('.step-controls')).toBeHidden()
+  await page.keyboard.press('ArrowRight')
+  await expect(zoom.locator('img')).toHaveAttribute('src', /replacement\.png$/)
+  await page.keyboard.press('Escape')
+  await expect(full).toBeFocused()
+  await expect(answer).toHaveAttribute('open', '')
+  await expect(page).toHaveURL(url)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
+test('opening a FAQ screenshot and returning to the tour preserves the selected step', async ({ page }) => {
+  await page.getByRole('button', { name: /02 Review/ }).click()
+  await page.locator('#tour .terminal-screen').click()
+  await expect(page.locator('#zoom-title')).toHaveText('2 / 7 · Review')
+  await page.locator('#zoom [data-close]').click()
+  await page.locator('#faq summary').filter({ hasText: 'before approving' }).click()
+  await page.locator('#faq .screenshot img').click()
+  await expect(page.locator('#zoom-title')).toHaveText('Approval example')
+  await page.locator('#zoom [data-close]').click()
+  await page.getByRole('button', { name: 'Enlarge terminal screenshot' }).click()
+  await expect(page.locator('#zoom-title')).toHaveText('2 / 7 · Review')
+  await expect(page.locator('#zoom img')).toHaveAttribute('src', /review\.png$/)
+  const activeCaption = await page.locator('#step-copy [aria-hidden=false]').innerText()
+  await expect(page.locator('#zoom-description')).toHaveText(activeCaption, { useInnerText: true })
+  await page.locator('#zoom [data-step="1"]').click()
+  await expect(page.locator('#zoom-title')).toHaveText('3 / 7 · Run')
 })
 
 test('the recovery FAQ distinguishes rejected proposals from partial work', async ({ page }) => {

@@ -147,6 +147,26 @@
             </div>
             <div id="results"></div>
           </div>
+          <details class="baseline">
+            <summary>
+              <span class="baseline-label">Codex quality baseline <small>GPT-6-Luna · Medium effort</small></span>
+              <span class="baseline-mean"><strong id="mean-score"></strong> / 500 <small id="mean-scope"></small></span>
+              <span class="baseline-toggle"><span>View <span id="score-count"></span> scores</span><span>Hide scores</span><svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></span>
+            </summary>
+            <div class="score-groups">
+              <div>
+                <h3 id="final-title">Final scores</h3>
+                <dl id="final-scores" aria-labelledby="final-title"></dl>
+              </div>
+              <div>
+                <h3 id="provisional-title">Provisional scores</h3>
+                <dl id="provisional-scores" aria-labelledby="provisional-title"></dl>
+                <h3 id="restricted-title">Restricted review</h3>
+                <dl id="restricted-scores" aria-labelledby="restricted-title"></dl>
+                <p>Reviewers scored one Codex submission per assignment. Only final scores count toward the average. GateCrash covers the defensive portion only. JiGinn has no qualifying scores on these assignments yet.</p>
+              </div>
+            </div>
+          </details>
           <div class="bench-footer">
             <span id="report-status"><span><strong>Formal comparison paused.</strong> One early trial had different test environments.</span></span>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
@@ -220,9 +240,10 @@
             <summary>What should I check before approving a Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Read the target, command and possible effects. Press <kbd>I</kbd> to inspect the Jig and press it again to return. If the request goes beyond your plan, deny it.</p>
             <figure class="approval-example">
-              <a href="/terminal/replacement.png" aria-label="Open the full-size approval example">
+              <button class="screenshot" type="button" data-open="zoom" data-zoom-title="Approval example" aria-label="Open the full-size approval example">
                 <img src="/terminal/replacement.png" width="1440" height="800" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">
-              </a>
+                <svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#maximize"></use></svg>
+              </button>
               <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly. It can run project hooks and try the same temporary edits on copies of the original and staged files.</figcaption>
             </figure>
           </details>

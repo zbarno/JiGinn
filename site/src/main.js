@@ -43,13 +43,15 @@ function initNavigation() {
   indicateSection()
 }
 
-function initDialogs() {
+function initDialogs(prepareZoom) {
   const video = document.querySelector('video')
   for (const trigger of document.querySelectorAll('[data-open]')) {
     const dialog = document.getElementById(trigger.dataset.open)
     trigger.setAttribute('aria-haspopup', 'dialog')
     trigger.addEventListener('click', () => {
+      if (dialog.id === 'zoom') prepareZoom(trigger)
       dialog.showModal()
+      if (dialog.id === 'zoom') dialog.querySelector('.zoom-scroll').scrollTo(0, 0)
       if (dialog.id === 'demo') {
         if (!video.poster) video.poster = video.dataset.poster
         video.currentTime = 0
@@ -71,9 +73,9 @@ function initDialogs() {
 }
 
 initNavigation()
-initDialogs()
+const prepareZoom = initTour()
+initDialogs(prepareZoom)
 initMotion()
 initDistribution(release)
 initConnections()
 initBenchmarks(report)
-initTour()

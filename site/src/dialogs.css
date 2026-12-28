@@ -53,6 +53,7 @@ body .media-dialog { width: min(94vw, 1240px); background: #100f22; padding: 0 }
 .media-footer p, .media-footer .text-link { font-size: 15px }
 /* Let the image pane shrink on short screens so the caption and controls stay visible. */
 #zoom[open] { display: flex; flex-direction: column }
+#zoom .step-controls[hidden] { display: none }
 .zoom-scroll { overflow: auto; max-height: 65dvh; background: #080810 }
 .zoom-scroll:focus-visible { outline-offset: -3px }
 .zoom-scroll img { width: 100%; height: auto; min-width: 1100px }

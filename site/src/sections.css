@@ -193,7 +193,19 @@
 .questions details[open] .plus { transform: rotate(45deg) }
 .questions p { padding: 0 7% 24px 0; font-size: 16.5px; animation: appear .25s }
 .approval-example { max-width: 560px; margin: 0 0 26px }
-.approval-example a { display: block; cursor: zoom-in }
+.screenshot { display: block; width: 100%; position: relative; cursor: zoom-in; border-radius: 10px }
+.screenshot .icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background: #101022eb;
+  border: 1px solid #aea4ff54;
+  border-radius: 9px;
+}
+.screenshot:is(:hover,:focus-visible) .icon { border-color: var(--purple); color: var(--purple) }
 .approval-example img { border: 1px solid var(--line); border-radius: 10px; width: 100%; height: auto }
 .approval-example figcaption { margin-top: 12px; font-size: 15px; color: var(--text) }
 .approval-example strong { color: var(--gold) }

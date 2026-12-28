@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { metrics, comparisonRows } from '../src/benchmarks.js'
-import { release, report } from '../src/publication.js'
+import { codexBaseline, release, report } from '../src/publication.js'
 
 function nonempty(value) {
   assert.equal(typeof value, 'string')
@@ -27,6 +27,21 @@ test('a published Linux build needs an explicit version, platform and URL', () =
 test('the initial quality description agrees with the interactive metric', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   assert.ok(html.includes('<p id="metric-detail">' + metrics.quality.detail + '</p>'))
+})
+
+test('the original Codex baseline has 15 distinct assignments and 10 final grades', () => {
+  const assignments = Object.values(codexBaseline).flatMap(group => Object.entries(group))
+  assert.equal(assignments.length, 15)
+  assert.equal(new Set(assignments.map(([name]) => name)).size, 15)
+  for (const [name, score] of assignments) {
+    nonempty(name)
+    assert.ok(Number.isInteger(score) && score >= 0 && score <= metrics.quality.max)
+  }
+  const final = Object.values(codexBaseline.final)
+  assert.equal(final.length, 10)
+  assert.equal(final.reduce((sum, score) => sum + score) / final.length, 343.6)
+  assert.deepEqual(codexBaseline.provisional, { PatchDesk: 180, RepoTriage: 495, Needlework: 180, Switchyard: 180 })
+  assert.deepEqual(codexBaseline.restricted, { GateCrash: 348 })
 })
 
 test('a public report needs a citation and matched, in-range measurements', () => {

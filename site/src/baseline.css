@@ -1,0 +1,78 @@
+.baseline {
+  border-top: 1px solid var(--line);
+  background: linear-gradient(105deg, #62def50a, transparent 75%);
+}
+.baseline summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  padding: 20px 5%;
+  outline-offset: -4px;
+}
+.baseline summary::-webkit-details-marker { display: none }
+.baseline summary:hover { background: #62def506 }
+.baseline-label { font-size: 19px; font-weight: 650; letter-spacing: -.025em }
+.baseline-mean { font: 500 15px var(--mono); color: var(--text) }
+.baseline-mean strong { color: var(--cyan); font-size: 24px; letter-spacing: -.05em }
+.baseline small { display: block; font: 450 14px/1.5 var(--sans); letter-spacing: normal; color: var(--text) }
+.baseline-toggle { display: flex; align-items: center; gap: 10px; color: var(--cyan); font-weight: 620 }
+.baseline summary:hover .baseline-toggle { color: white }
+.baseline:not([open]) .baseline-toggle > span + span,
+.baseline[open] .baseline-toggle > span:first-child { display: none }
+.baseline[open] .plus { transform: rotate(45deg) }
+.score-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+  padding: 8px 5% 28px;
+}
+.score-groups h3 {
+  font: 600 13px/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gold);
+}
+.score-groups > div:first-child h3 { color: var(--cyan) }
+.score-groups dl {
+  --fill: var(--gold);
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 10px 16px;
+  align-items: center;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+#final-scores { --fill: var(--cyan) }
+.score-groups dd {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 0;
+  font: 500 14px var(--mono);
+}
+.score-groups meter {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 7px;
+  background: #ffffff10;
+  border: 0;
+  border-radius: 8px;
+}
+.score-groups meter::-webkit-meter-bar { background: none; border: none; height: 7px }
+.score-groups meter::-webkit-meter-optimum-value { background: var(--fill); border-radius: 8px }
+.score-groups meter::-moz-meter-bar { background: var(--fill); border-radius: 8px }
+.score-groups dl + h3 { margin-top: 24px }
+.score-groups p { margin-top: 20px; font-size: 14px }
+@media (max-width: 760px) {
+  .baseline summary { grid-template-columns: 1fr auto; padding: 18px 6% }
+  .baseline-label { grid-column: span 2 }
+  .baseline-toggle { font-size: 14px; gap: 6px }
+  .score-groups { grid-template-columns: 1fr; gap: 26px; padding: 8px 6% 24px }
+}
+@media (max-width: 380px) {
+  .baseline-toggle { grid-column: span 2 }
+  .score-groups dl { font-size: 14px; column-gap: 10px }
+}

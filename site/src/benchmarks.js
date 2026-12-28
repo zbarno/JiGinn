@@ -1,4 +1,5 @@
 import { animateChange } from './motion.js'
+import { codexBaseline } from './publication.js'
 
 export const metrics = {
   quality: {
@@ -47,7 +48,32 @@ function renderRow({ label, text, percentage }) {
   return row
 }
 
+function showCodexBaseline() {
+  const final = Object.values(codexBaseline.final)
+  const mean = final.reduce((sum, score) => sum + score, 0) / final.length
+  document.querySelector('#mean-score').textContent = mean.toFixed(1)
+  document.querySelector('#mean-scope').textContent = 'Mean of ' + final.length + ' final scores'
+  let count = 0
+  for (const [group, scores] of Object.entries(codexBaseline)) {
+    const list = document.getElementById(group + '-scores')
+    for (const [project, score] of Object.entries(scores)) {
+      const name = document.createElement('dt')
+      const value = document.createElement('dd')
+      const meter = document.createElement('meter')
+      meter.max = metrics.quality.max
+      meter.value = score
+      meter.setAttribute('aria-hidden', 'true')
+      name.textContent = project
+      value.append(meter, String(score))
+      list.append(name, value)
+      count++
+    }
+  }
+  document.querySelector('#score-count').textContent = count
+}
+
 export function initBenchmarks(report) {
+  showCodexBaseline()
   const buttons = document.querySelectorAll('[data-metric]')
   const results = document.querySelector('#results')
   const status = document.querySelector('#report-status')

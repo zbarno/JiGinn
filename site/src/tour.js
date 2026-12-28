@@ -43,7 +43,10 @@ export function initTour() {
   const capture = document.querySelector('#capture')
   const zoom = document.querySelector('#zoom')
   const detail = zoom.querySelector('img')
-  const captions = document.querySelectorAll('#step-copy, #zoom-description')
+  const caption = document.querySelector('#step-copy')
+  const description = zoom.querySelector('#zoom-description')
+  const title = zoom.querySelector('#zoom-title')
+  const controls = zoom.querySelector('.step-controls')
   let index = 0
 
   function show(next) {
@@ -52,20 +55,29 @@ export function initTour() {
     const step = steps[index]
     for (const [i, button] of [...list.children].entries()) {
       button.setAttribute('aria-pressed', i === index)
-      for (const caption of captions) caption.children[i].setAttribute('aria-hidden', i !== index)
+      caption.children[i].setAttribute('aria-hidden', i !== index)
     }
     capture.src = '/terminal/' + step.image + '.png'
     capture.alt = step.alt
     capture.parentElement.style.setProperty('--progress', (index + 1) / steps.length)
     document.querySelector('#phase').textContent = step.name.toLowerCase()
-    document.querySelector('#zoom-title').textContent = (index + 1) + ' / ' + steps.length + ' · ' + step.name
-    if (zoom.open) updateDetail()
+    if (zoom.open && !controls.hidden) updateDetail()
     else if (previous !== index) animateChange(list.closest('.tour'))
   }
 
-  function updateDetail() {
-    detail.src = capture.src
-    detail.alt = capture.alt
+  function updateDetail(trigger) {
+    const figure = trigger?.closest('figure')
+    const image = figure ? trigger.querySelector('img') : capture
+    detail.src = image.src
+    detail.alt = image.alt
+    controls.hidden = Boolean(figure)
+    if (figure) {
+      title.textContent = trigger.dataset.zoomTitle
+      description.textContent = figure.querySelector('figcaption').textContent
+    } else {
+      title.textContent = (index + 1) + ' / ' + steps.length + ' · ' + steps[index].name
+      description.replaceChildren(...Array.from(caption.children, span => span.cloneNode(true)))
+    }
   }
 
   function selectStep(next) {
@@ -85,20 +97,16 @@ export function initTour() {
     button.append(number, step.name)
     button.addEventListener('click', () => selectStep(i))
     list.append(button)
-    for (const caption of captions) {
-      const text = document.createElement('span')
-      text.textContent = step.copy
-      caption.append(text)
-    }
+    const text = document.createElement('span')
+    text.textContent = step.copy
+    caption.append(text)
   })
   for (const button of document.querySelectorAll('[data-step]')) {
     button.addEventListener('click', () => selectStep(index + Number(button.dataset.step)))
   }
-  for (const button of document.querySelectorAll('[data-open="zoom"]')) {
-    button.addEventListener('click', updateDetail)
-  }
   for (const section of [list, zoom]) {
     section.addEventListener('keydown', event => {
+      if (section === zoom && controls.hidden) return
       if (event.target.matches('.zoom-scroll')) return
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
       event.preventDefault()
@@ -107,4 +115,5 @@ export function initTour() {
     })
   }
   show(0)
+  return updateDetail
 }
