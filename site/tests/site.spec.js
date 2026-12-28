@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test'
-import { metrics } from '../src/benchmarks.js'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -110,8 +109,8 @@ test.describe('animated scenes', () => {
     await expectQuiet()
     await page.locator('#benchmarks').evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
     await expectQuiet()
-    await page.locator('[data-metric=cost]').press('Enter')
-    await expect(page.locator('#metric-title')).toHaveText(metrics.cost.title)
+    await page.locator('[data-study=baseline]').press('Enter')
+    await expect(page.locator('#study-title')).toContainText('Codex baseline')
     await expectQuiet()
   })
 
@@ -192,7 +191,7 @@ test.describe('animated scenes', () => {
     await expect(canvas).toBeVisible()
   })
 
-  test('the mobile header fits and selected metrics and steps trigger transitions', async ({ page }) => {
+  test('the mobile header fits and selected studies and steps trigger transitions', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 })
     const menu = page.getByRole('button', { name: 'Navigation menu' })
     await expect(menu).toBeInViewport({ ratio: 1 })
@@ -201,9 +200,9 @@ test.describe('animated scenes', () => {
       window.started = []
       document.addEventListener('animationstart', e => window.started.push(e.animationName))
     })
-    await page.locator('[data-metric=cost]').click()
+    await page.locator('[data-study=baseline]').click()
     await expect.poll(() => page.evaluate(() => window.started)).toContain('enter-copy')
-    await expect(page.locator('#metric-title')).toHaveText(metrics.cost.title)
+    await expect(page.locator('#study-title')).toContainText('Codex baseline')
     await page.locator('.tour-steps button').nth(2).click()
     await expect.poll(() => page.evaluate(() => window.started)).toContain('scan')
     await expect(page.locator('#capture')).toHaveAttribute('src', /execution\.png$/)
@@ -217,16 +216,16 @@ test.describe('touch navigation', () => {
 
   test('Analytics and the enlarged tour controls fit a small phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 })
-    const analytics = page.getByRole('button', { name: /07 Analytics/ })
+    const analytics = page.getByRole('button', { name: /08 Analytics/ })
     await analytics.tap()
     await expect(analytics).toBeInViewport({ ratio: 1 })
-    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText('4 Jigs, 3 executions and 10 model requests')
+    await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText('4 Jigs, 3 executions and 12 model requests')
     await page.locator('.terminal-screen').tap()
     await expect(page.locator('#zoom [data-close]')).toBeInViewport({ ratio: 1 })
     const next = page.locator('#zoom [data-step="1"]')
     await expect(next).toBeInViewport({ ratio: 1 })
     await next.tap()
-    await expect(page.locator('#zoom-title')).toHaveText('1 / 7 · Plan')
+    await expect(page.locator('#zoom-title')).toHaveText('1 / 8 · Plan')
   })
 
   test('tapping a menu link triggers a burst, opening the menu or pausing does not', async ({ page }) => {
@@ -245,7 +244,7 @@ test.describe('touch navigation', () => {
   })
 })
 
-test('the demo plays, pauses on close, and leads to the seven-step tour', async ({ page }) => {
+test('the demo plays, pauses on close, and leads to the eight-step tour', async ({ page }) => {
   await page.getByRole('button', { name: 'Watch demo', exact: true }).click()
   const video = page.locator('video')
   await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(0)
@@ -254,11 +253,12 @@ test('the demo plays, pauses on close, and leads to the seven-step tour', async 
   await expect.poll(() => video.evaluate(v => v.paused)).toBe(true)
   await expect(page.locator('#tour .intro')).toContainText('scripted run')
   const steps = page.locator('.tour-steps button')
-  await expect(steps).toHaveCount(7)
+  await expect(steps).toHaveCount(8)
   const frames = [
     ['plan', 'only the requested file'],
     ['review', 'rejects it before it runs'],
     ['execution', 'Jig 2 writes the file'],
+    ['assessment', 'write another Jig or submit this version'],
     ['probe', 'Once approved, Jig 3 checks all 14 bytes'],
     ['repair', 'Jig 4 confirms the bytes already match and challenges the request'],
     ['completed', 'fresh check and independent review'],
@@ -271,7 +271,7 @@ test('the demo plays, pauses on close, and leads to the seven-step tour', async 
     await expect(page.locator('#capture')).toHaveAttribute('src', '/terminal/' + file + '.png')
     await expect(page.locator('#step-copy [aria-hidden=false]')).toContainText(caption)
     if (file === 'probe') {
-      await expect(step).toHaveAccessibleName('04 Probe')
+      await expect(step).toHaveAccessibleName('05 Probe')
       await expect(page.locator('#capture')).toHaveAttribute('alt', /Jig 3 waiting for approval/)
     }
     const size = await page.locator('#capture').evaluate(async img => {
@@ -281,7 +281,7 @@ test('the demo plays, pauses on close, and leads to the seven-step tour', async 
     expect(size).toEqual([1440, 800])
   }
   await page.getByRole('button', { name: 'Inspect terminal at full size' }).click()
-  await expect(page.locator('#zoom-title')).toHaveText('7 / 7 · Analytics')
+  await expect(page.locator('#zoom-title')).toHaveText('8 / 8 · Analytics')
   await expect(page.locator('#zoom img')).toHaveAttribute('src', /analytics\.png$/)
   await page.keyboard.press('ArrowLeft')
   await expect(page.locator('#zoom img')).toHaveAttribute('src', /completed\.png$/)
@@ -321,7 +321,7 @@ test('tour controls preserve the page position and the manually panned screensho
   })
   const initial = await position()
   expect(initial.slice(1, 3)).toEqual([180, 77])
-  for (const phase of ['run', 'probe', 'repair', 'deliver', 'analytics', 'plan', 'review']) {
+  for (const phase of ['run', 'assess', 'probe', 'repair', 'deliver', 'analytics', 'plan', 'review']) {
     await page.locator('#zoom [data-step="1"]').click()
     await expect(page.locator('#phase')).toHaveText(phase)
     await image.evaluate(img => img.decode())

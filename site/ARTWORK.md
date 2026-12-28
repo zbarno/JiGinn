@@ -4,9 +4,9 @@ The gold terminal window with its cyan prompt connects the site illustrations an
 
 The silent 14-second tour shows the real terminal running offline in Kitty with a disposable workspace. The video is available in MP4 and WebM.
 
-The seven walkthrough screenshots show one terminal session with a scripted local provider. A safety reviewer rejects Jig 1 before it runs. Jig 2 writes a one-line file. The Probe step shows Jig 3 awaiting approval for an independent, read-only comparison. After it confirms the requested bytes, the scripted reviewer asks for a rewrite. Jig 4 verifies the existing file and challenges that request. The final review accepts the file.
+The eight walkthrough screenshots show one terminal session with a scripted local provider. A safety reviewer rejects Jig 1 before it runs. Jig 2 writes a one-line file. The author evaluates the passing result and submits the file. The Probe step shows Jig 3 awaiting approval for an independent, read-only comparison. After it confirms the requested bytes, the scripted reviewer asks for a rewrite. Jig 4 verifies the existing file and challenges that request. The final review accepts the file.
 
-Keep these images together so the session and Analytics totals agree. The tour shows 4 proposed Jigs, 3 executions, 3 passing final checks and 10 model requests.
+Keep these images together so the session and Analytics totals agree. The tour shows 4 proposed Jigs, 3 executions, 3 passing final checks and 12 model requests.
 
 The approval screenshot comes from a separate disposable run. It shows permission to run an isolated Python check repeatedly, including on temporary file variants. Keep the scripted example labels visible.
 

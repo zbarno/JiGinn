@@ -97,7 +97,7 @@
           <div class="layer-copy">
             <p class="eyebrow">01 / AI models</p>
             <h3>Make the judgment calls</h3>
-            <p>You approve the scope and checks. The model chooses what to investigate or build next and writes a fresh Jig for that work.</p>
+            <p>You approve the scope and checks. The model writes a fresh Jig for the next piece of work, then evaluates what it actually accomplished.</p>
           </div>
         </article>
         <article>
@@ -125,7 +125,7 @@
         <div class="center">
           <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
           <h2 id="bench-title">Same model. <span class="gradient">Different harness.</span></h2>
-          <p class="intro">The comparison uses the same task, starter files, and reasoning effort for both harnesses. Choose a metric to see what counts.</p>
+          <p class="intro">GPT-6-Luna · Medium reasoning effort · Scores out of 500</p>
         </div>
         <div class="comparison">
           <div class="versus">
@@ -134,43 +134,40 @@
             <span class="vs">vs</span>
             <div><img class="mark" src="/icons/codex.svg" width="46" height="46" alt="">Codex</div>
           </div>
-          <div class="metrics" role="group" aria-label="Benchmark metric">
-            <button data-metric="quality" aria-pressed="true"><svg class="icon circle-check" aria-hidden="true"><use href="/icons/ui.svg#circle-check"></use></svg> Quality</button>
-            <button data-metric="delivery" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#layers"></use></svg> Delivery</button>
-            <button data-metric="cost" aria-pressed="false"><svg class="icon coins" aria-hidden="true"><use href="/icons/ui.svg#coins"></use></svg> Cost</button>
-            <button data-metric="time" aria-pressed="false"><svg class="icon timer" aria-hidden="true"><use href="/icons/ui.svg#timer"></use></svg> Time</button>
+          <div class="studies" role="group" aria-label="Benchmark results">
+            <button data-study="attempts" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> OpsBoard</button>
+            <button data-study="baseline" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#layers"></use></svg> All tasks</button>
+            <button data-study="synthetic" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#terminal"></use></svg> Synthetic</button>
           </div>
-          <div class="measurement" aria-live="polite" aria-atomic="true">
-            <div class="metric-copy">
-              <h3 id="metric-title">How well does it work?</h3>
-              <p id="metric-detail">An independent reviewer scores each qualifying delivery on a 500-point rubric without seeing which harness built it.</p>
+          <div class="study-heading">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="study-title"></h3>
+              <p id="study-scope"></p>
             </div>
-            <div id="results"></div>
-          </div>
-          <details class="baseline">
-            <summary>
-              <span class="baseline-label">Codex quality baseline <small>GPT-6-Luna · Medium effort</small></span>
-              <span class="baseline-mean"><strong id="mean-score"></strong> / 500 <small id="mean-scope"></small></span>
-              <span class="baseline-toggle"><span>View <span id="score-count"></span> scores</span><span>Hide scores</span><svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></span>
-            </summary>
-            <div class="score-groups">
-              <div>
-                <h3 id="final-title">Final scores</h3>
-                <dl id="final-scores" aria-labelledby="final-title"></dl>
-              </div>
-              <div>
-                <h3 id="provisional-title">Provisional scores</h3>
-                <dl id="provisional-scores" aria-labelledby="provisional-title"></dl>
-                <h3 id="restricted-title">Restricted review</h3>
-                <dl id="restricted-scores" aria-labelledby="restricted-title"></dl>
-                <p>Reviewers scored one Codex submission per assignment. Only final scores count toward the average. GateCrash covers the defensive portion only. JiGinn has no qualifying scores on these assignments yet.</p>
-              </div>
-            </div>
-          </details>
-          <div class="bench-footer">
-            <span id="report-status"><span><strong>Formal comparison paused.</strong> One early trial had different test environments.</span></span>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
           </div>
+          <p id="score-help">Hover, focus or tap a score to see why.</p>
+          <table class="runs" aria-labelledby="study-title" aria-describedby="score-help">
+            <thead>
+              <tr>
+                <th scope="col" id="run-label">Run</th>
+                <th scope="col">Score <span>/ 500</span></th>
+                <th scope="col">Time</th>
+                <th scope="col">Est. cost</th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+            <tbody id="other-controls" hidden>
+              <tr><td colspan="4">
+                <button id="other-toggle" aria-controls="other-trials" aria-expanded="false">
+                  <span></span><svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg>
+                </button>
+                <p id="other-note" hidden>0 means the run failed before scoring. Supplemental scores come from a separate review after a delivery check failed. An asterisk (*) marks partial time and cost. The totals for those runs are unknown.</p>
+              </td></tr>
+            </tbody>
+            <tbody id="other-trials" hidden></tbody>
+          </table>
+          <p class="bench-footer"><span id="time-scope">Time (h:mm:ss) includes verification and approval waits.</span> Estimated API cost in USD includes retries and internal reviews. Both exclude external grading.</p>
         </div>
       </div>
     </section>
@@ -234,7 +231,7 @@
             <summary>When does JiGinn change my files?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>JiGinn starts with a snapshot. Each Jig works on an isolated copy without external network access. A safety check can trigger extra review before a Jig runs.</p>
             <p>For a new assignment, you can authorize a specific public download or read-only MCP tool call. Rust saves the response for the Jig. The program gets the data without access to your browser, credentials or network.</p>
-            <p>When the work is ready, JiGinn runs fresh checks and requests an independent review. Rust checks that the staged files still match the verified version.</p>
+            <p>Even when the checks pass, the author can improve the implementation and test it again. When the author submits it, an independent reviewer evaluates the work. Rust verifies that the staged files still match the reviewed version.</p>
             <p>Before applying changes, JiGinn checks permissions and looks for conflicts in your project. Permission to run a test never authorizes overwriting an existing file. Replacing or deleting a file and restoring a deleted Git file each need explicit confirmation.</p>
           </details>
           <details>
@@ -393,52 +390,30 @@
 
   <dialog id="method" aria-labelledby="method-title">
     <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
-    <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
     <h2 id="method-title">How we measure</h2>
-    <h3>What the first 20 development runs showed</h3>
-    <p>We tested successive builds on synthetic tasks. JiGinn delivered eleven projects. Three met all acceptance criteria. Seven passed external checks, but independent review found missing behavior or tests. One kept the original file permissions, which the evaluator rejected. A later check in isolation found a defect in that project. Nine runs ended without delivery. The formal benchmark remains paused.</p>
-    <p>Of 202 Jigs, 108 changed files and ran a check. Sixteen combined edits with multiple checks. These counts exclude Rust’s fresh verification.</p>
-    <h3>Three matched synthetic comparisons</h3>
-    <p>Both tools used GPT-6-Luna at Medium effort. Only accepted JiGinn deliveries qualified for comparison. Both tools passed all 26 groups of external checks on the C17 project and all 16 on the Python project. Both passed all 19 on C++17.</p>
-    <table class="trial-pairs">
-      <caption>Blind scores out of 500 and estimated API cost</caption>
-      <thead><tr><th scope="col">Project</th><th scope="col">JiGinn</th><th scope="col">Codex</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">C17</th><td>473<span>$0.0139</span></td><td>479<span>$0.0063</span></td></tr>
-        <tr><th scope="row">Python</th><td>474<span>$0.0203</span></td><td>480<span>$0.0054</span></td></tr>
-        <tr><th scope="row">C++17</th><td>480<span>$0.0190</span></td><td>480<span>$0.0073</span></td></tr>
-      </tbody>
-    </table>
-    <p>The C++17 scores tied. JiGinn cost 2.61 times as much. Codex led by six points on each of the other two tasks. Documentation accounted for the difference on C17. On Python, Codex kept a starter command test that JiGinn replaced. JiGinn used more output tokens and less cached input on both tasks.</p>
-    <p>In table order, JiGinn recorded 5, 7 and 6 requests to its model broker. Codex recorded 17, 9 and 18 usage increments. A broker request can include multiple internal calls.</p>
-    <h3>One provisional comparison</h3>
-    <p>On an earlier C17 project, JiGinn scored 486/500 at $0.0441 and Codex scored 480/500 at $0.0073. Codex used a different temporary directory when the required one was missing. That difference and the small, selected sample prevent a fair performance claim.</p>
-    <p>Across the first 20 synthetic JiGinn runs, 280 metered requests cost an estimated $0.6405. One interrupted request had no usage data, so total cost is unknown. External grading is separate.</p>
-    <h3>Five further synthetic runs</h3>
-    <p>A command-line project passed all 18 external checks. The evaluator expected a generated file the task excluded. A separate audit found two untested promises. The next delivery passed its internal checks and only 8 of 23 external checks. Independent review found two defects that silently changed the output.</p>
-    <p>Neither delivery qualified for comparison. In the third run, review caught an unwanted build file. The fourth run needed a browser file outside the approved list. Both runs stopped before publication.</p>
-    <p>The fifth run produced a delivery that scored 476/500 in blind review. One extra caption broke the same requirement in ten browser checks. Seven of 17 groups passed, so the delivery did not qualify for comparison.</p>
-    <h3>Three projects with the revised Python workspace</h3>
-    <p>JiGinn delivered all three projects. Only the C++17 project met every acceptance criterion. The Python tool broke an existing command and the web app lost keyboard focus after an action. Both issues escaped the automated checks.</p>
-    <p>Thirteen of 16 Jigs finished cleanly. Ten changed project files and ran checks. Two used the Python tools incorrectly and one referenced an undefined variable. All three projects recovered enough to publish.</p>
-    <h3>Follow-up runs</h3>
-    <p>A browser project stopped when repeated reviews produced no new evidence. The next project, a Java library and command-line tool, passed all 21 automated groups and scored 460/500 in blind review. A repair broke an existing command’s handling of invalid input. Neither run qualified for a comparison.</p>
-    <p>In a third run, Python challenged an incorrect expected value. The reviewer agreed, but that build could not request a correction. The run stopped without delivery. A later build passed a Chromium test of the approval step using scripted model responses.</p>
-    <p>Two more browser runs stopped before delivery. One hit an ambiguous browser target. The other exposed a gap in review. A proposed change would have dropped an approved test suite. On replay, JiGinn kept the original plan and returned the finding for repair.</p>
-    <p>The next run delivered a Python library and command. It passed 15 of 16 external check groups and scored 419/500 in blind review. Repeating a supported operation could silently lose data. The delivery missed acceptance.</p>
-    <p>Across 34 synthetic runs, JiGinn delivered 19 projects and four met all acceptance criteria. The 430 metered requests cost an estimated $1.1133. Two recorded requests and an interrupted planning attempt remain unpriced.</p>
-    <h3>One larger development task</h3>
-    <p>Across eight attempts on one web application, JiGinn made no delivery. The first four attempts cost an estimated $1.6777 combined. The fifth cost $0.0702 across 21 model requests. The sixth cost $0.0629 across 15 requests. The seventh cost $0.1713 across 45 requests. The eighth cost $0.1933 across 58 requests. Using the same GPT-6-Luna model at Medium effort, Codex delivered a submission that scored 275/500 at an estimated $0.0178.</p>
-    <p>On the fifth attempt, 17 Jigs ran 80 checks. JiGinn separately ran 85 verification checks. Four of five checks passed on the final version, but the independent browser check still opened a blank page. A separate review of the draft found a data loss bug.</p>
-    <p>On the sixth attempt, 12 Jigs ran 45 checks. JiGinn ran 55 fresh verification checks. The independent browser journey passed, but four component tests still failed. The final four executions made no further changes.</p>
-    <p>On the seventh attempt, 38 Jigs ran, including six independent investigations. All five final checks passed. Review still found defects in how the application handled conflicting edits.</p>
-    <p>On the eighth attempt, 46 Jigs ran, including nine independent investigations. The full check suite first passed after six requests. Review then found that a test could pass even when a user action failed. All five final checks passed again, but the run ended with unresolved findings. There is no JiGinn delivery score for this task.</p>
-    <h3>Match the starting point</h3>
-    <p>Both harnesses get the same task, starter files, model, and reasoning effort. Each run starts in a fresh workspace without coaching from the evaluator.</p>
-    <h3>Review the delivered work</h3>
-    <p>A delivery means the reviewed changes reached the project folder. A separate reviewer gets an anonymous copy and scores the work against the task rubric. Blocked runs count as unfinished, and we exclude their drafts from quality comparisons.</p>
-    <h3>Count the whole run</h3>
-    <p>Implementation costs include internal review and repair requests. We separate external grading, flag incomplete usage, and keep missing figures out of comparisons.</p>
+    <div class="method-body" tabindex="0" role="region" aria-label="Test purposes">
+      <p>Each harness starts with the same assignment, starter files, model and reasoning effort. A reviewer scores anonymous deliveries out of 500. A run that fails before scoring gets 0. Unrun tasks have no score.</p>
+      <h3>Development tests</h3>
+      <dl class="test-purposes">
+        <dt>OpsBoard</dt><dd>Do accepted edits survive retries and delayed updates?</dd>
+        <dt>FormHydra</dt><dd>Do validation and import respect hidden and nested fields?</dd>
+        <dt>RouteMaze</dt><dd>Does routing honor saved options?</dd>
+        <dt>PatchDesk</dt><dd>Do discussions stay attached to the right edits?</dd>
+        <dt>MetricLens</dt><dd>Do calculations agree across views?</dd>
+        <dt>SyncShelf</dt><dd>Can users resolve conflicts after reconnecting?</dd>
+        <dt>AssumptionForge</dt><dd>Assumption quality. Are ambiguous choices explicit, justified and traceable as requirements change?</dd>
+        <dt>RepoTriage</dt><dd>Does the diagnosis distinguish evidence from uncertainty?</dd>
+        <dt>ChangeForge</dt><dd>Does saved work survive rejected changes and restarts?</dd>
+        <dt>GateCrash</dt><dd>How do the defenses respond when event timing changes? Only the defensive portion is tested.</dd>
+        <dt>Needlework</dt><dd>Do incremental releases preserve earlier work?</dd>
+        <dt>AfterLedger</dt><dd>Do historical records and exports stay accurate after edits?</dd>
+        <dt>Switchyard</dt><dd>Can the solution satisfy multiple constraints together?</dd>
+        <dt>Confluence</dt><dd>Do merge and undo preserve delayed edits?</dd>
+        <dt>Escrow</dt><dd>Do approvals stay within scope and balances stay accurate?</dd>
+      </dl>
+      <h3>Synthetic tests</h3>
+      <p>Smaller projects test whether the harness can integrate changes, preserve existing behavior and pass independent checks across programming languages.</p>
+    </div>
   </dialog>
 </body>
 </html>

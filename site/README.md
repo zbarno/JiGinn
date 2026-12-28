@@ -32,24 +32,13 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 ## Release and benchmark data
 
-Edit [src/publication.js](src/publication.js) independently of the layout. The `release` and `report` exports start at `null`. A missing release shows **Release info**, GitHub notification instructions and the downloadable [starter spec](public/reading-list.md). A public release switches all three buttons to **Get JiGinn**. With no report, the site explains the method and why the comparison is paused. Update the status in [index.html](index.html) and its browser test if the comparison resumes before a report is public.
+[src/publication.js](src/publication.js) supplies the release and benchmark data. Set `release` to `null` for **Release info** and the [starter spec](public/reading-list.md). To show **Get JiGinn**, provide a `version`, a Linux `platform` including architecture and an HTTPS `url` for the binary or archive.
 
-The expandable Codex baseline is independent of the paired report. Group assignment scores under `codexBaseline.final`, `.provisional` or `.restricted`. The mean uses only final grades. See [AGENTS.md](AGENTS.md) for publication and interaction guidelines.
+- `development` lists each task by `name`, with one `codex` result and a `jiginn` array of numbered attempts. Only final Codex scores count toward the baseline mean. An empty array means JiGinn has yet to run that task.
+- `synthetic` lists each trial by `start`, `name` and `status`. Only accepted JiGinn deliveries opened a Codex comparison. The expandable list shows all other starts, where `codex` is `null`. Supplemental reviews follow delivery discrepancies and stay separate from matched results.
+- Each result has a `score` out of 500, elapsed `seconds`, estimated API cost in `usd` and a short `reason`. Use `null` for missing totals. The optional `recorded` object supplies partial `seconds` and `usd`, marked with an asterisk. Development results carry their own `status`. Mark a run that failed before grading as `failed` with score 0.
 
-| Export | Fields to provide |
-| --- | --- |
-| `release` | An object with `version`, `platform` (Linux and the architecture), and an HTTPS `url` to the published binary or archive. |
-| `report` | An object with a short `title` identifying the model and study, an HTTPS `url` to the full report, and a `metrics` object. |
-| `report.metrics[key]` | Each published metric needs numeric `jiginn` and `codex` values and a short `scope` string stating the sample size, denominator and any exclusions. |
-
-| Key | Displayed quantity |
-| --- | --- |
-| `quality` | Mean independent score for delivered projects on a 500-point scale |
-| `delivery` | Percentage of started assignments delivered, from 0 to 100 |
-| `cost` | Mean API-equivalent cost in USD per assignment |
-| `time` | Mean elapsed seconds per assignment |
-
-Supply only measured pairs from the same study. Omit unavailable metrics. Zero is a measured value. The tests check that supplied pairs are complete and in range. The labels, measurement descriptions, and chart scales live in [src/benchmarks.js](src/benchmarks.js). If the comparison protocol changes, update those and the methodology dialog in [index.html](index.html) together. Keep test fixtures and unpublished evaluations out of `public/`.
+Hover, focus or tap any score for its explanation. Escape, another tap or selecting elsewhere dismisses it. **How we measure** lists the purpose of each test. See [AGENTS.md](AGENTS.md) for publication checks.
 
 ## Deploy manually
 

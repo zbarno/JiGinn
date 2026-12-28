@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { metrics, comparisonRows } from '../src/benchmarks.js'
-import { codexBaseline, release, report } from '../src/publication.js'
+import { resultsFor, elapsed } from '../src/benchmarks.js'
+import { development, release, synthetic } from '../src/publication.js'
 
 function nonempty(value) {
   assert.equal(typeof value, 'string')
@@ -24,61 +24,79 @@ test('a published Linux build needs an explicit version, platform and URL', () =
   publicUrl(release.url)
 })
 
-test('the initial quality description agrees with the interactive metric', () => {
+function verify(run) {
+  nonempty(run.reason)
+  assert.ok(Number.isInteger(run.score) && run.score >= 0 && run.score <= 500)
+  assert.ok(run.usd === null || (Number.isFinite(run.usd) && run.usd >= 0))
+  assert.ok(run.seconds === null || (Number.isInteger(run.seconds) && run.seconds >= 0))
+}
+
+test('each original task names a test purpose and preserves its Codex grade', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
-  assert.ok(html.includes('<p id="metric-detail">' + metrics.quality.detail + '</p>'))
+  const rows = resultsFor('baseline').rows
+  assert.equal(rows.length, 15)
+  assert.equal(new Set(rows.map(row => row.name)).size, 15)
+  for (const row of rows) {
+    verify(row)
+    assert.ok(html.includes('<dt>' + row.name + '</dt><dd>'))
+  }
+  const grades = status => Object.fromEntries(rows.filter(r => r.status === status).map(r => [r.name, r.score]))
+  assert.deepEqual(grades('final'), {
+    OpsBoard: 275, FormHydra: 352, RouteMaze: 388, MetricLens: 373, SyncShelf: 299,
+    AssumptionForge: 332, ChangeForge: 350, AfterLedger: 372, Confluence: 280, Escrow: 415,
+  })
+  assert.deepEqual(grades('provisional'), { PatchDesk: 180, RepoTriage: 495, Needlework: 180, Switchyard: 180 })
+  assert.deepEqual(grades('restricted'), { GateCrash: 348 })
+  assert.match(resultsFor('baseline').scope, /343\.6 \/ 500 across 10 final scores/)
 })
 
-test('the original Codex baseline has 15 distinct assignments and 10 final grades', () => {
-  const assignments = Object.values(codexBaseline).flatMap(group => Object.entries(group))
-  assert.equal(assignments.length, 15)
-  assert.equal(new Set(assignments.map(([name]) => name)).size, 15)
-  for (const [name, score] of assignments) {
-    nonempty(name)
-    assert.ok(Number.isInteger(score) && score >= 0 && score <= metrics.quality.max)
+test('pre-score failures count as zero, unrun tasks have no entries', () => {
+  assert.deepEqual(development.filter(d => d.jiginn.length).map(d => d.name), ['OpsBoard'])
+  const [codex, ...attempts] = resultsFor('attempts').rows
+  assert.equal(codex.score, 275)
+  assert.deepEqual(attempts.map(run => run.attempt), [9, 8, 7, 6, 5, 4, 3, 2, 1])
+  for (const run of attempts) {
+    verify(run)
+    assert.equal(run.status, 'failed')
+    assert.equal(run.score, 0)
   }
-  const final = Object.values(codexBaseline.final)
-  assert.equal(final.length, 10)
-  assert.equal(final.reduce((sum, score) => sum + score) / final.length, 343.6)
-  assert.deepEqual(codexBaseline.provisional, { PatchDesk: 180, RepoTriage: 495, Needlework: 180, Switchyard: 180 })
-  assert.deepEqual(codexBaseline.restricted, { GateCrash: 348 })
+  assert.equal(attempts.reduce((sum, run) => sum + run.seconds, 0), 30637)
+  assert.equal(attempts.reduce((sum, run) => sum + run.usd, 0).toFixed(8), '2.19543058')
 })
 
-test('a public report needs a citation and matched, in-range measurements', () => {
-  if (report === null) return
-  nonempty(report.title)
-  publicUrl(report.url)
-  assert.ok(Object.keys(report.metrics).length > 0)
-  for (const [key, pair] of Object.entries(report.metrics)) {
-    assert.ok(Object.hasOwn(metrics, key), 'Unknown metric ' + key)
-    nonempty(pair.scope)
-    for (const n of [pair.jiginn, pair.codex]) {
-      assert.ok(Number.isFinite(n) && n >= 0)
-      assert.ok(n <= (metrics[key].max ?? Infinity))
-    }
-  }
+test('all synthetic starts retain their grade, including supplemental deliveries and failures', () => {
+  const { rows, others } = resultsFor('synthetic')
+  for (const row of [...rows, ...others]) verify(row)
+  assert.equal(rows.length, 8)
+  assert.equal(others.length, 30)
+  const paired = synthetic.filter(task => task.codex)
+  assert.deepEqual(paired.map(s => [s.start, s.status, s.jiginn.score, s.codex.score]), [
+    [29, 'final', 473, 479], [30, 'final', 474, 480], [38, 'final', 480, 480], [17, 'provisional', 486, 480],
+  ])
+  const all = synthetic.toSorted((a, b) => a.start - b.start)
+  assert.deepEqual(all.map(task => task.start), Array.from({ length: 34 }, (_, i) => i + 11))
+  assert.deepEqual(all.map(task => task.jiginn.score), [
+    0, 0, 0, 0, 469, 0, 486, 479, 477, 0, 461, 0, 0, 0, 462, 486, 468,
+    454, 473, 474, 480, 352, 0, 0, 476, 422, 472, 480, 0, 460, 0, 0, 0, 419,
+  ])
+  assert.deepEqual(all.filter(task => task.status === 'supplemental').map(task => task.start), [21, 31])
+  for (const task of all) assert.equal(task.status === 'failed', task.jiginn.score === 0)
 })
 
-test('missing pairs produce no chart and measured zeros stay visible', () => {
-  assert.deepEqual(comparisonRows('quality', null), [])
-  for (const key of Object.keys(metrics)) assert.deepEqual(comparisonRows(key, undefined), [])
-  const zeroes = comparisonRows('cost', { jiginn: 0, codex: 0 })
-  assert.deepEqual(zeroes.map(row => row.percentage), [0, 0])
-  assert.equal(zeroes[1].text, '$0')
+test('recorded subtotals never stand in for missing time or cost', () => {
+  const partial = synthetic.filter(task => task.jiginn.recorded)
+  assert.deepEqual(partial.map(task => task.start), [42, 41, 31, 25])
+  for (const { jiginn } of partial) {
+    assert.equal(jiginn.usd, null)
+    assert.equal(jiginn.seconds, null)
+  }
+  const recorded = synthetic.map(task => task.jiginn.recorded ?? task.jiginn)
+  assert.equal(recorded.reduce((sum, row) => sum + row.seconds, 0), 17378)
+  assert.equal(recorded.reduce((sum, row) => sum + row.usd, 0).toFixed(8), '1.11328358')
 })
 
-test('charts use the rubric or percent scale and preserve relative cost and time', () => {
-  const pair = { jiginn: 25, codex: 50 }
-  const expected = {
-    quality: ['25 / 500', 5],
-    delivery: ['25%', 25],
-    cost: ['$25', 50],
-    time: ['25 s', 50],
-  }
-  for (const [key, [text, percentage]] of Object.entries(expected)) {
-    const [first, second] = comparisonRows(key, pair)
-    assert.deepEqual(first, { label: 'JiGinn', text, percentage })
-    assert.equal(second.label, 'Codex')
-    assert.equal(second.percentage, 2 * percentage)
-  }
+test('run duration is distinct from a missing time', () => {
+  assert.equal(elapsed(null), '—')
+  assert.equal(elapsed(0), '0:00:00')
+  assert.equal(elapsed(6505), '1:48:25')
 })

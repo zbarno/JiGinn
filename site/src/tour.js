@@ -17,9 +17,14 @@ const steps = [
     copy: 'After approval, Jig 2 writes the file in the isolated workspace. When the Jig finishes, JiGinn runs the approved check on the staged file.',
   },
   {
+    name: 'Assess', image: 'assessment',
+    alt: 'Live activity shows the author evaluating Jig 2 after the approved check passed.',
+    copy: 'The check passed. The author compares the file and the result with your request. It can write another Jig or submit this version for independent review.',
+  },
+  {
     name: 'Probe', image: 'probe',
     alt: 'The Review tab shows Jig 3 waiting for approval to compare the staged file with the requested bytes.',
-    copy: 'An observer uses the request and current check results to design a read-only probe. Once approved, Jig 3 checks all 14 bytes, including the final newline.',
+    copy: 'The author submits the checked file for review. An independent reviewer designs a read-only probe. Once approved, Jig 3 checks all 14 bytes, including the final newline.',
   },
   {
     name: 'Repair', image: 'repair',
@@ -34,7 +39,7 @@ const steps = [
   {
     name: 'Analytics', image: 'analytics',
     alt: 'Analytics shows Jig 1 rejected, Jigs 2 through 4 executed, and all three final checks passed. Bars show each role’s share of model time.',
-    copy: 'JiGinn logged 4 Jigs, 3 executions and 10 model requests. All three final checks passed. Press M to compare activity by role.',
+    copy: 'JiGinn logged 4 Jigs, 3 executions and 12 model requests. All three final checks passed. Press M to compare activity by role.',
   },
 ]
 
