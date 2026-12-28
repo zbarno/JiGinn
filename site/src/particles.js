@@ -7,6 +7,7 @@ const pick = () => colors[Math.floor(random() * colors.length)]
 const turn = 2 * Math.PI
 const now = () => performance.now() / 1000
 const center = { x: 48, y: 48 }
+const trailOpacity = .25
 
 // A pointer trail only needs stars. Defer the vapor textures until navigation.
 const stars = new Map()
@@ -213,11 +214,11 @@ function drawTrail(ctx, trail, time) {
     }
     if (band) ctx.stroke()
   }
-  // Fade the combined trail so even overlapping lights stay at half opacity.
+  // Fade the combined trail so overlapping lights share the same opacity limit.
   const bounds = { x: left - 50, y: top - 50, width: right - left + 100, height: bottom - top + 100 }
   ctx.save()
   ctx.globalCompositeOperation = 'destination-out'
-  ctx.globalAlpha = .5
+  ctx.globalAlpha = 1 - trailOpacity
   ctx.fillStyle = '#000'
   ctx.fillRect(bounds.x, bounds.y, bounds.width, bounds.height)
   ctx.restore()
