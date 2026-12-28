@@ -223,13 +223,13 @@
               <a href="/terminal/replacement.png" aria-label="Open the full-size approval example">
                 <img src="/terminal/replacement.png" width="1440" height="800" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">
               </a>
-              <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly, including project hooks and temporary file changes.</figcaption>
+              <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly, including project hooks, isolated copies of the original files and temporary edits.</figcaption>
             </figure>
           </details>
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>A Jig can read a failure, try a correction and repeat the same approved check. It can also ask the model to investigate further. The next Jig starts with the staged files and saved evidence.</p>
-            <p>A new test can be wrong. A Jig can try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before delivery.</p>
+            <p>A new test can be wrong. A Jig can compare its results with the original project, then try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before delivery.</p>
             <p>If a passing test disappears, delivery can stay on hold even when the command succeeds. A new Jig can inspect the original tests, recover missing checks or ask for an independent diagnosis. A reviewer cannot waive the missing result.</p>
             <fieldset class="faq-example repair-example">
               <legend>Scripted example · Choose a step</legend>

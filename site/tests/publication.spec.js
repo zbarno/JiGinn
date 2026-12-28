@@ -139,7 +139,7 @@ test('keyboard users can inspect the scripted command approval example', async (
   await expect(answer).toContainText('deny it')
   await expect(answer.locator('figcaption')).toContainText('Scripted example')
   await expect(answer.locator('figcaption')).toContainText('run the Python check repeatedly')
-  await expect(answer.locator('figcaption')).toContainText('project hooks and temporary file changes')
+  await expect(answer.locator('figcaption')).toContainText('project hooks, isolated copies of the original files and temporary edits')
   await expect(page.locator('details').filter({ hasText: 'What happens if a check fails?' })).toContainText('disposable copy')
   await expect(full).toHaveAttribute('href', '/terminal/replacement.png')
   const image = full.locator('img')
