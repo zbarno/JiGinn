@@ -60,6 +60,8 @@ test('the paused benchmark separates development runs from the earlier compariso
   await expect(method).toContainText('JiGinn scored 486/500 at $0.0441')
   await expect(method).toContainText('prevent a fair performance claim')
   await expect(method).toContainText('280 metered requests cost an estimated $0.6405')
+  await expect(method).toContainText('Across four attempts on one web application, JiGinn made no delivery.')
+  await expect(method).toContainText('There is no JiGinn delivery score for this task.')
   await expect(method).toContainText('total cost is unknown')
   expect(await method.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
