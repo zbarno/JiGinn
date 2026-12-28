@@ -203,5 +203,7 @@ test('the file change FAQ separates verification and write permission', async ({
   await item.locator('summary').press('Enter')
   await expect(item).toContainText('match the verified version')
   await expect(item).toContainText('never authorizes overwriting an existing file')
+  await expect(item).toContainText('restoring a deleted Git file')
+  await expect(page.locator('details').filter({ hasText: 'What happens if a check fails?' })).toContainText('cannot waive the missing result')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
