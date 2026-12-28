@@ -223,13 +223,13 @@
               <a href="/terminal/replacement.png" aria-label="Open the full-size approval example">
                 <img src="/terminal/replacement.png" width="1440" height="800" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">
               </a>
-              <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly, including any project hooks it triggers.</figcaption>
+              <figcaption><strong>Scripted example</strong> · Approval lets this Jig change staged files and run the Python check repeatedly, including project hooks and temporary file changes.</figcaption>
             </figure>
           </details>
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>A Jig can read a failure, try a correction and repeat the same approved check. It can also ask the model to investigate further. The next Jig starts with the staged files and saved evidence.</p>
-            <p>A new test can be wrong. A Jig can compare the result with the spec and test another explanation. The approved checks still have to pass before delivery.</p>
+            <p>A new test can be wrong. A Jig can try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before delivery.</p>
             <fieldset class="faq-example repair-example">
               <legend>Scripted example · Choose a step</legend>
               <label><input type="radio" name="repair-step" value="start" checked>Start</label>
@@ -364,10 +364,10 @@
     <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
     <h2 id="method-title">How we measure</h2>
-    <h3>What the first paired trial showed</h3>
-    <p>In the first seven development runs of the revised harness, JiGinn delivered two projects. One passed all acceptance checks and opened a Codex comparison. Both used the same model at medium reasoning effort and passed all 23 independent checks. Blind reviewers scored JiGinn 486/500 and Codex 480/500.</p>
-    <p>Codex lacked a required temporary directory and used a different one for testing. That difference and the selection of a successful run prevent a fair performance claim. The formal benchmark remains paused.</p>
-    <p>On this task the estimated API cost was $0.0441 for JiGinn and $0.0073 for Codex. All seven JiGinn runs together cost an estimated $0.1852. These figures exclude external grading.</p>
+    <h3>What the first nine development runs showed</h3>
+    <p>JiGinn delivered four projects. One met every acceptance requirement. Three passed their external tests but missed an error case in independent review. The other five runs ended without a delivery. The formal benchmark remains paused.</p>
+    <p>Only the successful run opened a Codex comparison. Both used the same model at medium reasoning effort and passed all 23 independent checks. Blind reviewers scored JiGinn 486/500 and Codex 480/500. Codex lacked a required temporary directory and used a different one for testing. This difference and the selection of a successful run prevent a fair performance claim.</p>
+    <p>Estimated API costs on that task were $0.0441 for JiGinn and $0.0073 for Codex. All nine JiGinn runs, including failures, cost an estimated $0.2179. External grading is separate.</p>
     <h3>Match the starting point</h3>
     <p>Both harnesses get the same task, starter files, model, and reasoning effort. Each run starts in a fresh workspace without coaching from the evaluator.</p>
     <h3>Review the delivered work</h3>
