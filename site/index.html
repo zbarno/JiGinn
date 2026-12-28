@@ -240,6 +240,7 @@
           <details>
             <summary>What should I check before approving a Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Read the target, command and possible effects. Check whether you are allowing local tools, subprocesses and private files for one Jig or the rest of the session. Press <kbd>I</kbd> to inspect the Jig and press it again to return. If the request goes beyond your plan, deny it.</p>
+            <p>For browser work, check whether the Jig can use local Chromium for its own experiments. These have no external network access and cannot replace the separately approved browser check.</p>
             <figure class="approval-example">
               <button class="screenshot" type="button" data-open="zoom" data-zoom-title="Approval example" aria-label="Open the full-size approval example">
                 <img src="/terminal/replacement.png" width="1440" height="800" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">
@@ -268,7 +269,7 @@
           </details>
           <details>
             <summary>Can JiGinn spot a mistake in a proposed test?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Sometimes. Suppose a test expects 9 and a separate calculation gives 7. A Jig can compare the two calculations against your spec. The disagreement alone cannot tell you which one is right. Changing an approved check requires a new approval.</p>
+            <p>Sometimes. Suppose a test expects 9 and a separate calculation gives 7. A Jig can compare the two calculations against your spec. The disagreement alone cannot tell you which one is right. If an exact text check fails at both browser widths and has never passed, an independent reviewer can propose a corrected expectation. Changing an approved check requires a new approval. You see both values before deciding, and all checks must run again.</p>
             <fieldset class="faq-example pairing">
               <legend>Example · Pick a song from a playlist</legend>
               <label><input type="radio" name="pairing" value="all" checked>All pairs</label>
@@ -286,7 +287,11 @@
           </details>
           <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. A test can verify the math and miss a broken button. JiGinn can ask a model to design a read-only Jig from your original request, the names of changed files and the approved commands. The model designs this probe before seeing the implementation or test results. The investigation needs authorization. A fresh reviewer checks the method, observations and staged work against your request. A missed requirement can still block delivery.</p>
+            <p>Yes. A test can verify the math and miss a broken button. JiGinn can ask a model to design a read-only Jig from your original request, selected previews of the starting files, the names of changed files and the approved commands. The model designs this probe before seeing the implementation or test results. The investigation needs authorization. A fresh reviewer checks the method, observations and staged work against your request. If a repair changes the product after that investigation, JiGinn flags the change for review. A missed requirement can still block delivery.</p>
+          </details>
+          <details>
+            <summary>How can I watch a run?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python or Analytics to track usage. Press <kbd>Esc</kbd> to leave the viewer. Work continues in the original session, where you control approvals.</p>
           </details>
           <details>
             <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -413,7 +418,10 @@
     <h3>Three projects with the revised Python workspace</h3>
     <p>JiGinn delivered all three projects. Only the C++17 project met every acceptance criterion. The Python tool broke an existing command and the web app lost keyboard focus after an action. Both issues escaped the automated checks.</p>
     <p>Thirteen of 16 Jigs finished cleanly. Ten changed project files and ran checks. Two used the Python tools incorrectly and one referenced an undefined variable. All three projects recovered enough to publish.</p>
-    <p>Across 28 synthetic runs, JiGinn delivered 17 projects and four met all acceptance criteria. The 373 metered requests cost an estimated $0.9353. One request remains unpriced.</p>
+    <h3>Follow-up runs</h3>
+    <p>A browser project stopped when repeated reviews produced no new evidence. The next project, a Java library and command-line tool, passed all 21 automated groups and scored 460/500 in blind review. A repair broke an existing command’s handling of invalid input. Neither run qualified for a comparison.</p>
+    <p>In a third run, Python challenged an incorrect expected value. The reviewer agreed, but that build could not request a correction. The run stopped without delivery. A later build passed a Chromium test of the approval step using scripted model responses.</p>
+    <p>Across 31 synthetic runs, JiGinn delivered 18 projects and four met all acceptance criteria. The 401 metered requests cost an estimated $1.0118. One recorded request and an interrupted planning attempt remain unpriced.</p>
     <h3>One larger development task</h3>
     <p>Across four attempts on one web application, JiGinn made no delivery. Three earlier builds used an estimated $1.5514 in total. The revised harness used $0.1263 across 35 requests to its model broker. Using the same model and reasoning effort, Codex delivered a submission that scored 275/500 at an estimated $0.0178.</p>
     <p>On the fourth attempt, 22 of 26 Jigs ran multiple checks. The suite passed, but independent review found unresolved defects. We stopped after repeated investigations left the application unchanged. There is no JiGinn delivery score for this task.</p>
