@@ -287,7 +287,7 @@
           </details>
           <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. A test can verify the math and miss a broken button. JiGinn can ask a model to design a read-only Jig from your original request, selected previews of the starting files, the names of changed files and the approved commands. The model designs this probe before seeing the implementation or test results. The investigation needs authorization. A fresh reviewer checks the method, observations and staged work against your request. If a repair changes the product after that investigation, JiGinn flags the change for review. A missed requirement can still block delivery.</p>
+            <p>Yes. A test can verify the math and miss a broken button. JiGinn can ask a model to design a read-only Jig from your original request, selected previews of the starting files, the names of changed files and the approved commands. The model designs this probe before seeing the implementation or test results. The investigation needs authorization. JiGinn saves the full report and shows excerpts of large reports. A fresh reviewer checks the method, observations and staged work against your request. If a repair changes the product after that investigation, JiGinn flags the change for review. A missed requirement can still block delivery.</p>
           </details>
           <details>
             <summary>How can I watch a run?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -301,6 +301,7 @@
           <details>
             <summary>What if a reviewer is wrong?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Suppose a reviewer says <code>parse("")</code> raises the wrong error. A fresh Jig can inspect the implementation and use an approved check to test that claim. The model can use the result to explain or correct the behavior. Independent review can still block delivery.</p>
+            <p>A reviewer can propose extra checks. Existing checks stay in place. If a check itself fails for the wrong reason, a Jig can present evidence. A correction needs independent review and your approval. JiGinn then runs the full suite again.</p>
           </details>
           <details>
             <summary>Does my code stay on my machine?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -421,7 +422,9 @@
     <h3>Follow-up runs</h3>
     <p>A browser project stopped when repeated reviews produced no new evidence. The next project, a Java library and command-line tool, passed all 21 automated groups and scored 460/500 in blind review. A repair broke an existing command’s handling of invalid input. Neither run qualified for a comparison.</p>
     <p>In a third run, Python challenged an incorrect expected value. The reviewer agreed, but that build could not request a correction. The run stopped without delivery. A later build passed a Chromium test of the approval step using scripted model responses.</p>
-    <p>Across 31 synthetic runs, JiGinn delivered 18 projects and four met all acceptance criteria. The 401 metered requests cost an estimated $1.0118. One recorded request and an interrupted planning attempt remain unpriced.</p>
+    <p>Two more browser runs stopped before delivery. One hit an ambiguous browser target. The other exposed a gap in review. A proposed change would have dropped an approved test suite. On replay, JiGinn kept the original plan and returned the finding for repair.</p>
+    <p>The next run delivered a Python library and command. It passed 15 of 16 external check groups and scored 419/500 in blind review. Repeating a supported operation could silently lose data. The delivery missed acceptance.</p>
+    <p>Across 34 synthetic runs, JiGinn delivered 19 projects and four met all acceptance criteria. The 430 metered requests cost an estimated $1.1133. Two recorded requests and an interrupted planning attempt remain unpriced.</p>
     <h3>One larger development task</h3>
     <p>Across four attempts on one web application, JiGinn made no delivery. Three earlier builds used an estimated $1.5514 in total. The revised harness used $0.1263 across 35 requests to its model broker. Using the same model and reasoning effort, Codex delivered a submission that scored 275/500 at an estimated $0.0178.</p>
     <p>On the fourth attempt, 22 of 26 Jigs ran multiple checks. The suite passed, but independent review found unresolved defects. We stopped after repeated investigations left the application unchanged. There is no JiGinn delivery score for this task.</p>
