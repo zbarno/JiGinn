@@ -17,19 +17,24 @@ const steps = [
     copy: 'After approval, Jig 2 writes the file in the isolated workspace. When the Jig finishes, JiGinn runs the approved check on the staged file.',
   },
   {
+    name: 'Probe', image: 'probe',
+    alt: 'The Review tab shows Jig 3 waiting for approval to compare the staged file with the requested bytes.',
+    copy: 'A reviewer designs a read-only probe from the original request. Once approved, Jig 3 checks all 14 bytes, including the final newline.',
+  },
+  {
     name: 'Repair', image: 'repair',
-    alt: 'Jig 3 checks the file and its final newline, then asks for independent verification of the existing bytes.',
-    copy: 'The scripted reviewer asks for a rewrite. Jig 3 checks the bytes and challenges the request without rewriting the file.',
+    alt: 'Jig 4 checks the staged bytes and asks whether the file already satisfies the request.',
+    copy: 'The scripted reviewer asks for a rewrite. Jig 4 confirms the bytes already match and challenges the request without changing the file.',
   },
   {
     name: 'Deliver', image: 'completed',
-    alt: 'The Deliver tab confirms that the reviewed changes were applied after two attempts.',
+    alt: 'The Deliver tab confirms that the reviewed changes were applied on the third attempt.',
     copy: 'The fresh check and independent review both pass. JiGinn applies the file to the project. The Deliver tab shows the single added line.',
   },
   {
     name: 'Analytics', image: 'analytics',
-    alt: 'Analytics shows Jig 1 rejected, Jigs 2 and 3 executed, and both final checks passed. Bars show each role’s share of model time.',
-    copy: 'Two of three Jigs ran. Both attempts passed the final check. Press M in Analytics to compare time, requests and output tokens by role.',
+    alt: 'Analytics shows Jig 1 rejected, Jigs 2 through 4 executed, and all three final checks passed. Bars show each role’s share of model time.',
+    copy: 'JiGinn logged 4 Jigs, 3 executions and 9 model requests. All three final checks passed. Press M to compare activity by role.',
   },
 ]
 

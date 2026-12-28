@@ -159,7 +159,7 @@
       <div class="center">
         <p class="eyebrow"><svg class="icon terminal" aria-hidden="true"><use href="/icons/ui.svg#terminal"></use></svg> Terminal tour</p>
         <h2 id="tour-title">Follow a file <span class="gradient">from spec to disk.</span></h2>
-        <p class="intro">Step through a scripted run in the JiGinn terminal. See how a reviewer catches an unrelated deletion and why a one-line file gets checked twice.</p>
+        <p class="intro">Step through a scripted run in the JiGinn terminal. See how a reviewer catches an unrelated deletion and a read-only Jig checks a one-line file.</p>
       </div>
       <div class="tour-steps" role="group" aria-label="Choose a step"></div>
       <div class="terminal-frame">
@@ -264,7 +264,7 @@
           </details>
           <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. A test might check a calculation and miss how someone uses it through a command or screen. An independent reviewer compares the staged product and fresh evidence against your original request. If a claim is uncertain, the reviewer can propose a read-only Jig to test it on isolated copies. The investigation needs authorization. A fresh reviewer checks how the Jig reached its conclusions before deciding whether the evidence supports delivery. A missed requirement can still block delivery.</p>
+            <p>Yes. A test can verify the math and miss a broken button. JiGinn can ask a model to design a read-only Jig from your original request, the names of changed files and the approved commands. The model designs this probe before seeing the implementation or test results. The investigation needs authorization. A fresh reviewer checks the method, observations and staged work against your request. A missed requirement can still block delivery.</p>
           </details>
           <details>
             <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>

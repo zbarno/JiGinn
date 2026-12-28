@@ -140,7 +140,7 @@
   justify-content: space-evenly;
   gap: 12px;
   margin: 42px auto 24px;
-  max-width: 850px;
+  max-width: 930px;
 }
 .tour-steps button { scroll-margin-top: 2px; font-weight: 620; padding: 10px 17px; color: var(--text); border-radius: 10px }
 .tour-steps button:hover { background: #ae8eff0d }
@@ -302,7 +302,8 @@ footer .arrow-up-right { width: 15px }
   .layer-copy h3 { font-size: 22px }
   .layer-copy h3 + p { font-size: 15px }
   .architecture { gap: 14px }
-  .tour-steps button { padding-inline: 12px }
+  .tour-steps { gap: 4px }
+  .tour-steps button { gap: 6px; padding-inline: 9px }
   .faq .wrap { grid-template-columns: 1fr 2fr }
 }
 @media (max-width: 760px) {
@@ -326,7 +327,7 @@ footer .arrow-up-right { width: 15px }
   .bench-footer { flex-wrap: wrap; padding: 16px 6%; gap: 10px }
   .bench-footer .text-link, #report-status { font-size: 14px; gap: 6px }
   .tour-steps { gap: 3px; justify-content: space-between; margin-block: 28px 18px }
-  .tour-steps button { flex-direction: column; padding: 7px 2%; gap: 2px; font-size: 16px }
+  .tour-steps button { flex-direction: column; min-width: 44px; padding: 7px 5px; gap: 2px; font-size: 16px }
   .tour-steps button span { font-size: 11px }
   .terminal-frame { padding: 0 6px 6px; border-radius: 12px }
   .window-bar { min-height: 40px; font-size: 11px; padding: 0 0 0 7px }
@@ -345,16 +346,10 @@ footer .arrow-up-right { width: 15px }
   footer a:not(.wordmark) { font-size: 14px; gap: 6px }
   footer .icon-button { width: 38px; height: 38px }
 }
-@media (max-width: 480px) {
-  .tour-steps { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 6px }
-  .tour-steps button {
-    flex-direction: row;
-    justify-content: flex-start;
-    padding-inline: 7%;
-    gap: 6px;
-    min-height: 44px;
-    font-size: clamp(14px,3.8vw,16px);
-  }
+@media (max-width: 540px) {
+  .tour-steps { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px }
+  .tour-steps button { grid-column: span 3; padding: 5px 0; min-height: 48px; font-size: clamp(14px,3.8vw,16px) }
+  .tour-steps button:nth-child(n+5) { grid-column: span 4 }
 }
 @media (max-width: 420px) {
   .priority-example label { width: 100% }
