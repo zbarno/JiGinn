@@ -390,18 +390,19 @@
     <h3>What the first 20 development runs showed</h3>
     <p>We tested successive builds on synthetic tasks. JiGinn delivered eleven projects. Three met all acceptance criteria. Seven passed external checks, but independent review found missing behavior or tests. One kept the original file permissions, which the evaluator rejected. A later check in isolation found a defect in that project. Nine runs ended without delivery. The formal benchmark remains paused.</p>
     <p>Of 202 Jigs, 108 changed files and ran a check. Sixteen combined edits with multiple checks. These counts exclude Rust’s fresh verification.</p>
-    <h3>Two recent comparisons</h3>
-    <p>Only accepted JiGinn deliveries qualified for comparison. Both tools passed all 26 groups of external checks on the C17 project and all 16 on the Python project.</p>
+    <h3>Three matched synthetic comparisons</h3>
+    <p>Both tools used GPT-6-Luna at Medium effort. Only accepted JiGinn deliveries qualified for comparison. Both tools passed all 26 groups of external checks on the C17 project and all 16 on the Python project. Both passed all 19 on C++17.</p>
     <table class="trial-pairs">
       <caption>Blind scores out of 500 and estimated API cost</caption>
       <thead><tr><th scope="col">Project</th><th scope="col">JiGinn</th><th scope="col">Codex</th></tr></thead>
       <tbody>
         <tr><th scope="row">C17</th><td>473<span>$0.0139</span></td><td>479<span>$0.0063</span></td></tr>
         <tr><th scope="row">Python</th><td>474<span>$0.0203</span></td><td>480<span>$0.0054</span></td></tr>
+        <tr><th scope="row">C++17</th><td>480<span>$0.0190</span></td><td>480<span>$0.0073</span></td></tr>
       </tbody>
     </table>
-    <p>Codex led by six points on each task. Documentation accounted for the difference on C17. On Python, Codex kept a starter command test that JiGinn replaced. JiGinn used more output tokens and less cached input on both tasks.</p>
-    <p>JiGinn recorded 5 and 7 requests to its model broker. Codex recorded 17 and 9 usage increments respectively. A broker request can include multiple internal calls.</p>
+    <p>The C++17 scores tied. JiGinn cost 2.61 times as much. Codex led by six points on each of the other two tasks. Documentation accounted for the difference on C17. On Python, Codex kept a starter command test that JiGinn replaced. JiGinn used more output tokens and less cached input on both tasks.</p>
+    <p>In table order, JiGinn recorded 5, 7 and 6 requests to its model broker. Codex recorded 17, 9 and 18 usage increments. A broker request can include multiple internal calls.</p>
     <h3>One provisional comparison</h3>
     <p>On an earlier C17 project, JiGinn scored 486/500 at $0.0441 and Codex scored 480/500 at $0.0073. Codex used a different temporary directory when the required one was missing. That difference and the small, selected sample prevent a fair performance claim.</p>
     <p>Across the first 20 synthetic JiGinn runs, 280 metered requests cost an estimated $0.6405. One interrupted request had no usage data, so total cost is unknown. External grading is separate.</p>
@@ -409,7 +410,10 @@
     <p>A command-line project passed all 18 external checks. The evaluator expected a generated file the task excluded. A separate audit found two untested promises. The next delivery passed its internal checks and only 8 of 23 external checks. Independent review found two defects that silently changed the output.</p>
     <p>Neither delivery qualified for comparison. In the third run, review caught an unwanted build file. The fourth run needed a browser file outside the approved list. Both runs stopped before publication.</p>
     <p>The fifth run produced a delivery that scored 476/500 in blind review. One extra caption broke the same requirement in ten browser checks. Seven of 17 groups passed, so the delivery did not qualify for comparison.</p>
-    <p>Across 25 synthetic runs, JiGinn delivered 14 projects and three met all acceptance criteria. The 350 metered requests cost an estimated $0.8571. One request remains unpriced.</p>
+    <h3>Three projects with the revised Python workspace</h3>
+    <p>JiGinn delivered all three projects. Only the C++17 project met every acceptance criterion. The Python tool broke an existing command and the web app lost keyboard focus after an action. Both issues escaped the automated checks.</p>
+    <p>Thirteen of 16 Jigs finished cleanly. Ten changed project files and ran checks. Two used the Python tools incorrectly and one referenced an undefined variable. All three projects recovered enough to publish.</p>
+    <p>Across 28 synthetic runs, JiGinn delivered 17 projects and four met all acceptance criteria. The 373 metered requests cost an estimated $0.9353. One request remains unpriced.</p>
     <h3>One larger development task</h3>
     <p>Across four attempts on one web application, JiGinn made no delivery. Three earlier builds used an estimated $1.5514 in total. The revised harness used $0.1263 across 35 requests to its model broker. Using the same model and reasoning effort, Codex delivered a submission that scored 275/500 at an estimated $0.0178.</p>
     <p>On the fourth attempt, 22 of 26 Jigs ran multiple checks. The suite passed, but independent review found unresolved defects. We stopped after repeated investigations left the application unchanged. There is no JiGinn delivery score for this task.</p>
