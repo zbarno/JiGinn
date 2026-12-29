@@ -136,7 +136,25 @@
           <span class="booking-result"></span>
         </output>
       </div>
-      <a class="text-link" href="#tour">Walk through a repair <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></a>
+      <section id="review-comparison" aria-labelledby="review-title">
+        <h2 id="review-title">What can a Jig catch <span class="gradient">before review?</span></h2>
+        <p class="intro">A calendar fix stops double bookings but rejects a 10 am meeting when the previous one ends at 10. Who catches the mistake?</p>
+        <div class="review-paths">
+          <article>
+            <h3><img class="mark" src="/icons/codex.svg" width="32" height="32" alt="">Codex + independent review</h3>
+            <p>A second Luna session can run the calendar, reproduce the error and send Codex a failing example. In our proposed test, Codex gets one pass to fix the rule and rerun its tests.</p>
+          </article>
+          <article>
+            <h3><img src="/images/genie.png" width="38" height="38" alt="">JiGinn + independent review</h3>
+            <p>One Jig can test three rules against 100 booking pairs each. That’s <strong>300 comparisons</strong> in one model turn. Python can reject the fix that blocks 20 valid pairs and pick the rule that passes all 100 before review.</p>
+          </article>
+        </div>
+        <p class="review-takeaway">Codex can script the same experiment. JiGinn lets Python act on the results and keeps a record of passing tests so later edits can’t silently drop them. <strong>The potential gain is fewer regressions and fewer model calls.</strong></p>
+        <div class="review-links">
+          <button class="text-link" data-open="review-plan">See the proposed comparison <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
+          <a class="text-link" href="#tour">Walk through a repair <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></a>
+        </div>
+      </section>
     </section>
 
     <section class="section benchmarks" id="benchmarks" aria-labelledby="bench-title">
@@ -401,6 +419,23 @@
       <button class="icon-button" aria-label="Copy command"><svg class="icon copy" aria-hidden="true"><use href="/icons/ui.svg#copy"></use></svg></button>
     </div>
     <span class="copy-status" role="status"></span>
+  </dialog>
+
+  <dialog id="review-plan" class="benchmark-dialog" aria-labelledby="review-plan-title">
+    <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
+    <header>
+      <span class="eyebrow">Proposed comparison</span>
+      <h2 id="review-plan-title">Is one review enough?</h2>
+    </header>
+    <div class="reading" tabindex="0" role="region" aria-label="Comparison plan">
+      <p>Codex with one review could be faster, cost less and score higher. The calendar is a scripted example. We haven’t measured this matchup yet.</p>
+      <h3>Start with the same build</h3>
+      <p>Save the original Codex submission. Give a fresh reviewer the spec and a copy to test. Send the findings back to Codex for one repair pass, then keep both versions.</p>
+      <h3>Give JiGinn the same task</h3>
+      <p>Give JiGinn the same spec, starter files and tools. Use GPT-6-Luna at medium effort for both harnesses, including review, repairs and any delegated work.</p>
+      <h3>Grade all three independently</h3>
+      <p>Separate graders score anonymous submissions out of 500. Compare defects fixed, regressions, elapsed time and estimated cost. Count review, repair and delegated calls. Exclude final grading from every total.</p>
+    </div>
   </dialog>
 
   <dialog id="method" class="benchmark-dialog" aria-labelledby="method-title">

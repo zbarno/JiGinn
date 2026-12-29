@@ -31,7 +31,7 @@ dialog h3 { font-size: 20px; margin-bottom: 8px }
   margin: 0;
   border-bottom: 1px solid var(--line);
 }
-#spec-title, #score-title { margin: 5px 0 0; overflow-wrap: anywhere }
+#spec-title, #score-title, #review-plan-title { margin: 5px 0 0; overflow-wrap: anywhere }
 #spec-topic, #score-profile { color: var(--cyan) }
 .reading {
   padding: 24px 6% 28px;
