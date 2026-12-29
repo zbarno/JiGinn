@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
+  await page.route('https://www.youtube-nocookie.com/embed/**', route =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Trailer</title>' }))
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
 })
@@ -49,15 +51,21 @@ test('mobile navigation and FAQs work with the keyboard', async ({ page }) => {
   await expect(page.locator('details[open] p')).toBeVisible()
 })
 
-test('the painted terminal opens the video and respects reduced motion', async ({ page }) => {
+test('the painted terminal opens the teaser on a phone and respects reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 })
-  const portal = page.getByRole('button', { name: 'Play the terminal demo' })
+  const portal = page.getByRole('button', { name: 'Play teaser trailer' })
+  const player = page.locator('#trailer iframe')
+  await expect(player).toHaveCount(0)
   await portal.click()
-  await expect(page.locator('#demo')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'JiGinn teaser trailer' })).toBeVisible()
+  // WebKit rounds the intersection of a fractional-width frame to whole pixels.
+  await expect(player).toBeInViewport({ ratio: 0.995 })
+  await expect(page.getByRole('link', { name: 'Watch on YouTube' })).toHaveAttribute('href', 'https://youtu.be/ROKmTelgWV4')
   await expect(page.locator('.scene .sky')).toBeHidden()
   await expect(page.locator('.motion-toggle')).toBeHidden()
   await expect(page.locator('.particles')).toHaveCount(0)
   await page.keyboard.press('Escape')
+  await expect(player).toHaveCount(0)
   await expect(portal).toBeFocused()
 })
 
@@ -246,13 +254,22 @@ test.describe('touch navigation', () => {
   })
 })
 
-test('the demo plays, pauses on close, and leads to the eight-step tour', async ({ page }) => {
-  await page.getByRole('button', { name: 'Watch demo', exact: true }).click()
-  const video = page.locator('video')
-  await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(0)
-  await page.locator('#demo a').click()
+test('the teaser loads only on request, unloads on close, and leads to the eight-step tour', async ({ page }) => {
+  const button = page.getByRole('button', { name: 'Watch teaser', exact: true })
+  const player = page.locator('#trailer iframe')
+  await expect(player).toHaveCount(0)
+  const opened = page.waitForRequest('https://www.youtube-nocookie.com/embed/ROKmTelgWV4?autoplay=1&playsinline=1')
+  await button.press('Enter')
+  await opened
+  await expect(player).toHaveAccessibleName('JiGinn teaser trailer on YouTube')
+  await page.locator('#trailer [data-close]').first().click()
+  await expect(player).toHaveCount(0)
+  await expect(button).toBeFocused()
+  await button.click()
+  await expect(player).toBeVisible()
+  await page.getByRole('link', { name: 'Step through a task' }).click()
   await expect(page).toHaveURL(/#tour$/)
-  await expect.poll(() => video.evaluate(v => v.paused)).toBe(true)
+  await expect(player).toHaveCount(0)
   await expect(page.locator('#tour .intro')).toContainText('scripted run')
   const steps = page.locator('.tour-steps button')
   await expect(steps).toHaveCount(8)

@@ -113,7 +113,8 @@ dialog h3 { font-size: 20px; margin-bottom: 8px }
 body .media-dialog { width: min(94vw, 1240px); background: #100f22; padding: 0 }
 .media-bar { padding: 10px 14px 10px 24px; border-bottom: 1px solid var(--line) }
 .media-bar h2 { font-size: 19px; margin: 0; letter-spacing: -.02em }
-.media-dialog video { display: block; width: 100%; height: auto; max-height: 70dvh; background: #000 }
+#trailer { width: min(94vw, 1240px, max(356px, (90dvh - 130px) * 16 / 9)) }
+#trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; background: #000 }
 .media-footer { padding: 18px 24px; border-top: 1px solid var(--line); gap: 22px }
 .media-footer p, .media-footer .text-link { font-size: 15px }
 /* Let the image pane shrink on short screens so the caption and controls stay visible. */
@@ -141,6 +142,7 @@ body .media-dialog { width: min(94vw, 1240px); background: #100f22; padding: 0 }
   #score-detail header { padding-block: 10px }
   #score-title { font-size: 24px }
   #score-profile { font-size: 11px }
-  #zoom .media-bar { padding-block: 4px }
-  #zoom .media-footer { flex-direction: row; align-items: center; padding: 8px 16px }
+  .media-dialog .media-bar { padding-block: 4px }
+  .media-dialog .media-footer { flex-direction: row; align-items: center; padding: 8px 16px }
+  #trailer { width: min(94vw, max(356px, (90dvh - 96px) * 16 / 9)) }
 }

@@ -44,7 +44,8 @@ function initNavigation() {
 }
 
 function initDialogs(prepareZoom) {
-  const video = document.querySelector('video')
+  const trailer = document.querySelector('#trailer')
+  const player = trailer.querySelector('template')
   for (const trigger of document.querySelectorAll('[data-open]')) {
     const dialog = document.getElementById(trigger.dataset.open)
     trigger.setAttribute('aria-haspopup', 'dialog')
@@ -53,11 +54,7 @@ function initDialogs(prepareZoom) {
       dialog.showModal()
       dialog.querySelector('.reading')?.scrollTo(0, 0)
       if (dialog.id === 'zoom') dialog.querySelector('.zoom-scroll').scrollTo(0, 0)
-      if (dialog.id === 'demo') {
-        if (!video.poster) video.poster = video.dataset.poster
-        video.currentTime = 0
-        video.play().catch(() => { /* Native controls remain available. */ })
-      }
+      if (dialog === trailer) player.after(player.content.cloneNode(true))
     })
   }
   for (const dialog of document.querySelectorAll('dialog')) {
@@ -70,7 +67,7 @@ function initDialogs(prepareZoom) {
       }
     })
   }
-  document.querySelector('#demo').addEventListener('close', () => video.pause())
+  trailer.addEventListener('close', () => trailer.querySelector('iframe')?.remove())
 }
 
 initNavigation()

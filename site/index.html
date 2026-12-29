@@ -49,8 +49,8 @@
       <div class="scene">
         <img src="/images/terminal.webp" width="1900" height="828" fetchpriority="high"
              alt="The JiGinn genie emerges from a glowing terminal prompt above a city at twilight.">
-        <button class="portal" data-open="demo" aria-label="Play the terminal demo">
-          <span><svg class="icon play" aria-hidden="true"><use href="/icons/ui.svg#play"></use></svg> Play demo</span>
+        <button class="portal" data-open="trailer" aria-label="Play teaser trailer">
+          <span><svg class="icon play" aria-hidden="true"><use href="/icons/ui.svg#play"></use></svg> Play teaser</span>
         </button>
         <canvas class="sky" data-sky="genie" width="1900" height="828" aria-hidden="true"></canvas>
       </div>
@@ -68,7 +68,7 @@
         <p class="lead">Give JiGinn a spec. Review the plan in your terminal, then watch scripts build, test, and repair code in an isolated workspace.</p>
         <div class="actions">
           <button class="button primary" data-open="get"><span>Release info</span> <svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
-          <button class="button outline" data-open="demo"><svg class="icon play" aria-hidden="true"><use href="/icons/ui.svg#play"></use></svg> Watch demo</button>
+          <button class="button outline" data-open="trailer"><svg class="icon play" aria-hidden="true"><use href="/icons/ui.svg#play"></use></svg> Watch teaser</button>
         </div>
       </div>
     </section>
@@ -162,7 +162,7 @@
       <div class="center">
         <p class="eyebrow"><svg class="icon terminal" aria-hidden="true"><use href="/icons/ui.svg#terminal"></use></svg> Terminal tour</p>
         <h2 id="tour-title">Follow a file <span class="gradient">from spec to disk.</span></h2>
-        <p class="intro">Step through a scripted run in the JiGinn terminal. See how a reviewer catches an unrelated deletion and a read-only Jig checks a one-line file. The demo uses simulated token counts.</p>
+        <p class="intro">Step through a scripted run in the JiGinn terminal. See how a reviewer catches an unrelated deletion and a read-only Jig checks a one-line file. The tour uses simulated token counts.</p>
       </div>
       <div class="tour-steps" role="group" aria-label="Choose a step"></div>
       <div class="terminal-frame">
@@ -329,18 +329,19 @@
     </div>
   </dialog>
 
-  <dialog id="demo" class="media-dialog" aria-labelledby="demo-title">
+  <dialog id="trailer" class="media-dialog" aria-labelledby="trailer-title">
     <div class="media-bar">
-      <h2 id="demo-title">JiGinn in the terminal</h2>
+      <h2 id="trailer-title">JiGinn teaser trailer</h2>
       <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     </div>
-    <video data-poster="/terminal/kitty.png" width="1200" height="646" aria-label="Silent recording of the JiGinn command center" aria-describedby="demo-summary" preload="none" controls muted playsinline>
-      <source src="/terminal/entrance.mp4" type="video/mp4">
-      <source src="/terminal/entrance.webm" type="video/webm">
-    </video>
-    <p id="demo-summary" hidden>After launching JiGinn, the user switches from Session to Jigs, Agents, Analytics, and History. They return to the task prompt, open the command list, switch panes, open the close dialog and return to Session.</p>
+    <template>
+      <iframe title="JiGinn teaser trailer on YouTube"
+              src="https://www.youtube-nocookie.com/embed/ROKmTelgWV4?autoplay=1&amp;playsinline=1"
+              allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </template>
     <div class="media-footer">
-      <p>14s · Offline launch and navigation</p>
+      <a class="text-link" href="https://youtu.be/ROKmTelgWV4" target="_blank" rel="noopener noreferrer" data-close>Watch on YouTube <svg class="icon arrow-up-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-up-right"></use></svg></a>
       <a class="text-link" href="#tour" data-close>Step through a task <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></a>
     </div>
   </dialog>
