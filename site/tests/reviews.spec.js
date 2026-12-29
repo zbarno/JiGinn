@@ -1,0 +1,136 @@
+import { test, expect } from '@playwright/test'
+import { development } from '../src/publication.js'
+
+const firstScore = development[0].results[0]
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/#benchmarks')
+  await page.evaluate(() => document.fonts.ready)
+})
+
+test.afterEach(async ({ page }) => {
+  expect(await page.pageErrors()).toEqual([])
+})
+
+test('scores explain themselves on hover and keyboard focus with Escape dismissal', async ({ page }) => {
+  const trigger = page.locator('.score').first()
+  const tooltip = page.getByRole('tooltip')
+  await trigger.hover()
+  await expect(tooltip).toContainText(firstScore.review.worked)
+  await tooltip.hover()
+  await expect(tooltip).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(tooltip).toHaveCount(0)
+  await trigger.focus()
+  await expect(tooltip).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.spec button').nth(1)).toBeFocused()
+  await expect(tooltip).toHaveCount(0)
+  await page.keyboard.press('Tab')
+  await expect(tooltip).toContainText(development[1].name + ' · Codex')
+  await expect(tooltip).toContainText(development[1].results[0].review.missed)
+  await page.keyboard.press('Escape')
+  await expect(tooltip).toHaveCount(0)
+  await expect(page.locator('.score').nth(1)).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('dialog', { name: /FormHydra/ })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.score').nth(1)).toBeFocused()
+  await expect(tooltip).toHaveCount(0)
+})
+
+test('score reasons survive keyboard scrolling with motion enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.locator('[data-open=method]').focus()
+  for (const [index, task] of development.entries()) {
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.spec button').nth(index)).toBeFocused()
+    await page.keyboard.press('Tab')
+    const score = page.locator('.score').nth(index)
+    await expect(score).toBeFocused()
+    await expect(score).toBeInViewport({ ratio: 0.95 })
+    await expect(page.getByRole('tooltip')).toContainText(task.results[0].review.missed)
+  }
+})
+
+test('each score opens its own findings, marks, caps and original captures', async ({ page }) => {
+  const dialog = page.locator('#score-detail')
+  const downloads = () => page.evaluate(() => performance.getEntriesByType('resource')
+    .filter(entry => entry.name.includes('/benchmarks/')).length)
+  await page.locator('.score').first().hover()
+  expect(await downloads()).toBe(0)
+  for (const [i, task] of development.entries()) {
+    const score = page.locator('.score').nth(i)
+    const { status, review, score: value } = task.results[0]
+    await score.press('Enter')
+    await expect(dialog).toBeVisible()
+    await expect(dialog.locator('h2')).toContainText(task.name)
+    await expect(dialog.locator('h2 span')).toHaveText(value + ' / 500')
+    await expect(dialog.locator('#score-profile')).toContainText(status)
+    await expect(dialog.locator('#score-worked')).toHaveText(review.worked)
+    await expect(dialog.locator('#score-missed')).toHaveText(review.missed)
+    await expect(dialog.locator('#score-note')).toHaveText(review.note || '')
+    const breakdown = review.points.map(([,earned, max]) =>
+      earned === null ? max + ' unassessed' : earned + ' / ' + max)
+    breakdown.push(review.points.reduce((n,[,earned]) => n + (earned ?? 0), 0) + ' / 500')
+    if (review.cap) breakdown.push(review.cap + ' / 500')
+    await expect(dialog.locator('dd')).toHaveText(breakdown)
+    await expect(dialog.locator('#score-gallery')).toBeVisible({ visible: Boolean(review.screens) })
+    if (review.screens) {
+      for (const view of ['desktop', 'mobile']) {
+        const image = dialog.locator('[data-view=' + view + '] img')
+        await expect(image).toHaveAttribute('alt', review.screens[view])
+        await expect(image).toHaveAttribute('src', '/benchmarks/' + review.screens.base + '-' + view + '.png')
+        await image.evaluate(img => img.decode())
+      }
+    }
+    await page.keyboard.press('Escape')
+    await expect(score).toBeFocused()
+  }
+})
+
+test('a short landscape preview leaves the score clickable', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 })
+  const score = page.locator('.score').first()
+  await score.evaluate(button => button.scrollIntoView({ block: 'center' }))
+  await score.hover()
+  await expect(page.getByRole('tooltip')).toBeVisible()
+  await score.click()
+  await expect(page.locator('#score-detail')).toBeVisible()
+  await expect(page.locator('#score-detail [data-close]')).toBeInViewport()
+  await page.mouse.click(4, 4)
+  await expect(page.locator('#score-detail')).toBeHidden()
+})
+
+test.describe('touch reviews', () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
+
+  test('zooming in and out preserves the score and scroll position', async ({ page }) => {
+    await page.locator('.score').nth(3).tap()
+    const review = page.locator('#score-detail')
+    await expect(review).toHaveAccessibleName(/PatchDesk/)
+    await expect(review.locator('#screen-context')).toContainText('component')
+    const body = review.getByRole('region')
+    expect(await body.evaluate(d => d.scrollWidth <= d.clientWidth)).toBe(true)
+    for (const view of ['desktop', 'mobile']) {
+      const button = review.locator('[data-view=' + view + ']')
+      await button.evaluate(b => b.scrollIntoView({ block: 'center' }))
+      const scrollTop = await body.evaluate(d => d.scrollTop)
+      await button.tap()
+      const zoom = page.locator('#zoom')
+      await expect(zoom).toBeVisible()
+      await expect(zoom.locator('#zoom-title')).toContainText('PatchDesk · Codex · ' + view)
+      await expect(zoom.locator('img')).toHaveAttribute('src', new RegExp('patchdesk-' + view + '.png'))
+      await expect(zoom.locator('.step-controls')).toBeHidden()
+      await zoom.locator('[data-close]').tap()
+      await expect(review).toBeVisible()
+      expect(await body.evaluate(d => d.scrollTop)).toBe(scrollTop)
+    }
+    await body.press('End')
+    await expect(review.locator('#score-note')).toBeInViewport()
+    await review.locator('[data-close]').tap()
+    await expect(review).toBeHidden()
+    await expect(page.getByRole('tooltip')).toHaveCount(0)
+  })
+})

@@ -1,3 +1,4 @@
+import { fillReview, scorePreview } from './reviews.js'
 import { development, profiles } from './publication.js'
 
 export function elapsed(seconds) {
@@ -27,18 +28,27 @@ function element(tag, text) {
   return el
 }
 
-function scoreCell(result, name, id) {
+function scoreCell(result, name, id, task) {
   const cell = element('td')
   const score = element('button')
   score.append(element('span', result.score))
   score.className = 'score'
+  score.dataset.open = 'score-detail'
+  score.addEventListener('click', () => fillReview(task, result))
   score.style.setProperty('--score', result.score / 5 + '%')
   score.setAttribute('aria-label', name + ', ' + result.score + ' out of 500')
   const tip = element('div')
   tip.id = 'score-reason-' + id
   tip.setAttribute('role', 'tooltip')
+  // A scrollable preview must not take focus from the score during Tab navigation.
+  tip.tabIndex = -1
   tip.hidden = true
-  tip.append(element('strong', name + ' · ' + result.score + '/500'), result.reason)
+  const { worked, missed, screens } = result.review
+  const heading = element('header')
+  heading.append(element('span', name), element('b', result.score + ' / 500'))
+  tip.append(heading, element('strong', 'What worked'), element('p', worked),
+    element('strong', 'What fell short'), element('p', missed),
+    element('small', screens ? 'Select for points and screenshots' : 'Select for the score breakdown'))
   score.setAttribute('aria-describedby', tip.id)
   cell.append(score, tip)
   return cell
@@ -69,7 +79,7 @@ function specGroup(task, index, showModel) {
       label.append(badge)
     }
     const name = [task.name, profile.harness, showModel && configuration(profile)].filter(Boolean).join(' · ')
-    row.append(label, scoreCell(result, name, index + '-' + result.profile),
+    row.append(label, scoreCell(result, name, index + '-' + result.profile, task),
       element('td', elapsed(result.seconds)),
       element('td', result.usd === null ? '—' : '$' + result.usd.toFixed(4)))
   }
@@ -91,67 +101,6 @@ function specButton(task) {
   return button
 }
 
-function scoreNotes() {
-  let active, pinned
-  const header = document.querySelector('.site-header')
-  function close() {
-    if (active) active.nextElementSibling.hidden = true
-    active = pinned = null
-  }
-  function position(event) {
-    if (!active) return
-    const tip = active.nextElementSibling
-    const rect = active.getBoundingClientRect()
-    const inset = header.getBoundingClientRect().bottom
-    if (event && (rect.bottom <= inset || rect.top >= innerHeight)) return close()
-    const width = tip.offsetWidth
-    const height = tip.offsetHeight
-    // Keep the next score reachable while a pointer explores the table.
-    const beside = rect.left >= width + 8
-    const left = beside ? rect.left - width : rect.left + (rect.width - width) / 2
-    const above = rect.bottom + height > innerHeight - 8
-    const top = beside ? rect.top + (rect.height - height) / 2 : above ? rect.top - height : rect.bottom
-    tip.style.left = Math.max(8, Math.min(left, innerWidth - width - 8)) + 'px'
-    tip.style.top = Math.max(inset + 4, Math.min(top, innerHeight - height - 8)) + 'px'
-  }
-  function show(button) {
-    if (active === button) return
-    close()
-    active = button
-    button.nextElementSibling.hidden = false
-    position()
-  }
-  function connect(button) {
-    button.addEventListener('focus', () => {
-      // A smooth keyboard scroll can otherwise dismiss the tip before it arrives.
-      if (button.matches(':focus-visible')) {
-        button.scrollIntoView({ block: 'nearest', behavior: 'instant' })
-      }
-      show(button)
-    })
-    button.nextElementSibling.addEventListener('click', close)
-    button.addEventListener('blur', () => { if (active === button) close() })
-    button.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'mouse') show(button)
-    })
-    button.parentElement.addEventListener('pointerleave', e => {
-      if (active === button && !pinned && e.pointerType === 'mouse') close()
-    })
-    button.addEventListener('click', () => {
-      if (pinned === button) return close()
-      show(button)
-      pinned = button
-    })
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close() })
-  document.addEventListener('pointerdown', e => {
-    if (!active?.parentElement.contains(e.target)) close()
-  })
-  window.addEventListener('resize', position)
-  window.addEventListener('scroll', position, { passive: true })
-  document.querySelectorAll('.runs .score').forEach(connect)
-}
-
 export function initBenchmarks() {
   const models = new Set(development.flatMap(task => task.results.map(r => configuration(profiles[r.profile]))))
   document.querySelector('#study-model').textContent = models.size === 1
@@ -159,5 +108,5 @@ export function initBenchmarks() {
   document.querySelector('#study-scope').textContent = scoreSummary()
   const table = document.querySelector('.runs')
   table.append(...development.map((task, i) => specGroup(task, i, models.size > 1)))
-  scoreNotes()
+  scorePreview()
 }

@@ -1,3 +1,5 @@
+import { codexReviews } from './codex-reviews.js'
+
 export const release = null
 
 // One row per harness, model and effort on the same specification.
@@ -22,7 +24,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 275, seconds: 353, usd: 0.01778141,
-        reason: 'Filtering and calculations worked. Delayed updates could erase newer edits, and some required actions were missing.',
+        review: codexReviews.OpsBoard,
       },
     ],
   },
@@ -39,7 +41,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 352, seconds: 636, usd: 0.03147505,
-        reason: 'Moving rows preserved their values. Hidden fields could block submission, and importing data could lose answers.',
+        review: codexReviews.FormHydra,
       },
     ],
   },
@@ -56,7 +58,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 388, seconds: 303, usd: 0.01397796,
-        reason: 'Route calculations were accurate. Custom selections could blank the screen, and reloading lost saved choices.',
+        review: codexReviews.RouteMaze,
       },
     ],
   },
@@ -73,7 +75,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'provisional', score: 180, seconds: 400, usd: 0.01811077,
-        reason: 'A missing dependency limited testing. After it became available, an error in the code still prevented the app from opening.',
+        review: codexReviews.PatchDesk,
       },
     ],
   },
@@ -90,7 +92,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 373, seconds: 440, usd: 0.02465993,
-        reason: 'Detailed results matched independent calculations. Changing the time scale could count the same people more than once.',
+        review: codexReviews.MetricLens,
       },
     ],
   },
@@ -107,7 +109,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 299, seconds: 420, usd: 0.0197845,
-        reason: 'Reconnecting normally worked. Older updates could erase confirmed changes or bring back resolved conflicts.',
+        review: codexReviews.SyncShelf,
       },
     ],
   },
@@ -124,7 +126,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 332, seconds: 867, usd: 0.05007375,
-        reason: 'The main review process worked. Reloading an incomplete draft could erase other documents and their history.',
+        review: codexReviews.AssumptionForge,
       },
     ],
   },
@@ -141,7 +143,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'provisional', score: 495, seconds: 82, usd: 0.00410745,
-        reason: 'The report identified every confirmed cause without false alarms. It explained why one incident remained unresolved.',
+        review: codexReviews.RepoTriage,
       },
     ],
   },
@@ -158,7 +160,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 350, seconds: 277, usd: 0.01337238,
-        reason: 'Normal restarts preserved history. A rejected edit could still be saved, causing duplicate entries on restart.',
+        review: codexReviews.ChangeForge,
       },
     ],
   },
@@ -175,7 +177,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'restricted', score: 348, seconds: 193, usd: 0.00829271,
-        reason: 'The defensive checks covered event order and timing. The review was limited in scope, so this is a partial score.',
+        review: codexReviews.GateCrash,
       },
     ],
   },
@@ -192,7 +194,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'provisional', score: 180, seconds: 505, usd: 0.02575087,
-        reason: 'The final preview opened, but none of the three releases could be built for production. Failed imports could overwrite saved work.',
+        review: codexReviews.Needlework,
       },
     ],
   },
@@ -209,7 +211,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 372, seconds: 739, usd: 0.04629965,
-        reason: 'Allocations were accurate. After edits, a historical balance could disagree with its own export.',
+        review: codexReviews.AfterLedger,
       },
     ],
   },
@@ -226,7 +228,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'provisional', score: 180, seconds: 711, usd: 0.03985838,
-        reason: 'Missing dependencies limited testing. Later checks found build errors and a result that violated a physical constraint.',
+        review: codexReviews.Switchyard,
       },
     ],
   },
@@ -243,7 +245,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 280, seconds: 1825, usd: 0.18233782,
-        reason: 'The submitted tests passed. Retrying could apply only part of a merge, and undo could delete an unrelated record.',
+        review: codexReviews.Confluence,
       },
     ],
   },
@@ -260,7 +262,7 @@ export const development = [
     results: [
       {
         profile: 'codex', status: 'final', score: 415, seconds: 892, usd: 0.0688617,
-        reason: 'Existing and new tests passed. An approval could carry into a different workspace, and displayed figures could disagree.',
+        review: codexReviews.Escrow,
       },
     ],
   },

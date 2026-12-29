@@ -2,8 +2,6 @@ import { test, expect } from '@playwright/test'
 import { development, profiles, release } from '../src/publication.js'
 import { elapsed } from '../src/benchmarks.js'
 
-const firstScore = development[0].results[0]
-
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
@@ -255,38 +253,12 @@ test('the table keeps development grades, scale, elapsed time and cost together'
       await expect(row).toHaveAttribute('data-status', result.status)
       const score = row.getByRole('button', { name: /out of 500/ })
       await expect(score).toHaveText(String(result.score))
-      await expect(score).toHaveAccessibleDescription(new RegExp(result.reason.slice(0, 10)))
+      await expect(score).toHaveAccessibleDescription(new RegExp(result.review.worked.slice(0, 10)))
       expect(await score.evaluate(el => parseFloat(el.style.getPropertyValue('--score')))).toBe(result.score / 5)
       await expect(row.getByRole('cell').nth(1)).toHaveText(elapsed(result.seconds))
       await expect(row.getByRole('cell').nth(2)).toHaveText('$' + result.usd.toFixed(4))
     }
   }
-})
-
-test('scores explain themselves on hover and keyboard focus with Escape dismissal', async ({ page }) => {
-  const trigger = page.locator('.score').first()
-  const tooltip = page.getByRole('tooltip')
-  await trigger.hover()
-  await expect(tooltip).toContainText(firstScore.reason)
-  await tooltip.hover()
-  await expect(tooltip).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(tooltip).toHaveCount(0)
-  await trigger.focus()
-  await expect(tooltip).toBeVisible()
-  await page.keyboard.press('Tab')
-  await expect(page.locator('.spec button').nth(1)).toBeFocused()
-  await expect(tooltip).toHaveCount(0)
-  await page.keyboard.press('Tab')
-  await expect(tooltip).toContainText(development[1].name + ' · Codex')
-  await expect(tooltip).toContainText(development[1].results[0].reason)
-  await page.keyboard.press('Escape')
-  await expect(tooltip).toHaveCount(0)
-  await expect(page.locator('.score').nth(1)).toBeFocused()
-  await page.keyboard.press('Enter')
-  await expect(tooltip).toBeVisible()
-  await page.locator('#study-title').click()
-  await expect(tooltip).toHaveCount(0)
 })
 
 test('scores keep visible bars on phones, tablets and desktops', async ({ page }) => {
@@ -317,23 +289,6 @@ test.describe('score explanations by touch', () => {
       await dialog.getByRole('button', { name: 'Close' }).tap()
       await expect(dialog).toHaveCount(0)
     }
-  })
-
-  test('a second tap or a tap outside dismisses a fully visible explanation', async ({ page }) => {
-    const score = page.locator('.score').nth(2)
-    const tooltip = page.getByRole('tooltip')
-    await score.tap()
-    await expect(tooltip).toBeInViewport({ ratio: 1 })
-    await score.tap()
-    await expect(tooltip).toHaveCount(0)
-    await score.tap()
-    await expect(tooltip).toBeVisible()
-    await page.locator('#study-title').tap()
-    await expect(tooltip).toHaveCount(0)
-    await score.tap()
-    await expect(tooltip).toBeVisible()
-    await page.locator('#tour').scrollIntoViewIfNeeded()
-    await expect(tooltip).toHaveCount(0)
   })
 })
 
@@ -366,33 +321,4 @@ test('How we measure explains scoring separately from the benchmarks', async ({ 
   await page.keyboard.press('Escape')
   await expect(trigger).toBeFocused()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
-})
-
-test('score reasons survive keyboard scrolling with motion enabled', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.setViewportSize({ width: 375, height: 667 })
-  await page.locator('[data-open=method]').focus()
-  for (const [index, task] of development.entries()) {
-    await page.keyboard.press('Tab')
-    await expect(page.locator('.spec button').nth(index)).toBeFocused()
-    await page.keyboard.press('Tab')
-    const score = page.locator('.score').nth(index)
-    await expect(score).toBeFocused()
-    await expect(score).toBeInViewport({ ratio: 0.95 })
-    await expect(page.getByRole('tooltip')).toContainText(task.results[0].reason)
-  }
-})
-
-test.describe('short landscape screens', () => {
-  test.use({ hasTouch: true, viewport: { width: 568, height: 320 } })
-  test('a second tap on the same spot dismisses an overlapping reason', async ({ page }) => {
-    const score = page.locator('.score').first()
-    await score.evaluate(button => button.scrollIntoView({ block: 'center' }))
-    const box = await score.boundingBox()
-    const tap = () => page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
-    await tap()
-    await expect(page.getByRole('tooltip')).toContainText(firstScore.reason)
-    await tap()
-    await expect(page.getByRole('tooltip')).toHaveCount(0)
-  })
 })

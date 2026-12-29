@@ -92,18 +92,30 @@
 .runs [role=tooltip] {
   position: fixed;
   z-index: 19;
-  width: min(330px, 100vw - 24px);
-  padding: 15px 18px;
+  width: min(390px, 100vw - 20px);
+  max-height: calc(100dvh - var(--bar) - 18px);
+  padding: 0 20px 16px;
+  overflow: auto;
   text-align: left;
-  border: 1px solid #7365a4;
-  border-radius: 14px;
-  background: #201b39;
-  color: #f2efff;
-  box-shadow: 0 8px 34px #02001499;
-  font: 450 15px/1.5 var(--sans);
+  color: var(--ink);
+  font: 440 14px/1.44 var(--sans);
 }
-.runs [role=tooltip] strong { display: block; margin-bottom: 5px; color: var(--accent); font-weight: 680 }
-
+.runs [role=tooltip] header {
+  margin: 0 -20px 14px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.runs [role=tooltip] b { white-space: nowrap; color: var(--accent); font: 600 15px var(--mono) }
+.runs [role=tooltip] strong { font-size: 15px }
+.runs [role=tooltip] p { margin: 3px 0 12px; color: #deddf4 }
+.runs [role=tooltip] small { color: #c5abff }
 @media (min-width: 781px) and (max-width: 950px) {
   .spec button { font-size: 14px }
   .runs thead th:nth-child(1) { width: 27% }

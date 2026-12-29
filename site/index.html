@@ -141,7 +141,7 @@
             </div>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
           </div>
-          <p id="score-help">Select a benchmark name to see what it tests and why. Hover, focus or tap a score for review notes.</p>
+          <p id="score-help">Select a benchmark name to see what it tests and why. Hover or focus for highlights. Select a score for the breakdown and available screenshots.</p>
           <table class="runs" aria-labelledby="study-title" aria-describedby="study-scope score-help">
             <thead>
               <tr>
@@ -350,7 +350,7 @@
       <h2 id="zoom-title">Terminal detail</h2>
       <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     </div>
-    <div class="zoom-scroll" tabindex="0" aria-label="Scrollable terminal screenshot">
+    <div class="zoom-scroll" tabindex="0" aria-label="Scrollable screenshot">
       <img alt="" width="1440" height="800">
     </div>
     <div class="media-footer">
@@ -382,6 +382,8 @@
       <p>For each comparison, both harnesses get the same requirements, starter files, model and reasoning effort.</p>
       <h3>Independent grading</h3>
       <p>Reviewers grade anonymous submissions out of 500 using the specification’s rubric. They run the software where applicable, inspect the submitted tests and try additional cases.</p>
+      <h3>Where the points go</h3>
+      <p>Each score groups related marks from the review. They add up to a raw total out of 500. Some failures set a maximum score. When several caps apply, the lowest one sets the limit.</p>
       <h3>Reading the scores</h3>
       <p>The table shows scored submissions. Only final grades count toward the average. A provisional grade has unresolved limitations. A restricted grade covers only part of the assignment.</p>
     </div>
@@ -400,6 +402,45 @@
       <ul id="spec-checks"></ul>
       <h3>Technology</h3>
       <ul id="spec-stack"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="score-detail" class="benchmark-dialog" aria-labelledby="score-title">
+    <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
+    <header>
+      <span class="eyebrow" id="score-profile"></span>
+      <h2 id="score-title"></h2>
+    </header>
+    <div class="reading" tabindex="0" role="region" aria-label="Review findings">
+      <h3>What worked</h3>
+      <p id="score-worked"></p>
+      <h3>What fell short</h3>
+      <p id="score-missed"></p>
+      <section id="score-gallery">
+        <h3>Review screenshots</h3>
+        <p id="screen-context"></p>
+        <div class="captures">
+          <figure>
+            <button type="button" class="screenshot" data-open="zoom" data-view="desktop">
+              <img alt="">
+              <svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#maximize"></use></svg>
+            </button>
+            <figcaption>Desktop</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="screenshot" data-open="zoom" data-view="mobile">
+              <img alt="">
+              <svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#maximize"></use></svg>
+            </button>
+            <figcaption>Mobile</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section>
+        <h3>Score breakdown</h3>
+        <dl id="score-points"></dl>
+        <p id="score-note"></p>
+      </section>
     </div>
   </dialog>
 </body>

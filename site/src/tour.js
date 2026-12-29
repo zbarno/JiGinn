@@ -73,12 +73,13 @@ export function initTour() {
   function updateDetail(trigger) {
     const figure = trigger?.closest('figure')
     const image = figure ? trigger.querySelector('img') : capture
+    detail.dataset.view = trigger?.dataset.view || 'terminal'
     detail.src = image.src
     detail.alt = image.alt
     controls.hidden = Boolean(figure)
     if (figure) {
       title.textContent = trigger.dataset.zoomTitle
-      description.textContent = figure.querySelector('figcaption').textContent
+      description.textContent = trigger.dataset.view ? image.alt : figure.querySelector('figcaption').textContent
     } else {
       title.textContent = (index + 1) + ' / ' + steps.length + ' · ' + steps[index].name
       description.replaceChildren(...Array.from(caption.children, span => span.cloneNode(true)))

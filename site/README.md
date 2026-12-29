@@ -36,9 +36,11 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 - Add one entry to `profiles` per harness, model and reasoning effort. The table groups all measured profiles for a specification and uses the same 500-point scale. If model settings vary, the rows show those settings.
 - Each entry in `development` needs a name, a short `topic`, a sentence or two on `why` the problem matters, concrete `checks` and a verified technology `stack`. Select the benchmark name in the table to open those details.
-- Add one `results` entry per scored profile. Include its `profile` key, `status`, `score`, elapsed `seconds`, estimated API cost in `usd` and a short `reason`. Use `null` for unknown time or cost. The average uses only final Codex grades. Preserve provisional and restricted labels.
+- Add one `results` entry per scored profile. Include its `profile` key, `status`, `score`, elapsed `seconds`, estimated API cost in `usd` and a `review`. Use `null` for unknown time or cost. The average uses only final Codex grades. Preserve provisional and restricted labels.
 
-**How we measure** explains the review process and grade labels. Hover, focus or tap a score for the reviewer’s findings. Escape, a second tap or selecting elsewhere dismisses the explanation. See [AGENTS.md](AGENTS.md) for publication checks.
+In [the reviews](src/codex-reviews.js), record what worked and what fell short. Each point group lists its label, earned points and available points. Mark unassessed credit with `null`. Grouped maxima must sum to 500. The displayed score uses the lower of the raw total and any applicable cap. Explain caps and qualifications in `note`.
+
+**How we measure** explains the review process and grade labels. Hover over or focus a score to preview the findings. Select it for the full review. Escape closes the current dialog or preview. See [AGENTS.md](AGENTS.md) for publication checks.
 
 ## Deploy manually
 

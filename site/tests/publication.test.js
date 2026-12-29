@@ -1,4 +1,5 @@
 import { test } from 'node:test'
+import { existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { scoreSummary, elapsed } from '../src/benchmarks.js'
 import { development, profiles, release } from '../src/publication.js'
@@ -24,7 +25,8 @@ test('a published Linux build needs an explicit version, platform and URL', () =
 })
 
 function verify(run) {
-  nonempty(run.reason)
+  nonempty(run.review.worked)
+  nonempty(run.review.missed)
   assert.ok(Number.isInteger(run.score) && run.score >= 0 && run.score <= 500)
   assert.ok(run.usd === null || (Number.isFinite(run.usd) && run.usd >= 0))
   assert.ok(run.seconds === null || (Number.isInteger(run.seconds) && run.seconds >= 0))
@@ -76,4 +78,39 @@ test('run duration is distinct from a missing time', () => {
   assert.equal(elapsed(null), '—')
   assert.equal(elapsed(0), '0:00:00')
   assert.equal(elapsed(6505), '1:48:25')
+})
+
+test('review marks total 500, explain any cap and agree with the table', () => {
+  for (const { results } of development) {
+    for (const { review, score, status } of results) {
+      const { points, cap, note } = review
+      assert.equal(points.reduce((sum, [, , total]) => sum + total, 0), 500)
+      let raw = 0
+      for (const [name, earned, max] of points) {
+        nonempty(name)
+        assert.ok(Number.isInteger(max) && max > 0)
+        if (earned === null) assert.equal(status, 'restricted')
+        else assert.ok(Number.isInteger(earned) && earned >= 0 && earned <= max)
+        raw += earned ?? 0
+      }
+      if (status !== 'final' || cap) nonempty(note)
+      assert.equal(Math.min(raw, cap ?? 500), score)
+    }
+  }
+})
+
+test('every visual review has original desktop and mobile captures with descriptions', () => {
+  for (const { name, results } of development) {
+    for (const { review } of results) {
+      const { screens } = review
+      if (['RepoTriage', 'ChangeForge', 'GateCrash'].includes(name)) {
+        assert.equal(screens, undefined)
+        continue
+      }
+      for (const view of ['desktop', 'mobile']) {
+        nonempty(screens[view])
+        assert.ok(existsSync('public/benchmarks/' + screens.base + '-' + view + '.png'))
+      }
+    }
+  }
 })

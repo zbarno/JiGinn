@@ -4,13 +4,15 @@ body dialog {
   max-width: none;
   max-height: 90dvh;
   padding: 38px;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+body dialog, .runs [role=tooltip] {
   border-radius: 22px;
   border: 1px solid #ae9afd66;
   color: var(--ink);
   background: radial-gradient(ellipse at 15% 0%,#25174c 0,transparent 56%),#101022;
   box-shadow: 0 32px 100px #01010fa8;
-  margin: auto;
-  overscroll-behavior: contain;
 }
 /* A transformed dialog would clip its viewport-sized particle layer. */
 dialog[open] { animation: fade-in .18s ease-out }
@@ -29,8 +31,8 @@ dialog h3 { font-size: 20px; margin-bottom: 8px }
   margin: 0;
   border-bottom: 1px solid var(--line);
 }
-#spec-title { margin: 5px 0 0; overflow-wrap: anywhere }
-#spec-topic { color: var(--cyan) }
+#spec-title, #score-title { margin: 5px 0 0; overflow-wrap: anywhere }
+#spec-topic, #score-profile { color: var(--cyan) }
 .reading {
   padding: 24px 6% 28px;
   overflow: auto;
@@ -53,9 +55,45 @@ dialog h3 { font-size: 20px; margin-bottom: 8px }
 }
 @media (max-width: 480px) {
   .benchmark-dialog h2 { font-size: 25px }
-  #spec-topic { letter-spacing: .07em; font-size: 11px }
+  #spec-topic, #score-profile { letter-spacing: .07em; font-size: 11px }
   .reading { padding-block: 18px; font-size: 15px }
   .reading h3 { font-size: 18px }
+}
+#score-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px }
+#score-title span { color: var(--cyan); font: 600 .7em var(--mono); letter-spacing: -.04em; white-space: nowrap }
+#score-detail section { margin-top: 22px }
+.captures { display: grid; grid-template-columns: 2.4fr 1fr; gap: 12px; margin-top: 12px }
+.captures figure { margin: 0; min-width: 0 }
+.captures .screenshot { height: clamp(108px, 29vw, 188px); overflow: hidden; border: 1px solid #ae9afd61 }
+.captures img { width: 100%; height: 100%; object-fit: cover; object-position: top }
+.captures figcaption { margin-top: 5px; color: var(--text); font-size: 14px }
+#score-points { margin: 0 }
+#score-points > div {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+#score-points dd { display: flex; align-items: center; justify-content: end; margin: 0; font: 500 14px var(--mono) }
+#score-points dd:has(span) { display: grid; grid-template-columns: 1fr 9ch; text-align: right }
+#score-points dd span {
+  height: 6px;
+  border-radius: 4px;
+  margin-right: 10px;
+  background: linear-gradient(to right, var(--cyan) var(--fraction), #c1bbff1a var(--fraction));
+}
+#score-points .subtotal { color: var(--cyan); font-weight: 620 }
+#score-points > div:last-child { border: 0 }
+#score-note { padding: 12px 15px; margin-top: 14px; border-radius: 12px; background: #b397ff14; font-size: 15px }
+@media (max-width: 480px) {
+  #score-points > div { grid-template-columns: 1fr auto; font-size: 14px }
+  #score-points dd { font-size: 13px }
+  #score-points dd:has(span) { display: flex }
+  #score-points dd span { display: none }
+  .captures .screenshot .icon { top: 5px; right: 5px; width: 28px; height: 28px; padding: 5px }
 }
 #distribution .button { margin-top: 24px; font-size: 16px; min-height: 50px; padding-inline: 20px }
 .starter { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px }
@@ -84,6 +122,9 @@ body .media-dialog { width: min(94vw, 1240px); background: #100f22; padding: 0 }
 .zoom-scroll { overflow: auto; max-height: 65dvh; background: #080810 }
 .zoom-scroll:focus-visible { outline-offset: -3px }
 .zoom-scroll img { width: 100%; height: auto; min-width: 1100px }
+.zoom-scroll img[data-view=mobile] { min-width: 0; width: auto; max-width: 100%; margin: auto }
+#zoom:has(img[data-view=mobile]) { max-width: 580px }
+#zoom .media-bar h2 { overflow-wrap: anywhere }
 @media (max-width: 640px) {
   body dialog { padding: 35px 24px 28px }
   dialog .dialog-logo { width: 55px; height: 55px }
@@ -97,6 +138,9 @@ body .media-dialog { width: min(94vw, 1240px); background: #100f22; padding: 0 }
   .zoom-scroll { max-height: 51dvh }
 }
 @media (max-height: 480px) and (min-width: 480px) {
+  #score-detail header { padding-block: 10px }
+  #score-title { font-size: 24px }
+  #score-profile { font-size: 11px }
   #zoom .media-bar { padding-block: 4px }
   #zoom .media-footer { flex-direction: row; align-items: center; padding: 8px 16px }
 }

@@ -10,4 +10,6 @@ Keep these images together so the session and Analytics totals agree. The tour s
 
 The approval screenshot comes from a separate disposable run. It shows permission to run an isolated Python check repeatedly, including on temporary file variants. Keep the scripted example labels visible.
 
+The [benchmark captures](public/benchmarks/codex) come from the independent reviews of the scored Codex submissions. Each desktop and mobile pair belongs to one review. Verify the files against the review’s saved checksums before publishing. Label isolated components and development previews. Projects without interface captures omit the gallery.
+
 Capture only disposable workspaces. Review the complete recording and every still for private paths, credentials, history and project contents before publishing.
