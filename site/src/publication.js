@@ -67,6 +67,10 @@ export const development = [
         attempt: 14, status: 'failed', score: 0, seconds: 2125, usd: 0.08847908,
         reason: 'No delivery. All five checks passed, but required tests were still missing. The run stalled before independent review.',
       },
+      {
+        attempt: 15, status: 'failed', score: 0, seconds: 2716, usd: 0.09378912,
+        reason: 'No delivery. Fixes alternated between passing the accessibility test and passing the selection check. They never passed together.',
+      },
     ],
   },
   {
