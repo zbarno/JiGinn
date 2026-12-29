@@ -94,6 +94,7 @@ function specButton(task) {
   button.addEventListener('click', () => {
     document.querySelector('#spec-topic').textContent = task.topic
     document.querySelector('#spec-title').textContent = task.name
+    document.querySelector('#spec-problem').textContent = task.problem
     document.querySelector('#spec-why').textContent = task.why
     document.querySelector('#spec-checks').replaceChildren(...task.checks.map(text => element('li', text)))
     document.querySelector('#spec-stack').replaceChildren(...task.stack.map(text => element('li', text)))

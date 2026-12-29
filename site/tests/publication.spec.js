@@ -278,10 +278,11 @@ test.describe('score explanations by touch', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
   test('benchmark names open the right details on touch and reset scroll', async ({ page }) => {
     const dialog = page.getByRole('dialog')
-    for (const name of ['AssumptionForge', 'RepoTriage', 'Escrow']) {
+    for (const { name, problem, why } of development) {
       await page.locator('.spec button').filter({ hasText: name }).tap()
       await expect(dialog).toHaveAccessibleName(name)
-      await expect(dialog.getByRole('heading', { name: 'Why it matters' })).toBeInViewport()
+      await expect(dialog.getByRole('heading', { name: problem, exact: true })).toBeInViewport()
+      await expect(dialog.locator('#spec-why')).toHaveText(why)
       const body = dialog.getByRole('region')
       expect(await body.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
       await body.press('End')
@@ -292,12 +293,13 @@ test.describe('score explanations by touch', () => {
   })
 })
 
-test('every benchmark explains its purpose, individual checks and technologies', async ({ page }) => {
+test('every benchmark names the engineering problem, individual checks and technologies', async ({ page }) => {
   for (const [index, task] of development.entries()) {
     const trigger = page.locator('.spec button').nth(index)
     await trigger.press('Enter')
     const dialog = page.getByRole('dialog', { name: task.name })
     await expect(dialog.locator('#spec-topic')).toHaveText(task.topic)
+    await expect(dialog.getByRole('heading', { name: task.problem, exact: true })).toBeVisible()
     await expect(dialog.locator('#spec-why')).toHaveText(task.why)
     await expect(dialog.locator('#spec-checks li')).toHaveText(task.checks)
     await expect(dialog.locator('#spec-stack li')).toHaveText(task.stack)

@@ -34,8 +34,10 @@ function verify(run) {
 
 test('every spec has substantive checks and one score per harness and model', () => {
   assert.equal(new Set(development.map(task => task.name)).size, development.length)
-  for (const { topic, stack, why, checks, results } of development) {
+  for (const { topic, stack, problem, why, checks, results } of development) {
     nonempty(topic)
+    nonempty(problem)
+    assert.notEqual(problem, topic)
     nonempty(why)
     assert.ok(stack.length)
     stack.forEach(nonempty)

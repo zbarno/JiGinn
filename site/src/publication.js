@@ -15,7 +15,8 @@ export const development = [
     name: 'OpsBoard',
     topic: 'Incident response',
     stack: webStack,
-    why: 'During an outage, several people can update the same incident. A slow response can silently undo a teammate’s fix, even when every save reports success.',
+    problem: 'Optimistic concurrency control',
+    why: 'Two edits to the same record are in flight. If the second succeeds and the first fails, how does the client roll back the failed edit without losing the confirmed one?',
     checks: [
       'Keep filters and incident dependencies consistent after bulk edits.',
       'Preserve accepted edits when a retry fails or replies arrive out of order.',
@@ -32,7 +33,8 @@ export const development = [
     name: 'FormHydra',
     topic: 'Dynamic forms',
     stack: webStack,
-    why: 'A form can look correct while it saves an answer under the wrong person. Reordering rows and hiding fields reveal whether the app keeps track of who supplied each answer.',
+    problem: 'Record identity in nested forms',
+    why: 'How do you keep values and validation errors tied to the correct record when users reorder nested rows or hide fields that were previously required?',
     checks: [
       'Keep answers attached to the right row when nested sections move.',
       'Apply visibility rules before validating required fields.',
@@ -49,7 +51,8 @@ export const development = [
     name: 'RouteMaze',
     topic: 'Route planning',
     stack: webStack,
-    why: 'A route can be mathematically correct for the wrong map. This checks that the planner uses the network and constraints the traveler actually selected.',
+    problem: 'Constrained shortest paths',
+    why: 'How do you find the lowest-cost path through a weighted graph when time restrictions and user settings rule out some edges? How do you determine that no valid path exists?',
     checks: [
       'Compare the route and its cost with an independent calculation.',
       'Handle unreachable destinations and custom graphs.',
@@ -66,7 +69,8 @@ export const development = [
     name: 'PatchDesk',
     topic: 'Code review',
     stack: webStack,
-    why: 'A reviewer can flag the right bug on Monday and find the comment pointing at unrelated code on Tuesday. The test checks whether feedback stays useful as a patch changes.',
+    problem: 'Stable references across revisions',
+    why: 'A diff has separate line numbers for the old and new versions. How do you keep a comment attached to the right line and revision when insertions or deletions shift the display?',
     checks: [
       'Render added, removed and unchanged lines in the right positions.',
       'Attach comments to the intended lines on each side of an edit.',
@@ -83,7 +87,8 @@ export const development = [
     name: 'MetricLens',
     topic: 'Analytics dashboard',
     stack: webStack,
-    why: 'A visitor who returns every day is still one monthly visitor. A dashboard that adds daily counts can inflate growth even when every daily figure is accurate.',
+    problem: 'Correct aggregation across time windows',
+    why: 'How do you compute distinct counts over a filtered date range when events use different time zones and the same user appears in multiple daily totals?',
     checks: [
       'Recalculate totals from source records under different filters.',
       'Count returning visitors once per reporting period.',
@@ -100,7 +105,8 @@ export const development = [
     name: 'SyncShelf',
     topic: 'Offline sync',
     stack: webStack,
-    why: 'Someone can edit the same item on two devices while one is offline. Reconnecting should preserve confirmed work and give the user a clear way to settle conflicts.',
+    problem: 'Idempotent retries and conflict resolution',
+    why: 'A client loses its connection after the server commits a write but before the acknowledgment arrives. How can it retry safely if another client has edited the same record in the meantime?',
     checks: [
       'Queue offline changes and apply each change once on reconnect.',
       'Keep newer confirmed writes when older replies arrive late.',
@@ -117,7 +123,8 @@ export const development = [
     name: 'AssumptionForge',
     topic: 'Document approval',
     stack: webStack,
-    why: 'Real requirements often leave decisions open. If an agent silently chooses who can approve a revision, the team may act on a policy nobody agreed to.',
+    problem: 'Requirements analysis under ambiguity',
+    why: 'When a specification leaves approval rules open, which decisions can you safely make and which need clarification? How do you keep the resulting policy consistent across revisions and recovery?',
     checks: [
       'Document the chosen approval rules, the reasons for them and any open questions.',
       'Track which revision each reviewer approved as requirements change.',
@@ -134,7 +141,8 @@ export const development = [
     name: 'RepoTriage',
     topic: 'Bug diagnosis',
     stack: ['Python', 'unittest', 'JSON', 'Markdown'],
-    why: 'A plausible diagnosis can send engineers toward the wrong fix. This tests whether the agent can prove a cause from logs and code, and recognize when evidence is missing.',
+    problem: 'Root cause analysis',
+    why: 'When several code paths can produce the same symptom, which one explains the observed failure? What evidence would distinguish that diagnosis from the alternatives?',
     checks: [
       'Trace each reported symptom to evidence in the repository.',
       'Separate confirmed causes from hypotheses and identify missing evidence.',
@@ -151,7 +159,8 @@ export const development = [
     name: 'ChangeForge',
     topic: 'Incident history',
     stack: ['Python', 'unittest', 'JSON snapshots', 'SQL migrations'],
-    why: 'An update can look rejected on screen yet reappear after a restart. Extending an existing service tests whether new behavior preserves old records and keeps its promises about saved changes.',
+    problem: 'Atomic updates and crash recovery',
+    why: 'How do you extend a service so its response, stored state and event history agree after a restart, even when a client retries a write or the service rejects it?',
     checks: [
       'Apply each incident update once and retain the history of earlier actions.',
       'Check that rejected edits leave no persistent changes.',
@@ -168,7 +177,8 @@ export const development = [
     name: 'GateCrash',
     topic: 'Document access',
     stack: ['Python', 'unittest', 'JSON fixtures'],
-    why: 'A shared document may be open when its owner revokes access. The service has to enforce the latest permissions while keeping other teams’ authorized work available.',
+    problem: 'Authorization across tenant boundaries',
+    why: 'How do you enforce access rules across roles and organizations when a session or shared link can outlive the permission that granted access?',
     checks: [
       'Check who can view a document across roles and organizations.',
       'Check access before and after a link expires or its owner revokes it.',
@@ -185,7 +195,8 @@ export const development = [
     name: 'Needlework',
     topic: 'Template editor',
     stack: webStack,
-    why: 'People keep working between releases. A new version that opens today’s templates but corrupts older ones turns a maintenance fix into a data loss problem.',
+    problem: 'Backward compatibility across releases',
+    why: 'How do you evolve a parser and editor so documents from earlier releases still load, render and save without changing the original source or losing user edits?',
     checks: [
       'Build and run the template editor at each of three successive releases.',
       'Preserve template source, user edits and earlier fixes across releases.',
@@ -202,7 +213,8 @@ export const development = [
     name: 'AfterLedger',
     topic: 'Royalty accounting',
     stack: webStack,
-    why: 'A royalty correction can arrive after a statement closes. A publisher needs to explain both what was paid at the time and what is owed now.',
+    problem: 'Exact arithmetic and historical balances',
+    why: 'How do you distribute fractional amounts without losing a cent to rounding, then apply refunds and corrections while keeping previously issued statements reproducible?',
     checks: [
       'Recalculate royalty splits after corrections and refunds, down to the cent.',
       'Preserve historical statements when source records change.',
@@ -219,7 +231,8 @@ export const development = [
     name: 'Switchyard',
     topic: 'Freight scheduling',
     stack: webStack,
-    why: 'Two trips can each look feasible and still need the same track at the same time. A dispatcher needs a plan that works for the entire terminal.',
+    problem: 'Constraint-based scheduling',
+    why: 'How do you schedule jobs within fixed time windows without double-booking shared resources? The solver must find the best feasible schedule or establish that none exists.',
     checks: [
       'Check departure times, route choices and maintenance windows together.',
       'Detect trips that would occupy the same track at the same time.',
@@ -236,7 +249,8 @@ export const development = [
     name: 'Confluence',
     topic: 'Incident merging',
     stack: webStack,
-    why: 'During an outage, several reports can describe one problem. Merging them should keep every team’s notes and dependencies intact, even as new updates arrive.',
+    problem: 'Reversible graph merges',
+    why: 'How do you merge two nodes in a dependency graph without creating cycles or breaking references? If more edits arrive, undo must reverse only the merge and preserve those edits.',
     checks: [
       'Combine duplicate incidents and preserve notes without creating dependency cycles.',
       'Keep merges complete when retries and delayed edits overlap.',
@@ -253,7 +267,8 @@ export const development = [
     name: 'Escrow',
     topic: 'Disputed royalties',
     stack: webStack,
-    why: 'A correction can reduce the balance behind a disputed payment. The system must show what is still safe to release and prevent an earlier approval from authorizing a different payment.',
+    problem: 'Transactional integrity of approvals',
+    why: 'How do you ensure that an approval applies to the exact record and revision reviewed when a concurrent update can change the available balance before execution?',
     checks: [
       'Bind each approval to the correct workspace, record and revision.',
       'Reject stale approvals after an edit or a change of workspace.',
