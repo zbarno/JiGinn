@@ -63,6 +63,10 @@ export const development = [
         attempt: 13, status: 'failed', score: 0, seconds: 5898, usd: 0.07248682,
         reason: 'No delivery. Seven of eight browser tests passed. The test for undoing and redoing bulk edits kept timing out.',
       },
+      {
+        attempt: 14, status: 'failed', score: 0, seconds: 2125, usd: 0.08847908,
+        reason: 'No delivery. All five checks passed, but required tests were still missing. The run stalled before independent review.',
+      },
     ],
   },
   {
