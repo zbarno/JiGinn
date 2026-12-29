@@ -34,7 +34,7 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 [src/publication.js](src/publication.js) supplies the release and benchmark data. Set `release` to `null` for **Release info** and the [starter spec](public/reading-list.md). To show **Get JiGinn**, provide a `version`, a Linux `platform` including architecture and an HTTPS `url` for the binary or archive.
 
-- Add one entry to `profiles` per harness, model and reasoning effort. The table groups all measured profiles for a specification and uses the same 500-point scale. If model settings vary, the rows show those settings.
+- For each harness and model, record the reasoning effort in `profiles`. Show one score per harness and model for each specification, even when several attempts exist. The table groups all measured profiles for a specification and uses the same 500-point scale. If model settings vary, the rows show those settings.
 - Each entry in `development` needs a name, a short `topic`, a sentence or two on `why` the problem matters, concrete `checks` and a verified technology `stack`. Select the benchmark name in the table to open those details.
 - Add one `results` entry per scored profile. Include its `profile` key, `status`, `score`, elapsed `seconds`, estimated API cost in `usd` and a `review`. Use `null` for unknown time or cost. The average uses only final Codex grades. Preserve provisional and restricted labels.
 

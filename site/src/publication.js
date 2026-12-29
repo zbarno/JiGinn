@@ -2,7 +2,7 @@ import { codexReviews } from './codex-reviews.js'
 
 export const release = null
 
-// One row per harness, model and effort on the same specification.
+// One score per harness and model on each specification. Record the effort used.
 export const profiles = {
   jiginn: { harness: 'JiGinn', model: 'GPT-6-Luna', effort: 'Medium' },
   codex: { harness: 'Codex', model: 'GPT-6-Luna', effort: 'Medium' },

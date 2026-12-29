@@ -32,7 +32,7 @@ function verify(run) {
   assert.ok(run.seconds === null || (Number.isInteger(run.seconds) && run.seconds >= 0))
 }
 
-test('every spec has substantive checks and a single result per measured profile', () => {
+test('every spec has substantive checks and one score per harness and model', () => {
   assert.equal(new Set(development.map(task => task.name)).size, development.length)
   for (const { topic, stack, why, checks, results } of development) {
     nonempty(topic)
@@ -42,11 +42,14 @@ test('every spec has substantive checks and a single result per measured profile
     assert.ok(new Set(checks).size >= 3)
     checks.forEach(nonempty)
     assert.ok(results.length)
-    assert.equal(new Set(results.map(r => r.profile)).size, results.length)
+    const pairs = new Set()
     for (const row of results) {
       verify(row)
       const { harness, model, effort } = profiles[row.profile]
       for (const label of [harness, model, effort]) nonempty(label)
+      const pair = JSON.stringify([harness, model])
+      assert.ok(!pairs.has(pair), 'Duplicate benchmark score for ' + harness + ' / ' + model)
+      pairs.add(pair)
       assert.ok(['final', 'provisional', 'restricted'].includes(row.status))
     }
   }

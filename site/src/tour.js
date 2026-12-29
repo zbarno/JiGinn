@@ -4,7 +4,7 @@ const steps = [
   {
     name: 'Plan', image: 'plan',
     alt: 'The Plan tab shows a request to create interactive-result.txt and check its contents. Approval is pending.',
-    copy: 'Ask for a file containing local-flow-ok followed by one newline. Before approving the plan, check that it covers only the requested file.',
+    copy: 'Check that the plan covers only the requested file. Add details under the assumptions, then click Approve to include them with the plan.',
   },
   {
     name: 'Review', image: 'review',
@@ -14,7 +14,7 @@ const steps = [
   {
     name: 'Run', image: 'execution',
     alt: 'Jig 2 is running on attempt one. Its Python code writes the requested line to interactive-result.txt.',
-    copy: 'After approval, Jig 2 writes the file in the isolated workspace. When the Jig finishes, JiGinn runs the approved check on the staged file.',
+    copy: 'Jig 2 writes the file in isolation. Its intent appears below the code. The colored blocks on the left show how the main agent uses its context window.',
   },
   {
     name: 'Assess', image: 'assessment',
