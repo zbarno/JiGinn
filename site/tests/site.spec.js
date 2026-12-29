@@ -110,7 +110,7 @@ test.describe('animated scenes', () => {
     await page.locator('#benchmarks').evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
     await expectQuiet()
     await page.locator('[data-study=baseline]').press('Enter')
-    await expect(page.locator('#study-title')).toContainText('Codex baseline')
+    await expect(page.locator('#study-title')).toContainText('Development benchmarks')
     await expectQuiet()
   })
 
@@ -202,7 +202,7 @@ test.describe('animated scenes', () => {
     })
     await page.locator('[data-study=baseline]').click()
     await expect.poll(() => page.evaluate(() => window.started)).toContain('enter-copy')
-    await expect(page.locator('#study-title')).toContainText('Codex baseline')
+    await expect(page.locator('#study-title')).toContainText('Development benchmarks')
     await page.locator('.tour-steps button').nth(2).click()
     await expect.poll(() => page.evaluate(() => window.started)).toContain('scan')
     await expect(page.locator('#capture')).toHaveAttribute('src', /execution\.png$/)

@@ -23,18 +23,22 @@ dialog h2 { font-size: clamp(27px,3.5vw,35px); letter-spacing: -.045em; margin: 
 dialog p { color: #c6c6df }
 dialog h3 { font-size: 20px; margin-bottom: 8px }
 #method h3 { margin-top: 24px }
-#method { width: min(92vw, 700px); padding: 0 }
+#method { width: min(94vw, 840px); padding: 0 }
 #method[open] { display: flex; flex-direction: column }
 #method-title { margin: 0; padding: 20px 64px 20px 5%; border-bottom: 1px solid var(--line) }
 .method-body { padding: 20px 5% 30px; overflow: auto; outline-offset: -4px; overscroll-behavior: contain }
-.test-purposes { margin: 12px 0 0; display: grid; grid-template-columns: 10em 1fr; gap: 0 18px }
-.test-purposes dt { color: var(--cyan); font-weight: 600 }
-.test-purposes dd { margin: 0; color: #c6c6df }
-.test-purposes > * { border-top: 1px solid var(--line); padding: 10px 0 }
-@media (max-width: 580px) {
+.method-body p + p { margin-top: 10px }
+.test-purposes { margin: 12px 0 0; display: grid; grid-template-columns: 11em 1fr }
+.test-purposes dt { color: var(--cyan); font-weight: 620; overflow-wrap: anywhere }
+.test-purposes dd { margin: 0; color: #deddf4 }
+.test-purposes ul { padding: 0 0 0 1.2em; margin: 0 }
+.test-purposes li + li { margin-top: 5px }
+.test-purposes li::marker { color: var(--purple) }
+.test-purposes > * { border-top: 1px solid var(--line); padding: 16px 0 }
+@media (max-width: 660px) {
   .test-purposes { display: block }
   .test-purposes dt { padding-bottom: 0 }
-  .test-purposes dd { padding-top: 2px; border: 0 }
+  .test-purposes dd { padding-top: 6px; border: 0 }
 }
 #distribution .button { margin-top: 24px; font-size: 16px; min-height: 50px; padding-inline: 20px }
 .starter { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px }

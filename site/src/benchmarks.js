@@ -1,5 +1,5 @@
+import { development, profiles, synthetic, syntheticStarts } from './publication.js'
 import { animateChange } from './motion.js'
-import { development, synthetic } from './publication.js'
 
 export function elapsed(seconds) {
   if (seconds === null) return '—'
@@ -9,49 +9,32 @@ export function elapsed(seconds) {
   return hours + ':' + pad(minutes) + ':' + pad(seconds % 60)
 }
 
+function configuration(profile) {
+  return profile.model + ' · ' + profile.effort
+}
+
 export function resultsFor(study) {
   if (study === 'baseline') {
-    const final = development.filter(task => task.codex.status === 'final')
-    const mean = final.reduce((sum, task) => sum + task.codex.score, 0) / final.length
-    const unrun = development.filter(task => !task.jiginn.length).length
+    const results = development.flatMap(task => task.results)
+    const final = results.filter(row => row.profile === 'codex' && row.status === 'final')
+    const mean = final.reduce((sum, row) => sum + row.score, 0) / final.length
+    const coverage = results.some(row => profiles[row.profile].harness === 'JiGinn')
+      ? '' : ' JiGinn has no published scores for these specs yet.'
     return {
-      title: 'Codex baseline · ' + development.length + ' tasks',
-      scope: 'Mean ' + mean.toFixed(1) + ' / 500 across ' + final.length + ' final scores.',
-      note: 'JiGinn ran OpsBoard and has yet to run the other ' + unrun + ' tasks.',
-      label: 'Task',
-      rows: development.map(({ name, codex }) => ({ name, harness: 'Codex', ...codex })),
+      title: 'Development benchmarks',
+      scope: 'Codex averages ' + mean.toFixed(1) + ' / 500 across ' + final.length + ' final grades.' + coverage,
+      tasks: development,
+      note: 'The average excludes provisional and restricted grades.',
+      time: 'Time (h:mm:ss) includes verification and approval waits.',
     }
   }
-  if (study === 'synthetic') {
-    const rows = []
-    const others = []
-    for (const { start, name, jiginn, codex, status } of synthetic) {
-      const trial = { name: '#' + start + ' ' + name, status, includeHarness: Boolean(codex) }
-      const result = { ...trial, harness: 'JiGinn', ...jiginn }
-      if (codex) rows.push(result, { ...trial, harness: 'Codex', ...codex })
-      else others.push(result)
-    }
-    const delivered = synthetic.filter(run => run.status !== 'failed').length
-    return {
-      title: 'Synthetic trials',
-      scope: synthetic.length + ' JiGinn runs · ' + delivered + ' deliveries · 4 met all acceptance criteria',
-      note: 'Only the four accepted JiGinn deliveries were paired with Codex. The provisional pair used different temporary storage.',
-      label: 'Trial',
-      rows, others,
-    }
-  }
-  const { jiginn, codex } = development.find(task => task.name === 'OpsBoard')
-  const delivered = jiginn.filter(run => run.status !== 'failed').length
   return {
-    title: 'OpsBoard deliveries',
-    scope: 'JiGinn ' + delivered + ' of ' + jiginn.length + '  ·  Codex 1 of 1',
-    note: 'A zero means the run failed before scoring.',
-    label: 'Run',
-    rows: [
-      { name: 'Codex', harness: 'Codex', ...codex },
-      ...jiginn.toSorted((a, b) => b.attempt - a.attempt)
-        .map(run => ({ name: 'JiGinn #' + run.attempt, harness: 'JiGinn', ...run })),
-    ],
+    title: 'Head-to-head scores',
+    scope: 'Of ' + syntheticStarts + ' synthetic trials, ' + synthetic.length +
+      ' met JiGinn’s acceptance criteria. Codex ran those same projects.',
+    tasks: synthetic,
+    note: 'The provisional pair used different temporary storage.',
+    time: 'Time (h:mm:ss) covers recorded execution across successive builds.',
   }
 }
 
@@ -61,46 +44,73 @@ function element(tag, text) {
   return el
 }
 
-function resultRow(run, index) {
-  const row = element('tr')
-  row.dataset.status = run.status
-  row.dataset.harness = run.harness
-  const label = element('th')
-  label.scope = 'row'
-  const status = run.status[0].toUpperCase() + run.status.slice(1)
-  const name = run.attempt || run.name === run.harness ? run.name : run.name + ' · ' + run.harness
-  const prefix = run.includeHarness ? run.harness + ' · ' : ''
-  const project = element('strong')
-  for (const word of run.name.split(/(?<=[a-z])(?=[A-Z])/)) {
-    if (project.firstChild) project.append(element('wbr'))
-    project.append(word)
-  }
-  label.append(project, element('small', prefix + status))
-
+function scoreCell(result, name, id) {
   const cell = element('td')
-  const score = element('button', run.score)
+  const score = element('button')
+  score.append(element('span', result.score))
   score.className = 'score'
-  score.style.setProperty('--score', run.score / 5 + '%')
-  score.setAttribute('aria-label', name + ', ' + run.score + ' out of 500')
+  score.style.setProperty('--score', result.score / 5 + '%')
+  score.setAttribute('aria-label', name + ', ' + result.score + ' out of 500')
   const tip = element('div')
-  tip.id = 'score-reason-' + index
+  tip.id = 'score-reason-' + id
   tip.setAttribute('role', 'tooltip')
   tip.hidden = true
-  tip.append(element('strong', name + ' · ' + run.score + '/500'), run.reason)
+  tip.append(element('strong', name + ' · ' + result.score + '/500'), result.reason)
   score.setAttribute('aria-describedby', tip.id)
   cell.append(score, tip)
+  return cell
+}
 
-  const { seconds, usd } = run.recorded ?? run
-  const time = element('td', elapsed(seconds))
-  const cost = element('td', usd === null ? '—' : '$' + usd.toFixed(4))
-  if (run.recorded) {
-    for (const cell of [time, cost]) {
-      cell.setAttribute('aria-label', 'Partial measurement ' + cell.textContent)
-      cell.append(element('sup', '*'))
+function specGroup(task, index, showModel) {
+  const group = element('tbody')
+  const spec = element('th')
+  spec.scope = 'rowgroup'
+  spec.rowSpan = task.results.length
+  spec.className = 'spec'
+  spec.append(element('strong', task.name))
+  if (task.language) spec.append(element('small', task.language))
+
+  for (const result of task.results) {
+    const profile = profiles[result.profile]
+    const row = group.insertRow()
+    row.dataset.harness = profile.harness
+    row.dataset.status = result.status
+    if (group.rows.length === 1) row.append(spec)
+    const label = element('th')
+    label.className = 'harness'
+    label.scope = 'row'
+    label.append(element('strong', profile.harness))
+    if (showModel) label.append(element('small', configuration(profile)))
+    if (result.status !== 'final') {
+      const badge = element('small', result.status[0].toUpperCase() + result.status.slice(1))
+      badge.className = 'grade'
+      label.append(badge)
     }
+    const name = [task.name, profile.harness, showModel && configuration(profile)].filter(Boolean).join(' · ')
+    row.append(label, scoreCell(result, name, index + '-' + result.profile),
+      element('td', elapsed(result.seconds)),
+      element('td', result.usd === null ? '—' : '$' + result.usd.toFixed(4)))
   }
-  row.append(label, cell, time, cost)
-  return row
+  return group
+}
+
+function measurementList(study) {
+  const { tasks } = resultsFor(study)
+  const heading = study === 'baseline' ? 'Development specs' : 'Paired projects'
+  const section = element('section')
+  const list = element('dl')
+  list.className = 'test-purposes'
+  for (const task of tasks) {
+    const title = element('dt', task.name)
+    if (task.language) title.append(element('small', task.language))
+    const details = element('dd')
+    const checks = element('ul')
+    checks.append(...task.checks.map(text => element('li', text)))
+    details.append(checks)
+    list.append(title, details)
+  }
+  section.append(element('h3', heading + ' (' + tasks.length + ')'), list)
+  return section
 }
 
 function scoreNotes() {
@@ -165,39 +175,31 @@ function scoreNotes() {
 }
 
 export function initBenchmarks() {
-  const buttons = document.querySelectorAll('[data-study]')
-  const results = document.querySelector('#results')
+  const buttons = [...document.querySelectorAll('[data-study]')]
+  const table = document.querySelector('.runs')
   const notes = scoreNotes()
-  const others = document.querySelector('#other-trials')
-  const toggle = document.querySelector('#other-toggle')
-  const timeScope = document.querySelector('#time-scope')
-  const developmentTime = timeScope.textContent
-  function expand(open) {
-    others.hidden = !open
-    document.querySelector('#other-note').hidden = !open
-    toggle.setAttribute('aria-expanded', open)
-    const label = (open ? 'Hide ' : 'Show ') + others.rows.length + ' unpaired JiGinn runs'
-    toggle.querySelector('span').textContent = label
-  }
-  toggle.addEventListener('click', () => expand(others.hidden))
+  const lists = document.querySelector('#test-lists')
+  const method = document.querySelector('#method .method-body')
+  const sections = buttons.map(button => measurementList(button.dataset.study))
+  lists.append(...sections)
+  document.querySelector('[data-open=method]').addEventListener('click', () => { method.scrollTop = 0 })
+
   function show(study) {
     notes.close()
-    const { title, scope, note, label, rows, others: unpaired = [] } = resultsFor(study)
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', button.dataset.study === study)
+    const { title, scope, tasks, note, time } = resultsFor(study)
+    const models = new Set(tasks.flatMap(task => task.results.map(r => configuration(profiles[r.profile]))))
+    document.querySelector('#study-model').textContent = models.size === 1
+      ? [...models][0] + ' reasoning effort · Scores out of 500' : 'Scores out of 500'
+    for (const [i, button] of buttons.entries()) {
+      const current = button.dataset.study === study
+      button.setAttribute('aria-pressed', current)
+      if (current) lists.prepend(sections[i])
     }
     document.querySelector('#study-title').textContent = title
     document.querySelector('#study-scope').textContent = scope
-    document.querySelector('#score-help').textContent = note + ' Hover, focus or tap a score to see why.'
-    document.querySelector('#run-label').textContent = label
-    timeScope.textContent = study === 'synthetic'
-      ? 'Time (h:mm:ss) measures recorded execution across successive builds.'
-      : developmentTime
-    results.replaceChildren(...rows.map(resultRow))
-    others.replaceChildren(...unpaired.map((row, i) => resultRow(row, i + rows.length)))
-    document.querySelector('#other-controls').hidden = !unpaired.length
-    expand(false)
-    document.querySelectorAll('.runs .score').forEach(notes.connect)
+    document.querySelector('#time-scope').textContent = note + ' ' + time
+    table.replaceChildren(table.tHead, ...tasks.map((task, i) => specGroup(task, i, models.size > 1)))
+    table.querySelectorAll('.score').forEach(notes.connect)
   }
   for (const button of buttons) {
     button.addEventListener('click', () => {
@@ -206,5 +208,5 @@ export function initBenchmarks() {
       animateChange(button.closest('.comparison'))
     })
   }
-  show('attempts')
+  show('synthetic')
 }

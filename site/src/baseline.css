@@ -1,15 +1,16 @@
 .study-heading {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   padding: 24px 5% 0;
 }
 .study-heading h3 { font-size: clamp(22px,2vw,27px) }
 .study-heading .text-link { min-height: 44px; flex-shrink: 0 }
-#study-scope { color: #ded5ff; font-weight: 560; font-variant-numeric: tabular-nums; margin-top: 5px }
+#study-scope { color: #ded5ff; font-weight: 530; font-variant-numeric: tabular-nums; margin-top: 5px }
 #score-help, .bench-footer { font-size: 14px; padding: 5px 5% 18px }
 .bench-footer { padding-block: 16px; background: #00000b40; border-top: 1px solid var(--line) }
+
 .runs {
   width: 100%;
   border-collapse: collapse;
@@ -18,31 +19,35 @@
   font-size: 15px;
 }
 .runs thead { background: #a989ff0d; color: #cbc7e2; font-size: 14px }
-.runs thead th { font-weight: 530; padding-block: 10px }
-.runs th:first-child { text-align: left; width: 35%; padding-left: 5% }
-.runs th:nth-child(2) { width: 29% }
-.runs th:nth-child(3) { width: 14% }
+.runs thead th { font-weight: 530; padding-block: 11px }
+.runs thead th:nth-child(1) { width: 25%; padding-left: 5% }
+.runs thead th:nth-child(2) { width: 16% }
+.runs thead th:nth-child(3) { width: 29% }
+.runs thead th:nth-child(4) { width: 12% }
+.runs thead th:nth-child(-n+2), .runs tbody th { text-align: left }
 .runs :is(th, td):last-child { padding-right: 5% }
-.runs tr { border-top: 1px solid var(--line); --accent: #c5abff }
+.runs :is(thead, tbody) { border-top: 1px solid var(--line) }
+.runs tbody:nth-child(odd) { background: #a989ff04 }
+.runs tr { --accent: #c5abff }
 .runs tr[data-harness=Codex] { --accent: var(--cyan) }
-.runs tr[data-status=failed] { --accent: #ffae95 }
-.runs tbody tr:is(:hover, :focus-within) { background: #9689f40a }
-.runs tbody th { padding-block: 9px }
-.runs strong { font-weight: 600 }
-.runs small {
-  color: var(--text);
-  display: inline-block;
+.runs tr:not([data-harness=JiGinn], [data-harness=Codex]) { --accent: #84f4be }
+.runs tbody tr:is(:hover, :focus-within) > :not(.spec) { background: #9689f40a }
+.runs tbody th { padding-block: 9px; overflow-wrap: anywhere }
+.runs .spec { padding: 12px 10px 12px 5% }
+.runs strong { font-weight: 620 }
+.runs small, .test-purposes small {
+  display: block;
   font-size: 13px;
-  font-weight: 500;
-  margin-left: 12px;
+  font-weight: 510;
+  color: var(--text);
 }
-.runs tr[data-status=failed] small { color: #ffbeaa }
-.runs :is([data-status=provisional], [data-status=restricted], [data-status=supplemental]) small { color: var(--gold) }
-.runs td { font: 480 15px/1.5 var(--mono); color: #e2e1f6; padding: 3px 0 }
+.runs .harness { padding-right: 6px; line-height: 1.3 }
+.harness strong { color: var(--accent) }
+.runs .grade { color: var(--gold); margin-top: 3px }
+.runs td { font: 480 15px/1.5 var(--mono); color: #e2e1f6; padding: 4px 0 }
 .runs .score {
   width: 100%;
   min-height: 44px;
-  justify-content: end;
   gap: 12px;
   font-weight: 690;
   font-size: 17px;
@@ -52,11 +57,11 @@
   border-radius: 5px;
   outline-offset: 1px;
 }
+.score span { width: 3ch; text-align: right }
 .score::before {
   content: "";
-  height: 6px;
-  width: calc(100% - 5ch);
-  margin-right: auto;
+  height: 7px;
+  flex: 1;
   border-radius: 9px;
   background: linear-gradient(to right, var(--accent) var(--score), #c1bbff1a var(--score));
 }
@@ -75,38 +80,40 @@
   font: 450 15px/1.5 var(--sans);
 }
 .runs [role=tooltip] strong { display: block; margin-bottom: 5px; color: var(--accent); font-weight: 680 }
-@media (max-width: 920px) {
-  .runs small { display: block; margin-left: 0 }
-  .runs th:first-child { width: 32% }
-  .runs th:nth-child(3) { width: 16% }
+
+@media (max-width: 950px) {
+  .runs thead th:nth-child(3) { width: 24% }
+  .runs thead th:nth-child(4) { width: 15% }
+  .runs :is(th, td):last-child { padding-right: 4% }
 }
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .study-heading { flex-wrap: wrap; gap: 0; padding-top: 20px }
   .study-heading .text-link { font-size: 15px }
-  .runs th:nth-child(2) { width: 22% }
-  .runs th:nth-child(3) { width: 20% }
-  .runs .score { gap: 4px }
-  .score::before { width: calc(100% - 4ch) }
+  .runs, .runs thead, .runs tbody { display: block }
+  .runs tr {
+    display: grid;
+    grid-template-columns: 24% 1fr 19% 22%;
+    align-items: center;
+    padding-inline: 4%;
+  }
+  .runs thead tr th:nth-child(n), .runs tbody tr td:last-child { width: auto; padding-inline: 0 }
+  .runs .spec-head { display: none }
+  .runs tbody .spec {
+    grid-column: 1 / -1;
+    padding: 12px 0 0;
+    font-size: 16px;
+  }
+  .spec small { display: inline; margin-left: 10px }
+  .runs .score { gap: 8px }
+  .runs tbody tr:last-child { padding-bottom: 4px }
+  .runs tbody th.harness { padding-right: 0 }
 }
 @media (max-width: 540px) {
-  .runs th:first-child { width: 36%; padding-left: 4%; overflow-wrap: anywhere }
-  .runs th:nth-child(2) { width: 16% }
-  .runs th:nth-child(3) { width: 21% }
-  .runs :is(th, td):last-child { padding-right: 4% }
-  .runs, .runs td { font-size: clamp(12px,3.6vw,14px) }
-  .runs thead, .runs small { font-size: clamp(12px,3.3vw,13px) }
-  .runs .score { font-size: 15px }
-  .score::before, .runs thead span { display: none }
+  .runs tr { grid-template-columns: 23% 1fr 23% 25% }
+  .runs, .runs td { font-size: clamp(12px,3.5vw,14px) }
+  .runs thead, .runs small { font-size: clamp(12px,3.2vw,13px) }
+  .runs .grade { font-size: clamp(11px,3.1vw,12px); letter-spacing: -.02em }
+  .runs .score { font-size: 14px; gap: 5px }
+  .score::before { height: 5px }
+  .runs thead span { display: none }
 }
-
-#other-controls td {
-  padding: 6px 5%;
-  font: 500 15px/1.5 var(--sans);
-  text-align: left;
-  background: #a989ff0d;
-}
-#other-toggle { width: 100%; min-height: 48px; justify-content: space-between; color: #cfbdff }
-#other-toggle:hover { color: white }
-#other-toggle[aria-expanded=true] .plus { transform: rotate(45deg) }
-#other-note { font-size: 14px; padding: 8px 0 12px }
-.runs sup { color: var(--gold); font-size: .77em }

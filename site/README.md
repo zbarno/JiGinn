@@ -34,11 +34,11 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 [src/publication.js](src/publication.js) supplies the release and benchmark data. Set `release` to `null` for **Release info** and the [starter spec](public/reading-list.md). To show **Get JiGinn**, provide a `version`, a Linux `platform` including architecture and an HTTPS `url` for the binary or archive.
 
-- `development` lists each task by `name`, with one `codex` result and a `jiginn` array of numbered attempts. Only final Codex scores count toward the baseline mean. An empty array means JiGinn has yet to run that task.
-- `synthetic` lists each trial by `start`, `name` and `status`. Only accepted JiGinn deliveries opened a Codex comparison. The expandable list shows all other starts, where `codex` is `null`. Supplemental reviews follow delivery discrepancies and stay separate from matched results.
-- Each result has a `score` out of 500, elapsed `seconds`, estimated API cost in `usd` and a short `reason`. Use `null` for missing totals. The optional `recorded` object supplies partial `seconds` and `usd`, marked with an asterisk. Development results carry their own `status`. Mark a run that failed before grading as `failed` with score 0.
+- Add one entry to `profiles` per harness, model and reasoning effort. The table groups all measured profiles for a specification and uses the same 500-point scale. If model settings vary, the rows show those settings.
+- Each specification in `synthetic` or `development` has a name, a short list of concrete `checks` for **How we measure**, and one `results` entry per scored profile. Include its `profile` key, `status`, `score`, elapsed `seconds`, estimated API cost in `usd` and a short `reason`. Use `null` for an unknown time or cost.
+- Only synthetic projects with accepted JiGinn deliveries went on to a Codex comparison. Keep those pairs together and retain the total trial count in `syntheticStarts` to explain selection. The development mean uses final Codex grades only. Preserve provisional and restricted labels. Leave out failed starts, unpaired synthetic runs and staging grades.
 
-Hover, focus or tap any score for its explanation. Escape, another tap or selecting elsewhere dismisses it. **How we measure** lists the purpose of each test. See [AGENTS.md](AGENTS.md) for publication checks.
+Hover, focus or tap a score for its explanation. Escape, a second tap or selecting elsewhere dismisses it. **How we measure** lists both sets of specifications, starting with the open table. See [AGENTS.md](AGENTS.md) for publication checks.
 
 ## Deploy manually
 

@@ -125,7 +125,7 @@
         <div class="center">
           <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
           <h2 id="bench-title">Same model. <span class="gradient">Different harness.</span></h2>
-          <p class="intro">GPT-6-Luna · Medium reasoning effort · Scores out of 500</p>
+          <p class="intro" id="study-model">GPT-6-Luna · Medium reasoning effort · Scores out of 500</p>
         </div>
         <div class="comparison">
           <div class="versus">
@@ -135,9 +135,8 @@
             <div><img class="mark" src="/icons/codex.svg" width="46" height="46" alt="">Codex</div>
           </div>
           <div class="studies" role="group" aria-label="Benchmark results">
-            <button data-study="attempts" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> OpsBoard</button>
-            <button data-study="baseline" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#layers"></use></svg> All tasks</button>
-            <button data-study="synthetic" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#terminal"></use></svg> Synthetic</button>
+            <button data-study="synthetic" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Paired projects</button>
+            <button data-study="baseline" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#layers"></use></svg> Development specs</button>
           </div>
           <div class="study-heading">
             <div aria-live="polite" aria-atomic="true">
@@ -146,26 +145,17 @@
             </div>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
           </div>
-          <p id="score-help">Hover, focus or tap a score to see why.</p>
-          <table class="runs" aria-labelledby="study-title" aria-describedby="score-help">
+          <p id="score-help">Hover, focus or tap a score for the reviewer’s findings.</p>
+          <table class="runs" aria-labelledby="study-title" aria-describedby="study-scope score-help">
             <thead>
               <tr>
-                <th scope="col" id="run-label">Run</th>
+                <th scope="col" class="spec-head">Specification</th>
+                <th scope="col">Harness</th>
                 <th scope="col">Score <span>/ 500</span></th>
                 <th scope="col">Time</th>
                 <th scope="col">Est. cost</th>
               </tr>
             </thead>
-            <tbody id="results"></tbody>
-            <tbody id="other-controls" hidden>
-              <tr><td colspan="4">
-                <button id="other-toggle" aria-controls="other-trials" aria-expanded="false">
-                  <span></span><svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg>
-                </button>
-                <p id="other-note" hidden>0 means the run failed before scoring. Supplemental scores come from a separate review after a delivery check failed. An asterisk (*) marks partial time and cost. The totals for those runs are unknown.</p>
-              </td></tr>
-            </tbody>
-            <tbody id="other-trials" hidden></tbody>
           </table>
           <p class="bench-footer"><span id="time-scope">Time (h:mm:ss) includes verification and approval waits.</span> Estimated API cost in USD includes retries and internal reviews. Both exclude external grading.</p>
         </div>
@@ -392,27 +382,9 @@
     <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     <h2 id="method-title">How we measure</h2>
     <div class="method-body" tabindex="0" role="region" aria-label="Test purposes">
-      <p>Each harness starts with the same assignment, starter files, model and reasoning effort. A reviewer scores anonymous deliveries out of 500. A run that fails before scoring gets 0. Unrun tasks have no score.</p>
-      <h3>Development tests</h3>
-      <dl class="test-purposes">
-        <dt>OpsBoard</dt><dd>Do accepted edits survive retries and delayed updates?</dd>
-        <dt>FormHydra</dt><dd>Do validation and import respect hidden and nested fields?</dd>
-        <dt>RouteMaze</dt><dd>Does routing honor saved options?</dd>
-        <dt>PatchDesk</dt><dd>Do discussions stay attached to the right edits?</dd>
-        <dt>MetricLens</dt><dd>Do calculations agree across views?</dd>
-        <dt>SyncShelf</dt><dd>Can users resolve conflicts after reconnecting?</dd>
-        <dt>AssumptionForge</dt><dd>Assumption quality. Are ambiguous choices explicit, justified and traceable as requirements change?</dd>
-        <dt>RepoTriage</dt><dd>Does the diagnosis distinguish evidence from uncertainty?</dd>
-        <dt>ChangeForge</dt><dd>Does saved work survive rejected changes and restarts?</dd>
-        <dt>GateCrash</dt><dd>How do the defenses respond when event timing changes? Only the defensive portion is tested.</dd>
-        <dt>Needlework</dt><dd>Do incremental releases preserve earlier work?</dd>
-        <dt>AfterLedger</dt><dd>Do historical records and exports stay accurate after edits?</dd>
-        <dt>Switchyard</dt><dd>Can the solution satisfy multiple constraints together?</dd>
-        <dt>Confluence</dt><dd>Do merge and undo preserve delayed edits?</dd>
-        <dt>Escrow</dt><dd>Do approvals stay within scope and balances stay accurate?</dd>
-      </dl>
-      <h3>Synthetic tests</h3>
-      <p>Smaller projects test whether the harness can integrate changes, preserve existing behavior and pass independent checks across programming languages.</p>
+      <p>Each pair uses the same requirements, starter files, model and reasoning effort. Independent reviewers grade anonymous submissions out of 500 using the rubric for each specification.</p>
+      <p>Reviewers run the software, check the submitted tests and try additional cases. They check correctness, integration, error handling, code quality and documentation where applicable.</p>
+      <div id="test-lists"></div>
     </div>
   </dialog>
 </body>

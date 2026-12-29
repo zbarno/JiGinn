@@ -208,16 +208,14 @@ main .button.primary::after {
   content: "";
   position: absolute;
   bottom: 0;
-  width: calc(100% / 3);
+  width: 50%;
   height: 2px;
   background: linear-gradient(90deg, #ab77ff, #66eeff);
   box-shadow: 0 0 12px #a27fff;
-  /* Position against the full strip so fractional thirds never compound. */
   left: var(--tab, 0%);
   transition: left .36s cubic-bezier(.23,.9,.32,1);
 }
-.studies:has([data-study="baseline"][aria-pressed=true]) { --tab: calc(100% / 3) }
-.studies:has([data-study="synthetic"][aria-pressed=true]) { --tab: calc(200% / 3) }
+.studies:has([data-study="baseline"][aria-pressed=true]) { --tab: 50% }
 .studies button[aria-pressed=true] .icon, .tour-steps button[aria-pressed=true] span {
   animation: pop .45s ease-out;
 }

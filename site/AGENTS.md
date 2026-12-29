@@ -6,8 +6,8 @@ See [README.md](README.md) for the build, data format and manual release steps.
 ## Benchmarks
 
 - Verify each number against the reviewed results. Identify the model, reasoning effort, sample size and units. Explain which results contribute to each average.
-- Keep the original Codex baseline separate from paired comparisons and synthetic trials. Label provisional and restricted results. Show a tested run that failed before scoring as **Failed · 0**. Keep actual grades for scored deliveries, even when they missed acceptance. Leave unrun tasks unscored. Never publish a staging score as a delivery.
-- Keep the comparison focused on scores, elapsed time and estimated cost. Each score needs a short reason accessible by hover, focus and tap. Keep the measurement dialog about what each test evaluates. Update the data and tests together. Keep raw transcripts, private tasks, evaluator materials and local paths out of the site.
+- Group independently scored deliveries by specification. Keep paired projects and the development baseline separate. Explain how pairs were selected. Mark provisional grades and restricted scope. Keep the original grades for scored deliveries, including low grades. Omit unsuccessful starts, unpaired synthetic runs and private staging results. Never add a placeholder score or an attempt history.
+- Keep the comparison focused on scores, elapsed time and estimated cost. Each score needs a short reason accessible by hover, focus and tap. List the concrete behaviors each specification tests in the measurement dialog. Update the data and tests together. Keep raw transcripts, private tasks, evaluator materials and local paths out of the site.
 
 ## Screenshots and interaction
 
