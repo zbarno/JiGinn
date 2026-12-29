@@ -75,6 +75,10 @@ export const development = [
         attempt: 16, status: 'failed', score: 0, seconds: 3399, usd: 0.16386944,
         reason: 'No delivery. Four of five checks passed. Selecting a second filter left the board blank.',
       },
+      {
+        attempt: 17, status: 'failed', score: 0, seconds: 1576, usd: 0.07361298,
+        reason: 'No delivery. Four of five checks passed. The details panel still failed the keyboard focus check after several changes.',
+      },
     ],
   },
   {
