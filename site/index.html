@@ -200,6 +200,12 @@
             <p>Yes. Select a signed-in Codex or Claude Code CLI, or connect a local or hosted OpenAI-compatible chat endpoint. Use <code>/provider</code> to switch connections and <code>/model</code> to choose a model.</p>
           </details>
           <details>
+            <summary>Can a Jig ask the model for help while it runs?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>Delegation is off by default. Enabling it lets the author Jig and its subprocesses send text and files from the sandbox to GPT-6-Luna through Rust.</p>
+            <p>With Luna on a Codex subscription, set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Tasks can run in parallel and return results in the order requested.</p>
+            <p>A Jig can ask for advice or a Python program. Rust runs the program in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls. The calling Jig decides which changes to apply. Delivery still requires independent review.</p>
+          </details>
+          <details>
             <summary>Which files can the model see during planning?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>The model sees a file list and selected file contents. Some files appear by name only. Mentioning a path in your spec can give that file and related tests priority. This grants no extra access and doesn’t guarantee inclusion.</p>
             <fieldset class="faq-example priority-example">
@@ -223,6 +229,7 @@
           <details>
             <summary>What should I check before approving a Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Read the target, command and possible effects. Check whether you are allowing local tools, subprocesses and private files for one Jig or the rest of the session. Press <kbd>I</kbd> to inspect the Jig and press it again to return. If the request goes beyond your plan, deny it.</p>
+            <p>If delegation is on, treat anything the Jig or its subprocesses can read as information they could send to Luna. Keep secrets outside the project. Independent checks never get this permission.</p>
             <p>For browser work, check whether the Jig can use local Chromium for its own experiments. These have no external network access and cannot replace the separately approved browser check.</p>
             <figure class="approval-example">
               <button class="screenshot" type="button" data-open="zoom" data-zoom-title="Approval example" aria-label="Open the full-size approval example">
@@ -234,7 +241,7 @@
           </details>
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>A Jig can read a failure, try a correction and repeat the same approved check. It can also ask the model to investigate further. The next Jig starts with the staged files and saved evidence.</p>
+            <p>A Jig can read a failure, try a correction and repeat the same approved check. If more investigation is needed, the model can write a new Jig. The next Jig starts with the staged files and saved evidence.</p>
             <p>A new test can be wrong. A Jig can compare its results with the original project, then try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before delivery.</p>
             <p>If a passing test disappears, delivery can stay on hold even when the command succeeds. A new Jig can inspect the original tests, recover missing checks or ask for an independent diagnosis. A reviewer cannot waive the missing result.</p>
             <fieldset class="faq-example repair-example">
@@ -275,7 +282,8 @@
           </details>
           <details>
             <summary>How can I watch a run?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python or Analytics to track usage. Press <kbd>Esc</kbd> to leave the viewer. Work continues in the original session, where you control approvals.</p>
+            <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python or Analytics to track usage. Open Agents to see delegated tasks, their status, remaining calls and any unverified notes from the Jig.</p>
+            <p>Press <kbd>Esc</kbd> to leave the viewer. Work continues in the original session, where you control approvals.</p>
           </details>
           <details>
             <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>

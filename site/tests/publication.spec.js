@@ -41,6 +41,24 @@ test('the reading-list spec is available independently of the binary', async ({ 
   expect(await download.failure()).toBeNull()
 })
 
+test('the FAQ explains the opt-in delegation budget and isolated proposals', async ({ page }) => {
+  const answer = page.locator('details').filter({ hasText: 'ask the model for help while it runs' })
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await answer.locator('summary').press('Enter')
+    await expect(answer.locator('code')).toBeVisible()
+    await expect(answer.locator('code')).toHaveText('JIGINN_DELEGATE_CALLS=4')
+    await expect(answer).toContainText('off by default')
+    await expect(answer).toContainText('across the whole assignment')
+    await expect(answer).toContainText('the author Jig and its subprocesses send text and files')
+    await expect(answer).toContainText('no network access, provider credentials or further model calls')
+    await expect(answer).toContainText('calling Jig decides which changes to apply')
+    await expect(answer).toContainText('Delivery still requires independent review')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await answer.locator('summary').press('Space')
+  }
+})
+
 test('the FAQ explains repairs and testing a disputed review finding', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
   const workflow = page.locator('details').filter({ hasText: 'What happens if a check fails?' })
@@ -84,6 +102,8 @@ test('keyboard users can inspect the scripted command approval example', async (
   await page.keyboard.press('Tab')
   await expect(full).toBeFocused()
   await expect(answer).toContainText('local tools, subprocesses and private files')
+  await expect(answer).toContainText('anything the Jig or its subprocesses can read')
+  await expect(answer).toContainText('Independent checks never get this permission')
   await expect(answer).toContainText('local Chromium for its own experiments')
   await expect(answer).toContainText('I to inspect the Jig')
   await expect(answer).toContainText('deny it')
@@ -172,6 +192,8 @@ test('watch a session without changing its approvals', async ({ page }) => {
   await question.press('Enter')
   const answer = page.locator('details[open]')
   await expect(answer.locator('code')).toHaveText('jiginn watch RUN_ID')
+  await expect(answer).toContainText('Open Agents to see delegated tasks')
+  await expect(answer).toContainText('remaining calls and any unverified notes')
   await expect(answer).toContainText('Esc to leave the viewer')
   await expect(answer).toContainText('original session, where you control approvals')
   await question.press('Space')
