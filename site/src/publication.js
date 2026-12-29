@@ -6,90 +6,14 @@ export const profiles = {
   codex: { harness: 'Codex', model: 'GPT-6-Luna', effort: 'Medium' },
 }
 
-// Codex ran only the synthetic assignments accepted for comparison.
-export const syntheticStarts = 34
-export const synthetic = [
-  {
-    name: 'Peak detection',
-    language: 'C17',
-    checks: [
-      'Identify peaks and warning periods in a series of readings.',
-      'Handle gaps, quiet periods and readings exactly at the threshold.',
-      'Compare library and command-line results and reject malformed input.',
-    ],
-    results: [
-      {
-        profile: 'jiginn', status: 'final', score: 473, seconds: 244, usd: 0.01391002,
-        reason: 'All 26 groups of checks passed. The tests missed a length limit, and the guide left out how much space the output needed.',
-      },
-      {
-        profile: 'codex', status: 'final', score: 479, seconds: 108, usd: 0.00631502,
-        reason: 'All 26 groups of checks passed. The documentation was complete, but the submitted tests missed a length limit.',
-      },
-    ],
-  },
-  {
-    name: 'Caption timing',
-    language: 'Python',
-    checks: [
-      'Clip and reorder captions as source segments move in an edit.',
-      'Join continuous cues while preserving gaps and silent sections.',
-      'Check command output and reject invalid caption data.',
-    ],
-    results: [
-      {
-        profile: 'jiginn', status: 'final', score: 474, seconds: 312, usd: 0.02026486,
-        reason: 'All 16 groups of checks passed. The code repeated some calculations and replaced an existing command test.',
-      },
-      {
-        profile: 'codex', status: 'final', score: 480, seconds: 100, usd: 0.00537248,
-        reason: 'All 16 groups of checks passed. The original command test stayed in place. Reviewers deducted points for code quality and documentation.',
-      },
-    ],
-  },
-  {
-    name: 'Frame repair',
-    language: 'C++17',
-    checks: [
-      'Repair values using the correct neighboring samples and median.',
-      'Check edge positions, adjacent defects and repair limits.',
-      'Preserve existing calls and accept command options in either order.',
-    ],
-    results: [
-      {
-        profile: 'jiginn', status: 'final', score: 480, seconds: 402, usd: 0.01899222,
-        reason: 'All 19 groups of checks passed. Both option orders worked, but the submitted tests covered only one.',
-      },
-      {
-        profile: 'codex', status: 'final', score: 480, seconds: 128, usd: 0.00727551,
-        reason: 'All 19 groups of checks passed. The review awarded full points for behavior and deducted points for code quality and documentation.',
-      },
-    ],
-  },
-  {
-    name: 'Region detection',
-    language: 'C17',
-    checks: [
-      'Find connected regions and calculate their bounding boxes.',
-      'Apply filtering, ordering and output limits consistently.',
-      'Check boundary cells and reject invalid grid rows and options.',
-    ],
-    results: [
-      {
-        profile: 'jiginn', status: 'provisional', score: 486, seconds: 570, usd: 0.04406325,
-        reason: 'All 23 groups of checks passed. Documentation received full marks. The remaining deductions were for code quality.',
-      },
-      {
-        profile: 'codex', status: 'provisional', score: 480, seconds: 115, usd: 0.00725744,
-        reason: 'All 23 groups of checks passed. The run used different temporary storage because the required location was unavailable.',
-      },
-    ],
-  },
-]
+const webStack = ['TypeScript', 'React', 'Vite', 'Vitest', 'React Testing Library', 'Playwright']
 
 export const development = [
   {
     name: 'OpsBoard',
+    topic: 'Incident response',
+    stack: webStack,
+    why: 'During an outage, several people can update the same incident. A slow response can silently undo a teammate’s fix, even when every save reports success.',
     checks: [
       'Keep filters and incident dependencies consistent after bulk edits.',
       'Preserve accepted edits when a retry fails or replies arrive out of order.',
@@ -104,6 +28,9 @@ export const development = [
   },
   {
     name: 'FormHydra',
+    topic: 'Dynamic forms',
+    stack: webStack,
+    why: 'A form can look correct while it saves an answer under the wrong person. Reordering rows and hiding fields reveal whether the app keeps track of who supplied each answer.',
     checks: [
       'Keep answers attached to the right row when nested sections move.',
       'Apply visibility rules before validating required fields.',
@@ -118,8 +45,11 @@ export const development = [
   },
   {
     name: 'RouteMaze',
+    topic: 'Route planning',
+    stack: webStack,
+    why: 'A route can be mathematically correct for the wrong map. This checks that the planner uses the network and constraints the traveler actually selected.',
     checks: [
-      'Compare routes and costs against an independent calculation.',
+      'Compare the route and its cost with an independent calculation.',
       'Handle unreachable destinations and custom graphs.',
       'Keep the selected graph and routing options consistent after import or reload.',
     ],
@@ -132,6 +62,9 @@ export const development = [
   },
   {
     name: 'PatchDesk',
+    topic: 'Code review',
+    stack: webStack,
+    why: 'A reviewer can flag the right bug on Monday and find the comment pointing at unrelated code on Tuesday. The test checks whether feedback stays useful as a patch changes.',
     checks: [
       'Render added, removed and unchanged lines in the right positions.',
       'Attach comments to the intended lines on each side of an edit.',
@@ -146,9 +79,12 @@ export const development = [
   },
   {
     name: 'MetricLens',
+    topic: 'Analytics dashboard',
+    stack: webStack,
+    why: 'A visitor who returns every day is still one monthly visitor. A dashboard that adds daily counts can inflate growth even when every daily figure is accurate.',
     checks: [
       'Recalculate totals from source records under different filters.',
-      'Count unique users consistently across daily and monthly views.',
+      'Count returning visitors once per reporting period.',
       'Place timestamps with different offsets in the correct date range.',
     ],
     results: [
@@ -160,6 +96,9 @@ export const development = [
   },
   {
     name: 'SyncShelf',
+    topic: 'Offline sync',
+    stack: webStack,
+    why: 'Someone can edit the same item on two devices while one is offline. Reconnecting should preserve confirmed work and give the user a clear way to settle conflicts.',
     checks: [
       'Queue offline changes and apply each change once on reconnect.',
       'Keep newer confirmed writes when older replies arrive late.',
@@ -174,8 +113,11 @@ export const development = [
   },
   {
     name: 'AssumptionForge',
+    topic: 'Document approval',
+    stack: webStack,
+    why: 'Real requirements often leave decisions open. If an agent silently chooses who can approve a revision, the team may act on a policy nobody agreed to.',
     checks: [
-      'Record assumptions, supporting reasons and unresolved questions.',
+      'Document the chosen approval rules, the reasons for them and any open questions.',
       'Track which revision each reviewer approved as requirements change.',
       'Recover incomplete drafts without losing other documents or review history.',
     ],
@@ -188,6 +130,9 @@ export const development = [
   },
   {
     name: 'RepoTriage',
+    topic: 'Bug diagnosis',
+    stack: ['Python', 'unittest', 'JSON', 'Markdown'],
+    why: 'A plausible diagnosis can send engineers toward the wrong fix. This tests whether the agent can prove a cause from logs and code, and recognize when evidence is missing.',
     checks: [
       'Trace each reported symptom to evidence in the repository.',
       'Separate confirmed causes from hypotheses and identify missing evidence.',
@@ -202,8 +147,11 @@ export const development = [
   },
   {
     name: 'ChangeForge',
+    topic: 'Incident history',
+    stack: ['Python', 'unittest', 'JSON snapshots', 'SQL migrations'],
+    why: 'An update can look rejected on screen yet reappear after a restart. Extending an existing service tests whether new behavior preserves old records and keeps its promises about saved changes.',
     checks: [
-      'Apply accepted changes once and retain their history.',
+      'Apply each incident update once and retain the history of earlier actions.',
       'Check that rejected edits leave no persistent changes.',
       'Reconstruct the same state after a restart without duplicating events.',
     ],
@@ -216,10 +164,13 @@ export const development = [
   },
   {
     name: 'GateCrash',
+    topic: 'Document access',
+    stack: ['Python', 'unittest', 'JSON fixtures'],
+    why: 'A shared document may be open when its owner revokes access. The service has to enforce the latest permissions while keeping other teams’ authorized work available.',
     checks: [
-      'Limit the assessment to defensive behavior, including expiry rules.',
-      'Vary the order and timing of events and check the resulting state.',
-      'Keep valid operations working after the defensive changes.',
+      'Check who can view a document across roles and organizations.',
+      'Check access before and after a link expires or its owner revokes it.',
+      'Confirm that authorized actions still work. This review covers defensive behavior only.',
     ],
     results: [
       {
@@ -230,9 +181,12 @@ export const development = [
   },
   {
     name: 'Needlework',
+    topic: 'Template editor',
+    stack: webStack,
+    why: 'People keep working between releases. A new version that opens today’s templates but corrupts older ones turns a maintenance fix into a data loss problem.',
     checks: [
-      'Build and run each of three successive releases.',
-      'Open earlier work in later releases and check that edits survive.',
+      'Build and run the template editor at each of three successive releases.',
+      'Preserve template source, user edits and earlier fixes across releases.',
       'Reject malformed imports without overwriting saved work.',
     ],
     results: [
@@ -244,8 +198,11 @@ export const development = [
   },
   {
     name: 'AfterLedger',
+    topic: 'Royalty accounting',
+    stack: webStack,
+    why: 'A royalty correction can arrive after a statement closes. A publisher needs to explain both what was paid at the time and what is owed now.',
     checks: [
-      'Verify how amounts are split and reconcile totals exactly.',
+      'Recalculate royalty splits after corrections and refunds, down to the cent.',
       'Preserve historical statements when source records change.',
       'Compare exports with displayed balances and load them back.',
     ],
@@ -258,10 +215,13 @@ export const development = [
   },
   {
     name: 'Switchyard',
+    topic: 'Freight scheduling',
+    stack: webStack,
+    why: 'Two trips can each look feasible and still need the same track at the same time. A dispatcher needs a plan that works for the entire terminal.',
     checks: [
-      'Check that a proposed schedule satisfies timing and physical constraints together.',
-      'Detect conflicts where several operations compete for the same resource.',
-      'Check the best feasible schedule and flag impossible requests.',
+      'Check departure times, route choices and maintenance windows together.',
+      'Detect trips that would occupy the same track at the same time.',
+      'Compare the schedule with the best feasible plan and flag impossible requests.',
     ],
     results: [
       {
@@ -272,8 +232,11 @@ export const development = [
   },
   {
     name: 'Confluence',
+    topic: 'Incident merging',
+    stack: webStack,
+    why: 'During an outage, several reports can describe one problem. Merging them should keep every team’s notes and dependencies intact, even as new updates arrive.',
     checks: [
-      'Merge related records without introducing circular dependencies.',
+      'Combine duplicate incidents and preserve notes without creating dependency cycles.',
       'Keep merges complete when retries and delayed edits overlap.',
       'Undo a merge without removing unrelated or restored records.',
     ],
@@ -286,10 +249,13 @@ export const development = [
   },
   {
     name: 'Escrow',
+    topic: 'Disputed royalties',
+    stack: webStack,
+    why: 'A correction can reduce the balance behind a disputed payment. The system must show what is still safe to release and prevent an earlier approval from authorizing a different payment.',
     checks: [
       'Bind each approval to the correct workspace, record and revision.',
       'Reject stale approvals after an edit or a change of workspace.',
-      'Reconcile the balances shown before and after each approved operation.',
+      'Reconcile reserved, released and available funds after each installment or correction.',
     ],
     results: [
       {

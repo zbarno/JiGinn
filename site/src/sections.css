@@ -80,23 +80,6 @@
   width: 62px;
   aspect-ratio: 1;
 }
-.studies { display: grid; grid-template-columns: repeat(2,1fr); border-block: 1px solid var(--line) }
-.studies button {
-  padding: 20px 0;
-  min-height: 50px;
-  font-size: 17px;
-  font-weight: 590;
-  color: var(--text);
-  border-right: 1px solid var(--line);
-  outline-offset: -4px;
-}
-.studies button:last-child { border: 0 }
-.studies button:hover { background: #a989ff10; color: white }
-.studies button[aria-pressed=true] {
-  color: white;
-  background: linear-gradient(0deg,#8c58ee2e, #8c58ee10);
-}
-.studies button[aria-pressed=true] .icon { color: #c6aaff }
 @keyframes appear {
   from { opacity: .4; transform: translateY(4px) }
   to { opacity: 1; transform: none }
@@ -297,8 +280,6 @@ footer .arrow-up-right { width: 15px }
   .versus img { height: 44px; width: 44px }
   .versus .mark { width: 36px }
   .vs { font-size: 18px; width: 44px }
-  .studies button { flex-direction: column; font-size: clamp(13px,3.55vw,16px); padding: 14px 0; gap: 6px }
-  .studies .icon { font-size: 16px }
   .tour-steps { gap: 3px; justify-content: space-between; margin-block: 28px 18px }
   .tour-steps button { flex-direction: column; min-width: 44px; padding: 7px 5px; gap: 2px; font-size: 16px }
   .tour-steps button span { font-size: 11px }
@@ -332,7 +313,6 @@ footer .arrow-up-right { width: 15px }
   .benchmarks .intro { margin-top: 14px }
   .comparison { margin-top: 26px }
   .versus { min-height: 140px; padding-block: 29px }
-  .studies button { padding: 16px 0 }
 }
 @media (max-width: 760px) {
   .section.benchmarks { padding-top: 52px }

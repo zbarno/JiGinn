@@ -122,7 +122,6 @@ export function initMotion() {
   highlightCards()
   document.addEventListener('animationend', ({ target, animationName }) => {
     if (animationName === 'arrive') target.classList.remove('arrive')
-    if (animationName === 'enter-copy') target.closest('.comparison')?.classList.remove('changing')
     if (animationName === 'scan') target.closest('.tour')?.classList.remove('changing')
   })
 }

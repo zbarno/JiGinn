@@ -51,6 +51,7 @@ function initDialogs(prepareZoom) {
     trigger.addEventListener('click', () => {
       if (dialog.id === 'zoom') prepareZoom(trigger)
       dialog.showModal()
+      dialog.querySelector('.reading')?.scrollTo(0, 0)
       if (dialog.id === 'zoom') dialog.querySelector('.zoom-scroll').scrollTo(0, 0)
       if (dialog.id === 'demo') {
         if (!video.poster) video.poster = video.dataset.poster
@@ -74,8 +75,8 @@ function initDialogs(prepareZoom) {
 
 initNavigation()
 const prepareZoom = initTour()
+initBenchmarks()
 initDialogs(prepareZoom)
 initMotion()
 initDistribution(release)
 initConnections()
-initBenchmarks()

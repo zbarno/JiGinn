@@ -26,7 +26,7 @@ The build includes the Node tests. Browser tests use the production output on an
 
 ## Motion
 
-Move the pointer across the page to draw a trail. Following a link to another section starts a single burst when the page scrolls. Keyboard navigation centers the burst on the link. Dialogs, tabs, and ordinary scrolling leave the effect off. **Pause effects** in the header turns off the animations and saves that choice in the browser. A system preference for reduced motion takes priority and hides the toggle.
+Move the pointer across the page to draw a trail. Following a link to another section starts a single burst when the page scrolls. Keyboard navigation centers the burst on the link. Dialogs, tour controls and ordinary scrolling leave the effect off. **Pause effects** in the header turns off the animations and saves that choice in the browser. A system preference for reduced motion takes priority and hides the toggle.
 
 The [scene animations](src/sky.js) use the illustrations’ native coordinates. Keep the canvas dimensions and light paths aligned with the artwork if you replace it. The [particle layer](src/particles.js) follows the active dialog and leaves the page when the last particle fades. Both use the same [light sprites](src/lights.js).
 
@@ -35,10 +35,10 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 [src/publication.js](src/publication.js) supplies the release and benchmark data. Set `release` to `null` for **Release info** and the [starter spec](public/reading-list.md). To show **Get JiGinn**, provide a `version`, a Linux `platform` including architecture and an HTTPS `url` for the binary or archive.
 
 - Add one entry to `profiles` per harness, model and reasoning effort. The table groups all measured profiles for a specification and uses the same 500-point scale. If model settings vary, the rows show those settings.
-- Each specification in `synthetic` or `development` has a name, a short list of concrete `checks` for **How we measure**, and one `results` entry per scored profile. Include its `profile` key, `status`, `score`, elapsed `seconds`, estimated API cost in `usd` and a short `reason`. Use `null` for an unknown time or cost.
-- Only synthetic projects with accepted JiGinn deliveries went on to a Codex comparison. Keep those pairs together and retain the total trial count in `syntheticStarts` to explain selection. The development mean uses final Codex grades only. Preserve provisional and restricted labels. Leave out failed starts, unpaired synthetic runs and staging grades.
+- Each entry in `development` needs a name, a short `topic`, a sentence or two on `why` the problem matters, concrete `checks` and a verified technology `stack`. Select the benchmark name in the table to open those details.
+- Add one `results` entry per scored profile. Include its `profile` key, `status`, `score`, elapsed `seconds`, estimated API cost in `usd` and a short `reason`. Use `null` for unknown time or cost. The average uses only final Codex grades. Preserve provisional and restricted labels.
 
-Hover, focus or tap a score for its explanation. Escape, a second tap or selecting elsewhere dismisses it. **How we measure** lists both sets of specifications, starting with the open table. See [AGENTS.md](AGENTS.md) for publication checks.
+**How we measure** explains the review process and grade labels. Hover, focus or tap a score for the reviewer’s findings. Escape, a second tap or selecting elsewhere dismisses the explanation. See [AGENTS.md](AGENTS.md) for publication checks.
 
 ## Deploy manually
 

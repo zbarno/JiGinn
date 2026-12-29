@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
-import { development, release, synthetic } from '../src/publication.js'
+import { development, profiles, release } from '../src/publication.js'
 import { elapsed } from '../src/benchmarks.js'
 
-const firstPair = synthetic[0].results
+const firstScore = development[0].results[0]
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -237,19 +237,23 @@ test('the file change FAQ separates verification and write permission', async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
-test('each pair shares one specification, scale and row group', async ({ page }) => {
-  const table = page.getByRole('table', { name: 'Head-to-head scores' })
+test('the table keeps development grades, scale, elapsed time and cost together', async ({ page }) => {
+  const table = page.getByRole('table', { name: 'Development benchmarks' })
+  await expect(page.locator('#benchmarks')).not.toContainText(/synthetic|paired projects/i)
+  await expect(page.locator('#study-scope')).toContainText('343.6 / 500 across 10 final grades')
+  await expect(page.locator('[data-status=provisional]')).toHaveCount(4)
+  await expect(page.locator('[data-status=restricted]')).toHaveCount(1)
   await expect(table.getByRole('columnheader')).toHaveText(['Specification', 'Harness', 'Score / 500', 'Time', 'Est. cost'])
-  await expect(table.locator('tbody')).toHaveCount(4)
-  for (const [index, task] of synthetic.entries()) {
+  await expect(table.locator('tbody')).toHaveCount(development.length)
+  for (const [index, task] of development.entries()) {
     const group = table.locator('tbody').nth(index)
-    await expect(group.locator('.spec')).toHaveAttribute('rowspan', '2')
-    await expect(group.locator('.spec')).toContainText(task.name)
-    await expect(group.locator('.harness strong')).toHaveText(['JiGinn', 'Codex'])
+    await expect(group.locator('.spec')).toHaveAttribute('rowspan', String(task.results.length))
+    await expect(group.locator('.spec button')).toHaveAttribute('aria-haspopup', 'dialog')
+    await expect(group.locator('.harness strong')).toHaveText(task.results.map(r => profiles[r.profile].harness))
     for (const [i, result] of task.results.entries()) {
       const row = group.locator('tr').nth(i)
       await expect(row).toHaveAttribute('data-status', result.status)
-      const score = row.getByRole('button')
+      const score = row.getByRole('button', { name: /out of 500/ })
       await expect(score).toHaveText(String(result.score))
       await expect(score).toHaveAccessibleDescription(new RegExp(result.reason.slice(0, 10)))
       expect(await score.evaluate(el => parseFloat(el.style.getPropertyValue('--score')))).toBe(result.score / 5)
@@ -263,7 +267,7 @@ test('scores explain themselves on hover and keyboard focus with Escape dismissa
   const trigger = page.locator('.score').first()
   const tooltip = page.getByRole('tooltip')
   await trigger.hover()
-  await expect(tooltip).toContainText(firstPair[0].reason)
+  await expect(tooltip).toContainText(firstScore.reason)
   await tooltip.hover()
   await expect(tooltip).toBeVisible()
   await page.keyboard.press('Escape')
@@ -271,8 +275,11 @@ test('scores explain themselves on hover and keyboard focus with Escape dismissa
   await trigger.focus()
   await expect(tooltip).toBeVisible()
   await page.keyboard.press('Tab')
-  await expect(tooltip).toContainText(synthetic[0].name + ' · Codex')
-  await expect(tooltip).toContainText(firstPair[1].reason)
+  await expect(page.locator('.spec button').nth(1)).toBeFocused()
+  await expect(tooltip).toHaveCount(0)
+  await page.keyboard.press('Tab')
+  await expect(tooltip).toContainText(development[1].name + ' · Codex')
+  await expect(tooltip).toContainText(development[1].results[0].reason)
   await page.keyboard.press('Escape')
   await expect(tooltip).toHaveCount(0)
   await expect(page.locator('.score').nth(1)).toBeFocused()
@@ -285,30 +292,31 @@ test('scores explain themselves on hover and keyboard focus with Escape dismissa
 test('scores keep visible bars on phones, tablets and desktops', async ({ page }) => {
   for (const width of [320, 390, 768, 800, 1280]) {
     await page.setViewportSize({ width, height: 800 })
-    for (const [id, tasks] of [['baseline', development], ['synthetic', synthetic]]) {
-      await page.locator('[data-study=' + id + ']').click()
-      await expect(page.locator('.spec strong')).toHaveText(tasks.map(t => t.name))
-      await expect(page.locator('.score')).toHaveText(tasks.flatMap(t => t.results.map(r => String(r.score))))
-      const widths = await page.locator('.score').evaluateAll(items =>
-        items.map(el => parseFloat(getComputedStyle(el, '::before').width)))
-      expect(Math.min(...widths)).toBeGreaterThan(32)
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
-      await expect(page.locator('[data-status="failed"]')).toHaveCount(0)
-    }
+    await expect(page.locator('.spec strong')).toHaveText(development.map(t => t.name))
+    await expect(page.locator('.score')).toHaveText(development.flatMap(t => t.results.map(r => String(r.score))))
+    const widths = await page.locator('.score').evaluateAll(items =>
+      items.map(el => parseFloat(getComputedStyle(el, '::before').width)))
+    expect(Math.min(...widths)).toBeGreaterThan(32)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await expect(page.locator('[data-status="failed"]')).toHaveCount(0)
   }
 })
 
 test.describe('score explanations by touch', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
-  test('switching tables clears a pinned score and keeps baseline qualifications', async ({ page }) => {
-    await page.locator('.score').first().tap()
-    await expect(page.getByRole('tooltip')).toContainText(firstPair[0].reason)
-    await page.locator('[data-study=baseline]').tap()
-    await expect(page.getByRole('tooltip')).toHaveCount(0)
-    await expect(page.locator('#study-scope')).toContainText('343.6 / 500 across 10 final grades')
-    await expect(page.locator('[data-status=provisional]')).toHaveCount(4)
-    await expect(page.locator('[data-status=restricted]')).toHaveCount(1)
-    await expect(page.locator('.score')).toHaveCount(15)
+  test('benchmark names open the right details on touch and reset scroll', async ({ page }) => {
+    const dialog = page.getByRole('dialog')
+    for (const name of ['AssumptionForge', 'RepoTriage', 'Escrow']) {
+      await page.locator('.spec button').filter({ hasText: name }).tap()
+      await expect(dialog).toHaveAccessibleName(name)
+      await expect(dialog.getByRole('heading', { name: 'Why it matters' })).toBeInViewport()
+      const body = dialog.getByRole('region')
+      expect(await body.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+      await body.press('End')
+      await expect(dialog.locator('#spec-stack li').last()).toBeInViewport()
+      await dialog.getByRole('button', { name: 'Close' }).tap()
+      await expect(dialog).toHaveCount(0)
+    }
   })
 
   test('a second tap or a tap outside dismisses a fully visible explanation', async ({ page }) => {
@@ -329,35 +337,44 @@ test.describe('score explanations by touch', () => {
   })
 })
 
-test('the measurement dialog describes tests without presenting results', async ({ page }) => {
+test('every benchmark explains its purpose, individual checks and technologies', async ({ page }) => {
+  for (const [index, task] of development.entries()) {
+    const trigger = page.locator('.spec button').nth(index)
+    await trigger.press('Enter')
+    const dialog = page.getByRole('dialog', { name: task.name })
+    await expect(dialog.locator('#spec-topic')).toHaveText(task.topic)
+    await expect(dialog.locator('#spec-why')).toHaveText(task.why)
+    await expect(dialog.locator('#spec-checks li')).toHaveText(task.checks)
+    await expect(dialog.locator('#spec-stack li')).toHaveText(task.stack)
+    await expect(page.getByRole('tooltip')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(trigger).toBeFocused()
+  }
+})
+
+test('How we measure explains scoring separately from the benchmarks', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   const trigger = page.locator('[data-open=method]')
   await trigger.press('Enter')
   const method = page.getByRole('dialog', { name: 'How we measure' })
-  const tasks = [...synthetic, ...development]
-  await expect(method.locator('dt')).toHaveCount(tasks.length)
-  await expect(method.locator('dd li')).toHaveText(tasks.flatMap(t => t.checks))
-  await expect(method.locator('dt').first()).toContainText(synthetic[0].name)
-  await expect(method).not.toContainText('$')
-  await expect(method).not.toContainText('attempts')
+  await expect(method).toContainText('out of 500')
+  await expect(method).toContainText('Only final grades')
+  for (const task of development) await expect(method).not.toContainText(task.name)
   await method.getByRole('region').press('End')
-  await expect(method.locator('dd li').last()).toBeInViewport()
+  await expect(method.locator('p').last()).toBeInViewport()
   await expect(method.getByRole('button', { name: 'Close' })).toBeInViewport()
   await page.keyboard.press('Escape')
   await expect(trigger).toBeFocused()
-  await page.locator('[data-study=baseline]').click()
-  await trigger.click()
-  await expect(method.locator('dt').first()).toHaveText('OpsBoard')
-  await expect(method.locator('dt').first()).toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
 test('score reasons survive keyboard scrolling with motion enabled', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 375, height: 667 })
-  await page.locator('[data-study=baseline]').press('Enter')
   await page.locator('[data-open=method]').focus()
   for (const [index, task] of development.entries()) {
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.spec button').nth(index)).toBeFocused()
     await page.keyboard.press('Tab')
     const score = page.locator('.score').nth(index)
     await expect(score).toBeFocused()
@@ -374,7 +391,7 @@ test.describe('short landscape screens', () => {
     const box = await score.boundingBox()
     const tap = () => page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
     await tap()
-    await expect(page.getByRole('tooltip')).toContainText(firstPair[0].reason)
+    await expect(page.getByRole('tooltip')).toContainText(firstScore.reason)
     await tap()
     await expect(page.getByRole('tooltip')).toHaveCount(0)
   })

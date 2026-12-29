@@ -6,8 +6,8 @@ See [README.md](README.md) for the build, data format and manual release steps.
 ## Benchmarks
 
 - Verify each number against the reviewed results. Identify the model, reasoning effort, sample size and units. Explain which results contribute to each average.
-- Group independently scored deliveries by specification. Keep paired projects and the development baseline separate. Explain how pairs were selected. Mark provisional grades and restricted scope. Keep the original grades for scored deliveries, including low grades. Omit unsuccessful starts, unpaired synthetic runs and private staging results. Never add a placeholder score or an attempt history.
-- Keep the comparison focused on scores, elapsed time and estimated cost. Each score needs a short reason accessible by hover, focus and tap. List the concrete behaviors each specification tests in the measurement dialog. Update the data and tests together. Keep raw transcripts, private tasks, evaluator materials and local paths out of the site.
+- Group independently scored deliveries by specification. Use the repeatable development benchmarks. Mark provisional grades and restricted scope. Keep the original grades for scored deliveries, including low grades. Omit unsuccessful starts, one-off synthetic trials and private staging results. Never add a placeholder score or an attempt history.
+- Keep the comparison focused on scores, elapsed time and estimated cost. Each score needs a short reason accessible by hover, focus and tap. Each benchmark name opens a dialog with its purpose, concrete checks and verified technology stack. Keep the measurement dialog focused on grading. Update the data and tests together. Keep raw transcripts, private tasks, evaluator materials and local paths out of the site.
 
 ## Screenshots and interaction
 

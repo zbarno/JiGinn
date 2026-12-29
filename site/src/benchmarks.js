@@ -1,5 +1,4 @@
-import { development, profiles, synthetic, syntheticStarts } from './publication.js'
-import { animateChange } from './motion.js'
+import { development, profiles } from './publication.js'
 
 export function elapsed(seconds) {
   if (seconds === null) return '—'
@@ -13,29 +12,13 @@ function configuration(profile) {
   return profile.model + ' · ' + profile.effort
 }
 
-export function resultsFor(study) {
-  if (study === 'baseline') {
-    const results = development.flatMap(task => task.results)
-    const final = results.filter(row => row.profile === 'codex' && row.status === 'final')
-    const mean = final.reduce((sum, row) => sum + row.score, 0) / final.length
-    const coverage = results.some(row => profiles[row.profile].harness === 'JiGinn')
-      ? '' : ' JiGinn has no published scores for these specs yet.'
-    return {
-      title: 'Development benchmarks',
-      scope: 'Codex averages ' + mean.toFixed(1) + ' / 500 across ' + final.length + ' final grades.' + coverage,
-      tasks: development,
-      note: 'The average excludes provisional and restricted grades.',
-      time: 'Time (h:mm:ss) includes verification and approval waits.',
-    }
-  }
-  return {
-    title: 'Head-to-head scores',
-    scope: 'Of ' + syntheticStarts + ' synthetic trials, ' + synthetic.length +
-      ' met JiGinn’s acceptance criteria. Codex ran those same projects.',
-    tasks: synthetic,
-    note: 'The provisional pair used different temporary storage.',
-    time: 'Time (h:mm:ss) covers recorded execution across successive builds.',
-  }
+export function scoreSummary() {
+  const results = development.flatMap(task => task.results)
+  const final = results.filter(row => row.profile === 'codex' && row.status === 'final')
+  const mean = final.reduce((sum, row) => sum + row.score, 0) / final.length
+  const coverage = results.some(row => profiles[row.profile].harness === 'JiGinn')
+    ? '' : ' JiGinn has no published scores for these specs yet.'
+  return 'Codex averages ' + mean.toFixed(1) + ' / 500 across ' + final.length + ' final grades.' + coverage
 }
 
 function element(tag, text) {
@@ -67,8 +50,7 @@ function specGroup(task, index, showModel) {
   spec.scope = 'rowgroup'
   spec.rowSpan = task.results.length
   spec.className = 'spec'
-  spec.append(element('strong', task.name))
-  if (task.language) spec.append(element('small', task.language))
+  spec.append(specButton(task))
 
   for (const result of task.results) {
     const profile = profiles[result.profile]
@@ -94,23 +76,19 @@ function specGroup(task, index, showModel) {
   return group
 }
 
-function measurementList(study) {
-  const { tasks } = resultsFor(study)
-  const heading = study === 'baseline' ? 'Development specs' : 'Paired projects'
-  const section = element('section')
-  const list = element('dl')
-  list.className = 'test-purposes'
-  for (const task of tasks) {
-    const title = element('dt', task.name)
-    if (task.language) title.append(element('small', task.language))
-    const details = element('dd')
-    const checks = element('ul')
-    checks.append(...task.checks.map(text => element('li', text)))
-    details.append(checks)
-    list.append(title, details)
-  }
-  section.append(element('h3', heading + ' (' + tasks.length + ')'), list)
-  return section
+function specButton(task) {
+  const button = element('button')
+  button.type = 'button'
+  button.dataset.open = 'spec-detail'
+  button.append(element('strong', task.name), element('small', task.topic))
+  button.addEventListener('click', () => {
+    document.querySelector('#spec-topic').textContent = task.topic
+    document.querySelector('#spec-title').textContent = task.name
+    document.querySelector('#spec-why').textContent = task.why
+    document.querySelector('#spec-checks').replaceChildren(...task.checks.map(text => element('li', text)))
+    document.querySelector('#spec-stack').replaceChildren(...task.stack.map(text => element('li', text)))
+  })
+  return button
 }
 
 function scoreNotes() {
@@ -171,42 +149,15 @@ function scoreNotes() {
   })
   window.addEventListener('resize', position)
   window.addEventListener('scroll', position, { passive: true })
-  return { connect, close }
+  document.querySelectorAll('.runs .score').forEach(connect)
 }
 
 export function initBenchmarks() {
-  const buttons = [...document.querySelectorAll('[data-study]')]
+  const models = new Set(development.flatMap(task => task.results.map(r => configuration(profiles[r.profile]))))
+  document.querySelector('#study-model').textContent = models.size === 1
+    ? [...models][0] + ' reasoning effort · Scores out of 500' : 'Scores out of 500'
+  document.querySelector('#study-scope').textContent = scoreSummary()
   const table = document.querySelector('.runs')
-  const notes = scoreNotes()
-  const lists = document.querySelector('#test-lists')
-  const method = document.querySelector('#method .method-body')
-  const sections = buttons.map(button => measurementList(button.dataset.study))
-  lists.append(...sections)
-  document.querySelector('[data-open=method]').addEventListener('click', () => { method.scrollTop = 0 })
-
-  function show(study) {
-    notes.close()
-    const { title, scope, tasks, note, time } = resultsFor(study)
-    const models = new Set(tasks.flatMap(task => task.results.map(r => configuration(profiles[r.profile]))))
-    document.querySelector('#study-model').textContent = models.size === 1
-      ? [...models][0] + ' reasoning effort · Scores out of 500' : 'Scores out of 500'
-    for (const [i, button] of buttons.entries()) {
-      const current = button.dataset.study === study
-      button.setAttribute('aria-pressed', current)
-      if (current) lists.prepend(sections[i])
-    }
-    document.querySelector('#study-title').textContent = title
-    document.querySelector('#study-scope').textContent = scope
-    document.querySelector('#time-scope').textContent = note + ' ' + time
-    table.replaceChildren(table.tHead, ...tasks.map((task, i) => specGroup(task, i, models.size > 1)))
-    table.querySelectorAll('.score').forEach(notes.connect)
-  }
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return
-      show(button.dataset.study)
-      animateChange(button.closest('.comparison'))
-    })
-  }
-  show('synthetic')
+  table.append(...development.map((task, i) => specGroup(task, i, models.size > 1)))
+  scoreNotes()
 }

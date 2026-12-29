@@ -4,6 +4,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 24px 5% 0;
+  border-top: 1px solid var(--line);
 }
 .study-heading h3 { font-size: clamp(22px,2vw,27px) }
 .study-heading .text-link { min-height: 44px; flex-shrink: 0 }
@@ -33,9 +34,31 @@
 .runs tr:not([data-harness=JiGinn], [data-harness=Codex]) { --accent: #84f4be }
 .runs tbody tr:is(:hover, :focus-within) > :not(.spec) { background: #9689f40a }
 .runs tbody th { padding-block: 9px; overflow-wrap: anywhere }
-.runs .spec { padding: 12px 10px 12px 5% }
+.runs .spec { padding: 6px 6px 6px 5% }
+.spec button {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  text-align: left;
+  line-height: 1.4;
+  border-radius: 4px;
+  outline-offset: 2px;
+}
+.spec strong { color: #f7f6ff }
+.spec strong::after {
+  display: inline-block;
+  content: "";
+  width: .36em;
+  height: .36em;
+  border: solid var(--purple);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-.07em) rotate(45deg);
+  margin: 0 4px 0 7px;
+}
+.spec button:is(:hover, :focus-visible) strong { color: var(--cyan) }
+.spec button:is(:hover, :focus-visible) strong::after { border-color: currentColor }
 .runs strong { font-weight: 620 }
-.runs small, .test-purposes small {
+.runs small {
   display: block;
   font-size: 13px;
   font-weight: 510;
@@ -81,8 +104,10 @@
 }
 .runs [role=tooltip] strong { display: block; margin-bottom: 5px; color: var(--accent); font-weight: 680 }
 
-@media (max-width: 950px) {
-  .runs thead th:nth-child(3) { width: 24% }
+@media (min-width: 781px) and (max-width: 950px) {
+  .spec button { font-size: 14px }
+  .runs thead th:nth-child(1) { width: 27% }
+  .runs thead th:nth-child(3) { width: 22% }
   .runs thead th:nth-child(4) { width: 15% }
   .runs :is(th, td):last-child { padding-right: 4% }
 }
@@ -100,10 +125,9 @@
   .runs .spec-head { display: none }
   .runs tbody .spec {
     grid-column: 1 / -1;
-    padding: 12px 0 0;
+    padding: 7px 0 1px;
     font-size: 16px;
   }
-  .spec small { display: inline; margin-left: 10px }
   .runs .score { gap: 8px }
   .runs tbody tr:last-child { padding-bottom: 4px }
   .runs tbody th.harness { padding-right: 0 }

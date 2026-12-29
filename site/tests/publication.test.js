@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { resultsFor, elapsed } from '../src/benchmarks.js'
-import { development, profiles, release, synthetic, syntheticStarts } from '../src/publication.js'
+import { scoreSummary, elapsed } from '../src/benchmarks.js'
+import { development, profiles, release } from '../src/publication.js'
 
 function nonempty(value) {
   assert.equal(typeof value, 'string')
@@ -31,9 +31,12 @@ function verify(run) {
 }
 
 test('every spec has substantive checks and a single result per measured profile', () => {
-  const tasks = [...development, ...synthetic]
-  assert.equal(new Set(tasks.map(task => task.name)).size, tasks.length)
-  for (const { checks, results } of tasks) {
+  assert.equal(new Set(development.map(task => task.name)).size, development.length)
+  for (const { topic, stack, why, checks, results } of development) {
+    nonempty(topic)
+    nonempty(why)
+    assert.ok(stack.length)
+    stack.forEach(nonempty)
     assert.ok(new Set(checks).size >= 3)
     checks.forEach(nonempty)
     assert.ok(results.length)
@@ -57,20 +60,16 @@ test('the development baseline preserves grades and uses only final scores in th
   })
   assert.deepEqual(grades('provisional'), { PatchDesk: 180, RepoTriage: 495, Needlework: 180, Switchyard: 180 })
   assert.deepEqual(grades('restricted'), { GateCrash: 348 })
-  assert.match(resultsFor('baseline').scope, /343\.6 \/ 500 across 10 final grades/)
+  assert.match(scoreSummary(), /343\.6 \/ 500 across 10 final grades/)
 })
 
-test('paired results keep all four comparisons, their qualifications and measured values', () => {
-  const { tasks, scope } = resultsFor('synthetic')
-  assert.equal(syntheticStarts, 34)
-  assert.match(scope, /34 synthetic trials/)
-  assert.deepEqual(tasks.map(({ results }) => results.map(r =>
-    [r.profile, r.status, r.score, r.seconds, r.usd])), [
-    [['jiginn', 'final', 473, 244, 0.01391002], ['codex', 'final', 479, 108, 0.00631502]],
-    [['jiginn', 'final', 474, 312, 0.02026486], ['codex', 'final', 480, 100, 0.00537248]],
-    [['jiginn', 'final', 480, 402, 0.01899222], ['codex', 'final', 480, 128, 0.00727551]],
-    [['jiginn', 'provisional', 486, 570, 0.04406325], ['codex', 'provisional', 480, 115, 0.00725744]],
-  ])
+test('every benchmark has its own rationale and the correct project technologies', () => {
+  assert.equal(new Set(development.map(task => task.why)).size, development.length)
+  for (const { name, stack } of development) {
+    const python = ['RepoTriage', 'ChangeForge', 'GateCrash'].includes(name)
+    const tools = python ? ['Python', 'unittest'] : ['TypeScript', 'React', 'Vite', 'Vitest', 'Playwright']
+    for (const tool of tools) assert.ok(stack.includes(tool), name + ' is missing ' + tool)
+  }
 })
 
 test('run duration is distinct from a missing time', () => {

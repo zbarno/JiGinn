@@ -109,9 +109,10 @@ test.describe('animated scenes', () => {
     await expectQuiet()
     await page.locator('#benchmarks').evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
     await expectQuiet()
-    await page.locator('[data-study=baseline]').press('Enter')
-    await expect(page.locator('#study-title')).toContainText('Development benchmarks')
+    await page.locator('.spec button').first().press('Enter')
+    await expect(page.locator('#spec-detail')).toBeVisible()
     await expectQuiet()
+    await page.keyboard.press('Escape')
   })
 
   test('a section link produces a full-screen burst only when it moves the page', async ({ page }) => {
@@ -191,7 +192,7 @@ test.describe('animated scenes', () => {
     await expect(canvas).toBeVisible()
   })
 
-  test('the mobile header fits and selected studies and steps trigger transitions', async ({ page }) => {
+  test('the mobile header fits and benchmark dialogs and tour steps animate', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 })
     const menu = page.getByRole('button', { name: 'Navigation menu' })
     await expect(menu).toBeInViewport({ ratio: 1 })
@@ -200,9 +201,10 @@ test.describe('animated scenes', () => {
       window.started = []
       document.addEventListener('animationstart', e => window.started.push(e.animationName))
     })
-    await page.locator('[data-study=baseline]').click()
-    await expect.poll(() => page.evaluate(() => window.started)).toContain('enter-copy')
-    await expect(page.locator('#study-title')).toContainText('Development benchmarks')
+    await page.locator('.spec button').first().click()
+    await expect.poll(() => page.evaluate(() => window.started)).toContain('fade-in')
+    await expect(page.locator('#spec-title')).toHaveText('OpsBoard')
+    await page.keyboard.press('Escape')
     await page.locator('.tour-steps button').nth(2).click()
     await expect.poll(() => page.evaluate(() => window.started)).toContain('scan')
     await expect(page.locator('#capture')).toHaveAttribute('src', /execution\.png$/)

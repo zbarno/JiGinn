@@ -190,33 +190,7 @@ main .button.primary::after {
   mask-image: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
   animation: orbit 5s linear infinite;
 }
-.comparison.changing .vs::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border: 1px solid var(--gold);
-  border-radius: inherit;
-  box-shadow: 0 0 18px #ff9d4480;
-  animation: ripple .38s ease-out both;
-}
-@keyframes ripple {
-  from { opacity: .9 }
-  to { opacity: 0; transform: scale(1.85) }
-}
-.studies { position: relative }
-.studies::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 50%;
-  height: 2px;
-  background: linear-gradient(90deg, #ab77ff, #66eeff);
-  box-shadow: 0 0 12px #a27fff;
-  left: var(--tab, 0%);
-  transition: left .36s cubic-bezier(.23,.9,.32,1);
-}
-.studies:has([data-study="baseline"][aria-pressed=true]) { --tab: 50% }
-.studies button[aria-pressed=true] .icon, .tour-steps button[aria-pressed=true] span {
+.tour-steps button[aria-pressed=true] span {
   animation: pop .45s ease-out;
 }
 @keyframes pop { 40% { transform: scale(1.25); color: var(--cyan) } }
@@ -245,7 +219,7 @@ main .button.primary::after {
   from { transform: translateY(-55%) }
   to { transform: translateY(65%) }
 }
-.tour.changing #step-copy, .comparison.changing .study-heading { animation: enter-copy .38s ease-out }
+.tour.changing #step-copy { animation: enter-copy .38s ease-out }
 @keyframes enter-copy {
   from { opacity: .3; transform: translateX(12px) }
 }
