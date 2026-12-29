@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test'
 import { development, release, synthetic } from '../src/publication.js'
 import { elapsed } from '../src/benchmarks.js'
 
+const opsBoard = development.find(task => task.name === 'OpsBoard')
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
@@ -237,12 +239,12 @@ test('the file change FAQ separates verification and write permission', async ({
 
 test('OpsBoard includes every failed start with time, cost and an accessible reason', async ({ page }) => {
   const table = page.getByRole('table', { name: 'OpsBoard deliveries' })
-  await expect(page.locator('#study-scope')).toHaveText('JiGinn 0 of 10 · Codex 1 of 1')
+  await expect(page.locator('#study-scope')).toHaveText(`JiGinn 0 of ${opsBoard.jiginn.length} · Codex 1 of 1`)
   await expect(table.getByRole('columnheader')).toHaveText(['Run', 'Score / 500', 'Time', 'Est. cost'])
-  const task = development.find(task => task.name === 'OpsBoard')
+  const runs = [opsBoard.codex, ...opsBoard.jiginn.toReversed()]
   const rows = table.locator('#results tr')
-  await expect(rows).toHaveCount(11)
-  for (const [index, run] of [task.codex, ...task.jiginn.toReversed()].entries()) {
+  await expect(rows).toHaveCount(runs.length)
+  for (const [index, run] of runs.entries()) {
     const row = rows.nth(index)
     await expect(row.getByRole('button')).toHaveText(String(run.score))
     await expect(row.getByRole('button')).toHaveAccessibleDescription(new RegExp(run.reason.slice(0, 10)))
@@ -255,7 +257,7 @@ test('scores explain themselves on hover and keyboard focus with Escape dismissa
   const trigger = page.locator('.score').first()
   const tooltip = page.getByRole('tooltip')
   await trigger.hover()
-  await expect(tooltip).toContainText(development[0].codex.reason)
+  await expect(tooltip).toContainText(opsBoard.codex.reason)
   await tooltip.hover()
   await expect(tooltip).toBeVisible()
   await page.keyboard.press('Escape')
@@ -263,8 +265,9 @@ test('scores explain themselves on hover and keyboard focus with Escape dismissa
   await trigger.focus()
   await expect(tooltip).toBeVisible()
   await page.keyboard.press('Tab')
-  await expect(tooltip).toContainText('JiGinn #10')
-  await expect(tooltip).toContainText(development[0].jiginn.at(-1).reason)
+  const latest = opsBoard.jiginn.at(-1)
+  await expect(tooltip).toContainText('JiGinn #' + latest.attempt)
+  await expect(tooltip).toContainText(latest.reason)
   await page.keyboard.press('Escape')
   await expect(tooltip).toHaveCount(0)
   await expect(page.locator('.score').nth(1)).toBeFocused()
@@ -380,7 +383,7 @@ test.describe('short landscape screens', () => {
     const box = await score.boundingBox()
     const tap = () => page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
     await tap()
-    await expect(page.getByRole('tooltip')).toContainText(development[0].codex.reason)
+    await expect(page.getByRole('tooltip')).toContainText(opsBoard.codex.reason)
     await tap()
     await expect(page.getByRole('tooltip')).toHaveCount(0)
   })

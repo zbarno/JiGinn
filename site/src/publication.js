@@ -51,6 +51,10 @@ export const development = [
         attempt: 10, status: 'failed', score: 0, seconds: 2351, usd: 0.09889476,
         reason: 'No delivery. Repeated changes to button names broke other checks without fixing the accessibility issue.',
       },
+      {
+        attempt: 11, status: 'failed', score: 0, seconds: 3630, usd: 0.20979068,
+        reason: 'No delivery. A safety warning blocked release. Browser tests passed but missed required workflows.',
+      },
     ],
   },
   {

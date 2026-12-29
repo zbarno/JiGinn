@@ -54,14 +54,14 @@ test('pre-score failures count as zero, unrun tasks have no entries', () => {
   assert.deepEqual(development.filter(d => d.jiginn.length).map(d => d.name), ['OpsBoard'])
   const [codex, ...attempts] = resultsFor('attempts').rows
   assert.equal(codex.score, 275)
-  assert.deepEqual(attempts.map(run => run.attempt), [10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
+  assert.deepEqual(attempts.map(run => run.attempt), [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
   for (const run of attempts) {
     verify(run)
     assert.equal(run.status, 'failed')
     assert.equal(run.score, 0)
   }
-  assert.equal(attempts.reduce((sum, run) => sum + run.seconds, 0), 32988)
-  assert.equal(attempts.reduce((sum, run) => sum + run.usd, 0).toFixed(8), '2.29432534')
+  assert.equal(attempts.reduce((sum, run) => sum + run.seconds, 0), 36618)
+  assert.equal(attempts.reduce((sum, run) => sum + run.usd, 0).toFixed(8), '2.50411602')
 })
 
 test('all synthetic starts retain their grade, including supplemental deliveries and failures', () => {
