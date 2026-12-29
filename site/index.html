@@ -222,7 +222,8 @@
             <summary>Can a Jig ask the model for help while it runs?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Delegation is off by default. Enabling it lets the author Jig and its subprocesses send text and files from the sandbox to GPT-6-Luna through Rust.</p>
             <p>With Luna on a Codex subscription, set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Tasks can run in parallel and return results in the order requested.</p>
-            <p>A Jig can ask for advice or a Python program. Rust runs the program in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls. The calling Jig decides which changes to apply. Delivery still requires independent review.</p>
+            <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls.</p>
+            <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply. Delivery still requires independent review.</p>
           </details>
           <details>
             <summary>Which files can the model see during planning?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -262,7 +263,7 @@
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>A Jig can read a failure, try a correction and repeat the same approved check. If more investigation is needed, the model can write a new Jig. The next Jig starts with the staged files and saved evidence.</p>
             <p>A new test can be wrong. A Jig can compare its results with the original project, then try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before delivery.</p>
-            <p>If a passing test disappears, delivery can stay on hold even when the command succeeds. A new Jig can inspect the original tests, recover missing checks or ask for an independent diagnosis. A reviewer cannot waive the missing result.</p>
+            <p>A command can succeed even if it skips a test that used to pass. A Jig can compare each experiment’s passing test names with every name that previously passed for that check. If the calendar’s back-to-back booking test disappears, the Jig can investigate before keeping the fix. A reviewer cannot waive the missing result.</p>
             <fieldset class="faq-example repair-example">
               <legend>Scripted example · Choose a step</legend>
               <label><input type="radio" name="repair-step" value="start" checked>Start</label>
