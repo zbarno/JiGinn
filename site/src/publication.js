@@ -59,6 +59,10 @@ export const development = [
         attempt: 12, status: 'failed', score: 0, seconds: 2957, usd: 0.06883889,
         reason: 'No delivery. Nine of ten browser tests passed. The agent reread the code but kept testing for a text box where import used a file picker.',
       },
+      {
+        attempt: 13, status: 'failed', score: 0, seconds: 5898, usd: 0.07248682,
+        reason: 'No delivery. Seven of eight browser tests passed. The test for undoing and redoing bulk edits kept timing out.',
+      },
     ],
   },
   {
