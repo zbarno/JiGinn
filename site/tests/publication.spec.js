@@ -41,6 +41,44 @@ test('the reading-list spec is available independently of the binary', async ({ 
   expect(await download.failure()).toBeNull()
 })
 
+test('the booking example distinguishes a regression from a fix ready for fresh checks', async ({ page }) => {
+  const example = page.locator('.booking')
+  const result = example.getByRole('status')
+  await expect(example).toContainText('Scripted example')
+  await expect(example.getByRole('group')).toHaveAccessibleName('Choose when to block a booking')
+  await expect(result.locator('.booking-grid i')).toHaveCount(100)
+  await example.getByRole('radio', { name: 'Same start' }).focus()
+  for (const [rule, wrong, finding] of [
+    ['Same start', 40, '9–11 and 10–11 share an hour'],
+    ['Touch or overlap', 20, '9–10 and 10–11 fit back to back'],
+    ['Overlap only', 0, 'Rust reruns the approved checks on this fix'],
+  ]) {
+    const radio = example.getByRole('radio', { name: rule })
+    await expect(radio).toBeFocused()
+    await expect(radio).toBeChecked()
+    await expect(result.locator('.miss')).toHaveCount(wrong)
+    await expect(result.locator('.booking-count span')).toHaveText([`${100 - wrong} correct`, `${wrong} wrong`])
+    await expect(result).toContainText(finding)
+    if (wrong) {
+      await expect(result).toContainText('The Jig rejects it')
+      await page.keyboard.press('ArrowRight')
+    }
+  }
+  await expect(result).toContainText('Only after they pass does the model request independent review')
+})
+
+test.describe('booking example on a phone', () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 640 } })
+  test('tapping a rule updates the result without horizontal scrolling', async ({ page }) => {
+    const example = page.locator('.booking')
+    for (const [rule, title] of [['Overlap only', 'Fresh checks first'], ['Touch or overlap', 'Regression']]) {
+      await example.getByText(rule, { exact: true }).tap()
+      await expect(example.getByRole('status')).toContainText(title)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+    }
+  })
+})
+
 test('the FAQ explains the opt-in delegation budget and isolated proposals', async ({ page }) => {
   const answer = page.locator('details').filter({ hasText: 'ask the model for help while it runs' })
   for (const width of [320, 1280]) {

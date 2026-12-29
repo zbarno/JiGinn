@@ -190,13 +190,61 @@
 .priority-example + p code { white-space: nowrap }
 .priority-example:has([value="cart"]:checked) output span:last-child,
 .priority-example:has([value="search"]:checked) output span:first-child { display: none }
-.pairing label, .repair-example label {
+.pairing label, .repair-example label, .booking label {
   flex: 1;
   justify-content: center;
   min-height: 44px;
   padding: 7px 3px;
   gap: 6px;
   font: 570 14px/1.3 var(--sans);
+}
+.booking:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(22px, 4vw, 60px);
+  margin: 0 auto 30px;
+  padding: clamp(20px, 2.2vw, 36px);
+  text-align: left;
+  border: 1px solid #b4adff30;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 55% 10%, #32256055, transparent 70%), #0d0d21;
+}
+.booking h3 { margin: 10px 0 }
+.booking .faq-example { margin: 18px 0 0 }
+.booking label { text-align: center; padding-inline: 8px }
+.booking label:has(:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px }
+.booking output {
+  display: grid;
+  grid-template-columns: clamp(120px, 13vw, 178px) 1fr;
+  gap: 6px 24px;
+  color: var(--text);
+}
+.booking-grid {
+  align-self: center;
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+.booking-grid i, .booking-count span::before { aspect-ratio: 1; border-radius: 3px; background: var(--cyan) }
+.booking-grid .miss, .booking-count span:last-child::before { background: #ffc67420; border: 2px solid var(--gold); border-radius: 50% }
+.booking-count { display: flex; flex-wrap: wrap; gap: 3px 16px; color: var(--ink); font: 550 14px/1.5 var(--mono) }
+.booking-count span { display: flex; align-items: center; gap: 7px }
+.booking-count span::before { content: ""; width: 12px; box-sizing: border-box }
+.booking strong { font-size: 21px; letter-spacing: -.025em }
+@media (max-width: 1020px) {
+  .booking:not([hidden]) { grid-template-columns: 1fr; max-width: 570px }
+}
+@media (max-width: 480px) {
+  .booking .faq-example { gap: 6px }
+  .booking label { padding: 8px 3px; flex-direction: column }
+  .booking output { grid-template-columns: 1fr }
+  .booking-grid { grid-template-columns: repeat(20, 1fr); grid-row: auto; margin-bottom: 10px }
+}
+@media (forced-colors: active) {
+  .booking-grid i, .booking-count span::before { background: CanvasText }
+  .booking-grid .miss, .booking-count span:last-child::before { background: Canvas; border-color: CanvasText }
 }
 .repair-example output, .repair-example .cases { display: grid }
 .repair-example .cases { grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 10px }

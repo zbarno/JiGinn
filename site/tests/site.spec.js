@@ -360,7 +360,7 @@ test('provider dialogs give the right commands and restore focus', async ({ page
     await button.press('Enter')
     await expect(page.locator('#connection code')).toHaveText(command)
     await page.getByRole('button', { name: 'Copy command' }).click()
-    await expect(page.getByRole('status')).toHaveText('Command copied')
+    await expect(page.locator('#connection').getByRole('status')).toHaveText('Command copied')
     if (browserName === 'chromium') {
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command)
     }

@@ -1,5 +1,6 @@
 import { initMotion } from './motion.js'
 import { initBenchmarks } from './benchmarks.js'
+import { initBooking } from './booking.js'
 import { release } from './publication.js'
 import { initTour } from './tour.js'
 import { initConnections, initDistribution } from './providers.js'
@@ -77,3 +78,4 @@ initDialogs(prepareZoom)
 initMotion()
 initDistribution(release)
 initConnections()
+initBooking()
