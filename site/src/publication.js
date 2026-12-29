@@ -79,6 +79,10 @@ export const development = [
         attempt: 17, status: 'failed', score: 0, seconds: 1576, usd: 0.07361298,
         reason: 'No delivery. Four of five checks passed. The details panel still failed the keyboard focus check after several changes.',
       },
+      {
+        attempt: 18, status: 'failed', score: 0, seconds: 1933, usd: 0.08198997,
+        reason: 'No delivery. Five of six checks passed. The accessibility check found that some controls’ accessible names differed from their visible labels.',
+      },
     ],
   },
   {
