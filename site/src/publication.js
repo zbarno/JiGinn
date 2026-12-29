@@ -71,6 +71,10 @@ export const development = [
         attempt: 15, status: 'failed', score: 0, seconds: 2716, usd: 0.09378912,
         reason: 'No delivery. Fixes alternated between passing the accessibility test and passing the selection check. They never passed together.',
       },
+      {
+        attempt: 16, status: 'failed', score: 0, seconds: 3399, usd: 0.16386944,
+        reason: 'No delivery. Four of five checks passed. Selecting a second filter left the board blank.',
+      },
     ],
   },
   {
