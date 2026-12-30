@@ -258,3 +258,19 @@ test('ChangeForge separates the independent replay ceiling from the internal rea
   assert.equal(matched.review.screens.base, 'codex/changeforge-sol-max')
   assert.equal(new Set(task.results.map(r => r.review.missed)).size, 5)
 })
+
+test('AfterLedger pairs each grade with its own desktop and phone views', () => {
+  const task = development.find(t => t.name === 'AfterLedger')
+  const rows = Object.fromEntries(task.results.map(r => [r.profile, r]))
+  assert.deepEqual(Object.keys(rows).sort(), ['Codex_gpt-6-luna_max', 'Codex_gpt-6-sol_medium', 'codex', 'jiginn'])
+  const { jiginn } = rows
+  assert.equal(jiginn.status, 'provisional')
+  assert.deepEqual([jiginn.autonomous, jiginn.applied, jiginn.ready], [true, false, false])
+  assert.deepEqual([jiginn.review.raw, jiginn.review.cap, jiginn.score], [345, 180, 180])
+  assert.match(jiginn.review.screens.context, /development server/)
+  assert.equal(rows.codex.score, 372)
+  assert.equal(rows['Codex_gpt-6-luna_max'].score, 458)
+  assert.equal(rows['Codex_gpt-6-sol_medium'].score, 464)
+  const hashes = task.results.flatMap(({ review }) => [review.screens.sha256.desktop, review.screens.sha256.mobile])
+  assert.equal(new Set(hashes).size, 8)
+})

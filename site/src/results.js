@@ -18,6 +18,40 @@ export function profileKey({ harness, model, effort }) {
 // The full public row in the importer's canonical field order is the lookup
 // key. A new measurement automatically falls back to its own numeric review.
 const findings = new Map([
+  ['[15,"JiGinn","gpt-6-luna","medium","matched","provisional",180,593,0.03123961,"isolated",true,false,false,345,180,4,13,[[165,165],[120,165],[25,50],[15,30],[10,60],[10,30]],{"input":222038,"output":30427,"cached":68641,"reasoning":2308,"delegates":{"requests":1,"input":15003,"output":9,"cached":0,"reasoning":0,"usd":0.0015048}}]', {
+    screens: {
+      base: 'jiginn/afterledger-luna-medium',
+      sha256: { desktop: '9fd766d01319361b15fb30f9404e5ada7060c15cee3c758f7438799efb1b2080', mobile: '92624089bda473ab4bc942ba99ff9206f50aa972e4f0af5d7c146ffcf5a2ff7c' },
+      desktop: 'Two versions of a royalty split and the amount each recipient gained or lost.',
+      mobile: 'The two balance reports and their differences stacked beneath the event editor.',
+      context: 'The reviewer opened the unchanged source in a development server with available dependencies. The production build failed.',
+    },
+    worked: 'Royalty splits, refunds and rounding matched the independent checks. A keyboard user could compare two versions of the ledger.',
+    missed: 'A failed save could mix new events with old statements. The comparison showed balance changes without identifying the sales and payments behind them.',
+    note: 'Type errors capped 345 points at 180. The grade is provisional because the reviewer could not confirm a clean offline installation.',
+  }],
+  ['[15,"Codex","gpt-6-luna","max","matched","final",458,1539,0.10081751,"submitted",true,null,null,458,500,8,13,[[165,165],[153,165],[30,50],[25,30],[55,60],[30,30]],{"input":5131401,"output":76831,"cached":5008201,"reasoning":31111}]', {
+    screens: {
+      base: 'codex/afterledger-luna-max',
+      sha256: { desktop: '50700087aca742787842e00b7566944bd362310788a286e5148e203d66368f2a', mobile: '1a3ed558f2e0438c440baae404548390dda5758b763ed9c98cc1cac0bc0caf73' },
+      desktop: 'A royalty correction changes two recipients’ shares. Both reports show source records, refunds and rounding.',
+      mobile: 'Earlier and later balances stack above the correction and statement controls.',
+    },
+    worked: 'The app built cleanly, calculated allocations exactly and preserved closed statements when rejecting corrupt imports.',
+    missed: 'Editing one comparison could erase other saved views. A link to a problem could take the user to the wrong revision.',
+    note: 'The reviewer found that some selector edits required a reset and that the browser tests left gaps in file recovery.',
+  }],
+  ['[15,"Codex","gpt-6-sol","medium","matched","final",464,587,0.6481208,"submitted",true,null,null,464,500,9,13,[[159,165],[165,165],[35,50],[20,30],[60,60],[25,30]],{"input":1368560,"output":24568,"cached":1297044,"reasoning":5810}]', {
+    screens: {
+      base: 'codex/afterledger-sol-medium',
+      sha256: { desktop: 'cf204e7d62a93a8ef933bd75e985dc732ab011dff65fef5cc0a15e2bef228b84', mobile: 'c58968b16fa2df51db7e1eedb1e8a46b62f26bf1a7627a60144b1f2b4a8f8ac2' },
+      desktop: 'The settlement view traces each change in royalties to a sale or payment.',
+      mobile: 'The event history, comparison controls, two reports and source traces in a phone layout.',
+    },
+    worked: 'The app explained rounding, kept closed statements intact and traced corrections back to individual records.',
+    missed: 'An invalid event could replace saved work. After a read error, viewing sample data could also overwrite valid history.',
+    note: 'The build and three browser journeys passed. The reviewer found risks to saved data and delays in large comparisons.',
+  }],
   ['[10,"Codex","gpt-6-luna","max","matched","provisional",350,696,0.03753156,"submitted",true,null,null,427,350,3,14,[[110,125],[147,170],[60,65],[43,60],[46,55],[21,25]],{"input":1348076,"output":36470,"cached":1283456,"reasoning":18526}]', {
     worked: 'Migration preserved incident history. Overdue steps ran in order, and reopening an incident began a new escalation period.',
     missed: 'A rejected edit could survive a later save. After a restart, the service could send the same escalation twice.',
