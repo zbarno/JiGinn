@@ -36,9 +36,33 @@ function checkedPoints(task, row) {
   return pairs
 }
 
+function checkedUsage(usage, parent) {
+  const allowed = ['input', 'output', 'cached', 'reasoning', ...(parent ? ['requests', 'usd'] : ['delegates'])]
+  requireField(usage && typeof usage === 'object' && !Array.isArray(usage)
+    && Object.keys(usage).every(k => allowed.includes(k)), 'Invalid token usage fields')
+  const { input, output, cached, reasoning, delegates, requests, usd } = usage
+  requireField(integer(input) && integer(output) && integer(input + output)
+    && (cached === null || (integer(cached) && cached <= input))
+    && (reasoning === null || (integer(reasoning) && reasoning <= output)), 'Invalid token counts')
+  const counts = { input, output, cached, reasoning }
+  if (parent) {
+    requireField(integer(requests) && (usd === null || (Number.isFinite(usd) && usd >= 0))
+      && (requests || (!input && !output && !usd)), 'Invalid delegated usage')
+    for (const [key, n] of Object.entries(counts)) {
+      requireField(n === null || parent[key] === null || n <= parent[key], 'Delegated usage exceeds total')
+    }
+    if (cached !== null && parent.cached !== null) {
+      requireField(input - cached <= parent.input - parent.cached, 'Delegated uncached usage exceeds total')
+    }
+    return { requests, ...counts, usd }
+  }
+  if (Object.hasOwn(usage, 'delegates')) counts.delegates = checkedUsage(delegates, counts)
+  return counts
+}
+
 function validate(row) {
   requireField(row && fields.every(k => Object.hasOwn(row, k)) &&
-    Object.keys(row).every(k => fields.includes(k) || k === 'points'),
+    Object.keys(row).every(k => fields.includes(k) || k === 'points' || k === 'usage'),
     'Expected only the public measurement fields')
   requireField(['Codex', 'JiGinn'].includes(row.harness) && row.configuration === 'matched',
     'Import only matched profiles for the published comparison')
@@ -76,6 +100,11 @@ function checkedRows(input) {
     requireField(!rows.has(key), 'Duplicate specification and profile')
     const publicRow = Object.fromEntries(fields.map(field => [field, row[field]]))
     if (Object.hasOwn(row, 'points')) publicRow.points = checkedPoints(task, row)
+    if (Object.hasOwn(row, 'usage')) {
+      publicRow.usage = checkedUsage(row.usage)
+      const delegated = publicRow.usage.delegates?.usd
+      requireField(delegated == null || row.usd === null || delegated <= row.usd, 'Delegated cost exceeds total')
+    }
     rows.set(key, publicRow)
   }
   return rows
@@ -85,6 +114,9 @@ export function mergeResults(before, input) {
   const merged = checkedRows(before)
   for (const [key, row] of checkedRows(input)) {
     const task = curated.find(item => item.number === row.number)
+    // A legacy export cannot remove counters from an otherwise identical record.
+    const previous = merged.get(key)
+    if (previous?.usage && !row.usage && JSON.stringify({ ...previous, usage: undefined }) === JSON.stringify(row)) continue
     if (matchesCurated(task, row)) merged.delete(key)
     else merged.set(key, row)
   }

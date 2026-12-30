@@ -12,6 +12,40 @@
 #score-help, .bench-footer { font-size: 14px; padding: 5px 5% 18px }
 .bench-footer { padding-block: 16px; background: #00000b40; border-top: 1px solid var(--line) }
 
+.bench-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 5% 18px;
+  font-size: 14px;
+}
+.bench-switch {
+  display: flex;
+  flex-shrink: 0;
+  border: 1px solid #a78bfa50;
+  background: #060618;
+  padding: 4px;
+  border-radius: 14px;
+}
+.bench-switch button {
+  padding: 0 17px;
+  min-height: 42px;
+  border-radius: 10px;
+  color: #cbc7e2;
+  font-weight: 650;
+  outline-offset: 0;
+}
+.bench-switch button:hover { color: white; background: #b397ff18 }
+.bench-switch [aria-pressed=true] {
+  background: linear-gradient(115deg, #493183, #2b285d);
+  box-shadow: inset 0 0 0 1px #b9a8ff59;
+  color: white;
+}
+#view-hint { text-align: right; text-wrap: balance }
+.runs[data-view=quality] .token, .runs[data-view=tokens] .stat:not(.token) { display: none }
+.runs .stat { white-space: nowrap }
+.runs .cached small { color: var(--cyan); font: 500 12px/1.4 var(--mono) }
 .runs {
   width: 100%;
   border-collapse: collapse;
@@ -21,12 +55,13 @@
 }
 .runs thead { background: #a989ff0d; color: #cbc7e2; font-size: 14px }
 .runs thead th { font-weight: 530; padding-block: 11px }
-.runs thead th:nth-child(1) { width: 25%; padding-left: 5% }
+.runs thead th:nth-child(1) { width: 24%; padding-left: 5% }
 .runs thead th:nth-child(2) { width: 16% }
-.runs thead th:nth-child(3) { width: 29% }
-.runs thead th:nth-child(4) { width: 12% }
+.runs thead th:nth-child(3) { width: 20% }
+.runs thead .time, .runs thead .input { width: 12% }
+.runs thead .cost, .runs thead .cached { width: 12% }
 .runs thead th:nth-child(-n+2), .runs tbody th { text-align: left }
-.runs :is(th, td):last-child { padding-right: 5% }
+.runs :is(.point, .output) { padding-right: 5% }
 .runs :is(thead, tbody) { border-top: 1px solid var(--line) }
 .runs tbody:nth-child(odd) { background: #a989ff04 }
 .runs tr { --accent: #c5abff }
@@ -119,22 +154,27 @@
 .runs [role=tooltip] small { color: #c5abff }
 @media (min-width: 781px) and (max-width: 950px) {
   .spec button { font-size: 14px }
-  .runs thead th:nth-child(1) { width: 27% }
-  .runs thead th:nth-child(3) { width: 22% }
-  .runs thead th:nth-child(4) { width: 15% }
-  .runs :is(th, td):last-child { padding-right: 4% }
+  .runs thead th:nth-child(1) { width: 25% }
+  .runs thead th:nth-child(3) { width: 16% }
+  .runs thead .time, .runs thead .input { width: 14% }
+  .runs thead .cost, .runs thead .cached { width: 13% }
+  .runs :is(.point, .output) { padding-right: 4% }
+  .runs td.stat { font-size: 14px }
 }
 @media (max-width: 780px) {
   .study-heading { flex-wrap: wrap; gap: 0; padding-top: 20px }
   .study-heading .text-link { font-size: 15px }
+  .bench-tools { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 12px }
+  .bench-switch button { flex: 1; padding: 0 3px; font-size: clamp(12px, 3.5vw, 14px) }
+  #view-hint { text-align: center; font-size: 13px }
   .runs, .runs thead, .runs tbody { display: block }
   .runs tr {
     display: grid;
-    grid-template-columns: 24% 1fr 19% 22%;
+    grid-template-columns: 24% 1fr 16% 17% 17%;
     align-items: center;
     padding-inline: 4%;
   }
-  .runs thead tr th:nth-child(n), .runs tbody tr td:last-child { width: auto; padding-inline: 0 }
+  .runs thead tr th:nth-child(n), .runs tr td.stat { width: auto; padding-inline: 0 }
   .runs .spec-head { display: none }
   .runs tbody .spec {
     grid-column: 1 / -1;
@@ -146,14 +186,34 @@
   .runs tbody th.harness { padding-right: 0 }
   .runs .profile span:first-child { display: block }
   .runs .profile span:last-child { display: none }
+  .runs td.stat { font-size: 13px }
 }
-@media (max-width: 540px) {
-  .runs tr { grid-template-columns: max(69px, 26%) 1fr 23% 25% }
-  .runs, .runs td { font-size: clamp(12px,3.5vw,14px) }
-  .runs thead, .runs small { font-size: clamp(12px,3.2vw,13px) }
-  .runs .profile { font-size: clamp(11px,3.2vw,13px); letter-spacing: -.015em }
-  .runs .grade { font-size: clamp(11px,3.1vw,12px); letter-spacing: -.02em }
-  .runs .score { font-size: 14px; gap: 5px }
-  .score::before { height: 5px }
-  .runs thead span { display: none }
+@media (max-width: 620px) {
+  .runs tr { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .runs :is(.harness, thead th:nth-child(2)) { grid-column: span 3 }
+  .runs td:not(.stat) { padding-left: 10px }
+  .runs :is(td:not(.stat), thead th:nth-child(3)) { grid-column: span 3 }
+  .runs thead .stat { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden }
+  .runs tbody tr { padding-bottom: 9px }
+  .runs tbody tr + tr { border-top: 1px solid var(--line) }
+  .runs td.stat {
+    grid-column: span 2;
+    align-self: start;
+    text-align: center;
+    background: #b397ff0a;
+    font-size: clamp(12px,3.5vw,14px);
+    padding-block: 6px;
+  }
+  .runs td.stat::before {
+    content: attr(data-label);
+    display: block;
+    font: 500 12px/1.5 var(--sans);
+    color: var(--text);
+  }
+  .runs .profile, .runs .grade { font-size: 12px }
+  .runs .profile span:first-child, .runs .profile span:last-child { display: inline }
+  .runs .score { font-size: 16px }
+  .runs tbody tr:last-child { padding-bottom: 9px }
+  .runs td.cached small { font-size: 11px }
+  .runs[data-view=tokens] td.token { align-self: stretch }
 }

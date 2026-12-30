@@ -178,19 +178,30 @@
             </div>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
           </div>
-          <p id="score-help">Select a benchmark name to see what it tests and why. Hover or focus for highlights. Select a score for the full review, completion status and available screenshots.</p>
-          <table class="runs" aria-labelledby="study-title" aria-describedby="study-scope score-help">
+          <p id="score-help">Select a benchmark to see its tests. Hover or focus a score for highlights. Select it for the review, tokens and screenshots.</p>
+          <div class="bench-tools">
+            <div class="bench-switch" role="group" aria-label="Benchmark view">
+              <button type="button" data-view="quality" aria-pressed="true" aria-controls="benchmark-table">Quality &amp; cost</button>
+              <button type="button" data-view="tokens" aria-pressed="false" aria-controls="benchmark-table">Token efficiency</button>
+            </div>
+            <p id="view-hint">Lower cost per point is better.</p>
+          </div>
+          <table id="benchmark-table" class="runs" data-view="quality" aria-labelledby="study-title" aria-describedby="study-scope score-help view-hint">
             <thead>
               <tr>
                 <th scope="col" class="spec-head">Specification</th>
                 <th scope="col">Harness</th>
                 <th scope="col">Score <span>/ 500</span></th>
-                <th scope="col">Time</th>
-                <th scope="col">Est. cost</th>
+                <th scope="col" class="stat time">Time</th>
+                <th scope="col" class="stat cost">Est. cost</th>
+                <th scope="col" class="stat point" aria-label="Cents per point">¢/point</th>
+                <th scope="col" class="stat token input">Input</th>
+                <th scope="col" class="stat token cached">Cached</th>
+                <th scope="col" class="stat token output">Output</th>
               </tr>
             </thead>
           </table>
-          <p class="bench-footer">Time (h:mm:ss) covers the full run, including checks and approval waits. Estimated API cost in USD includes retries, delegated calls and internal reviews. Both exclude external grading. Cost is unknown when usage or pricing data is incomplete.</p>
+          <p class="bench-footer">Time (h:mm:ss) includes checks and approval waits. Tokens and estimated API cost (USD) include retries, delegates and internal reviews. All figures exclude external grading. Cost per point uses the unrounded estimate and displayed score. A dash means no points or unavailable data.</p>
         </div>
       </div>
     </section>
@@ -527,6 +538,16 @@
       <section id="score-breakdown">
         <h3>Score breakdown</h3>
         <dl id="score-points"></dl>
+      </section>
+      <section id="score-usage">
+        <h3 id="usage-heading">Resource consumption <span></span></h3>
+        <div class="cache-bar" aria-hidden="true" hidden></div>
+        <dl></dl>
+        <div class="delegate-usage" hidden>
+          <h4>Delegates · included in totals</h4>
+          <dl></dl>
+        </div>
+        <p>Totals include retries and internal reviews. External grading is separate.</p>
       </section>
       <p id="score-note"></p>
     </div>

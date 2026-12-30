@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { development, profiles } from '../src/publication.js'
+import { costPerPoint } from '../src/usage.js'
 import { elapsed, scoreSummary } from '../src/benchmarks.js'
 
 const scored = development.flatMap(task => task.results
@@ -62,6 +63,10 @@ test('score reasons survive keyboard scrolling with motion enabled', async ({ pa
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 375, height: 667 })
   await page.locator('[data-open=method]').focus()
+  for (const button of await page.locator('.bench-switch button').all()) {
+    await page.keyboard.press('Tab')
+    await expect(button).toBeFocused()
+  }
   for (const [index, task] of development.entries()) {
     await page.keyboard.press('Tab')
     await expect(page.locator('.spec button').nth(index)).toBeFocused()
@@ -272,7 +277,7 @@ test('the table keeps development grades, scale, elapsed time and cost together'
   await expect(page.locator('#study-scope')).toHaveText(scoreSummary())
   await expect(page.locator('[data-status=provisional]')).toHaveCount(scored.filter(r => r.result.status === 'provisional').length)
   await expect(page.locator('[data-status=restricted]')).toHaveCount(1)
-  await expect(table.getByRole('columnheader')).toHaveText(['Specification', 'Harness', 'Score / 500', 'Time', 'Est. cost'])
+  await expect(table.getByRole('columnheader')).toHaveText(['Specification', 'Harness', 'Score / 500', 'Time', 'Est. cost', '¢/point'])
   await expect(table.locator('tbody')).toHaveCount(development.length)
   for (const [index, task] of development.entries()) {
     const group = table.locator('tbody').nth(index)
@@ -288,6 +293,7 @@ test('the table keeps development grades, scale, elapsed time and cost together'
       if (result.source !== 'Submitted product') await expect(row.locator('.harness')).toContainText(result.source)
       await expect(row.getByRole('cell').nth(1)).toHaveText(elapsed(result.seconds))
       await expect(row.getByRole('cell').nth(2)).toHaveText(result.usd === null ? 'Unknown' : '$' + result.usd.toFixed(4))
+      await expect(row.getByRole('cell').nth(3)).toHaveText(costPerPoint(result))
       if (result.score === null) {
         await expect(score).toHaveCount(0)
         await expect(row).toContainText('Ungraded')

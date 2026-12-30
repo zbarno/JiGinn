@@ -1,3 +1,4 @@
+import { showUsage } from './usage.js'
 import { profiles } from './publication.js'
 
 export const unknownCost = 'The estimated cost of the full run is unknown.'
@@ -89,6 +90,7 @@ export function fillReview(task, result) {
   showCopy('#score-worked', review.worked)
   showCopy('#score-missed', review.missed)
   showPoints(review)
+  showUsage(result)
   const grade = score + '/500' + (status === 'final' ? '' : ' · ' + status)
   gallery([task.name, harness, model, effort].join(' · '), review.screens, grade)
 }

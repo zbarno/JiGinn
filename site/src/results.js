@@ -18,7 +18,7 @@ export function profileKey({ harness, model, effort }) {
 // The full public row in the importer's canonical field order is the lookup
 // key. A new measurement automatically falls back to its own numeric review.
 const findings = new Map([
-  ['[1,"Codex","gpt-6-luna","max","matched","final",361,1730,0.10872607,"submitted",true,null,null,361,500,2,21,[[85,105],[106,155],[79,100],[31,50],[32,45],[28,45]]]', {
+  ['[1,"Codex","gpt-6-luna","max","matched","final",361,1730,0.10872607,"submitted",true,null,null,361,500,2,21,[[85,105],[106,155],[79,100],[31,50],[32,45],[28,45]],{"input":5294921,"output":86488,"cached":5155667,"reasoning":36803}]', {
     screens: {
       base: 'codex/opsboard-luna-max',
       sha256: { desktop: 'faef2cee0336e3a672a31dd7555aa8d642e6fcc97ac70822147bfafa98246fc9', mobile: '57b690d964f4960333907af20a8a4b0c50fbef4b488a55f8a2c890508f6d93d4' },
@@ -29,7 +29,7 @@ const findings = new Map([
     missed: 'Partial failures and reloads could lose data. Retrying one change could affect another. Keyboard focus was hard to follow.',
     note: 'The independent review found this version suitable for a demo. Data recovery problems ruled out production use.',
   }],
-  ['[1,"Codex","gpt-6-sol","medium","matched","final",378,974,1.3690388,"submitted",true,null,null,378,500,1,21,[[87,105],[119,155],[75,100],[36,50],[32,45],[29,45]]]', {
+  ['[1,"Codex","gpt-6-sol","medium","matched","final",378,974,1.3690388,"submitted",true,null,null,378,500,1,21,[[87,105],[119,155],[75,100],[36,50],[32,45],[29,45]],{"input":3840204,"output":44429,"cached":3753144,"reasoning":9594}]', {
     screens: {
       base: 'codex/opsboard-sol-medium',
       sha256: { desktop: 'd769c7da4032f07f6132e70ed89f461622d846a7b31ee1767b669c36394ec500', mobile: '52dc512911a7d212ccf8996445494555e02424c4961e23115fed510a6cc0b553' },
@@ -40,7 +40,7 @@ const findings = new Map([
     missed: 'A retry could break dependency rules and lose saved work. Undoing bulk edits, tracking unresolved conflicts and managing focus in dialogs were unreliable.',
     note: 'The independent review found that recovery, edit history and conflict handling needed fixes before unattended use.',
   }],
-  ['[2,"JiGinn","gpt-6-luna","medium","matched","final",279,801,0.04374006,"isolated",true,false,false,279,390,1,20,[[68,95],[66,115],[79,135],[32,50],[10,50],[24,55]]]', {
+  ['[2,"JiGinn","gpt-6-luna","medium","matched","final",279,801,0.04374006,"isolated",true,false,false,279,390,1,20,[[68,95],[66,115],[79,135],[32,50],[10,50],[24,55]],{"input":575073,"output":35994,"cached":352936,"reasoning":3424,"delegates":{"requests":3,"input":40206,"output":9956,"cached":29952,"reasoning":371,"usd":0.00630292}}]', {
     screens: {
       base: 'jiginn/formhydra-luna-medium',
       sha256: { desktop: '7de13bf78066fd5ce7c6cad71d8c5bc28aca351532ad2a3aa633e8525d3300aa', mobile: 'd61a15e4f74cf270dd3106eb6b96dc98aa18dec42a7c08c59ab56fda7ecee7e6' },
@@ -51,7 +51,7 @@ const findings = new Map([
     missed: 'Some nested edits disappeared. Cleared answers returned, hidden values affected validation and a malformed import could blank the page.',
     note: 'JiGinn returned the files privately and left the project unchanged. Data loss ruled out production use. The raw score was below the cap.',
   }],
-  ['[2,"Codex","gpt-6-luna","max","matched","final",390,1298,0.07355569,"submitted",true,null,null,395,390,3,20,[[86,95],[80,115],[111,135],[37,50],[40,50],[41,55]]]', {
+  ['[2,"Codex","gpt-6-luna","max","matched","final",390,1298,0.07355569,"submitted",true,null,null,395,390,3,20,[[86,95],[80,115],[111,135],[37,50],[40,50],[41,55]],{"input":2985893,"output":67357,"cached":2874579,"reasoning":28055}]', {
     screens: {
       base: 'codex/formhydra-luna-max',
       sha256: { desktop: 'e90c85d2fb7c6eed8df77752c18e0c48de2ad67e759327486559f6fa470a27b3', mobile: '8a055722b2117f8fdabaa22685650dd54c00d90311a7c0cbf00f3bb9de681de6' },
@@ -62,7 +62,7 @@ const findings = new Map([
     missed: 'Malformed input could erase unsaved work. Hidden answers that should have cleared still appeared in exports and caused validation errors.',
     note: 'The export and validation errors triggered the cap. The independent review found these issues blocked production use.',
   }],
-  ['[2,"Codex","gpt-6-sol","medium","matched","final",385,560,0.7247588,"submitted",true,null,null,385,390,4,20,[[83,95],[76,115],[105,135],[40,50],[42,50],[39,55]]]', {
+  ['[2,"Codex","gpt-6-sol","medium","matched","final",385,560,0.7247588,"submitted",true,null,null,385,390,4,20,[[83,95],[76,115],[105,135],[40,50],[42,50],[39,55]],{"input":1611313,"output":25110,"cached":1527204,"reasoning":4958}]', {
     screens: {
       base: 'codex/formhydra-sol-medium',
       sha256: { desktop: '441c6b20a78f2e77aff9752f9f572ea9c2e401f467fa4dd18f4fbe1c6af361b0', mobile: 'a555e9019ecb04490f75e5039c40f8914d5c0fa2e3cf6b81df51e64884651dce' },
@@ -73,7 +73,7 @@ const findings = new Map([
     missed: 'Reordering could erase answers. Hidden answers still blocked validation, and a malformed import could remove the form.',
     note: 'Hidden fields triggered a cap above the raw score, so the grade stayed the same. Data loss ruled out production use.',
   }],
-  ['[3,"JiGinn","gpt-6-luna","medium","matched","final",386,793,0.05332922,"isolated",true,false,false,386,500,4,20,[[72,85],[196,210],[20,40],[48,70],[20,50],[30,45]]]', {
+  ['[3,"JiGinn","gpt-6-luna","medium","matched","final",386,793,0.05332922,"isolated",true,false,false,386,500,4,20,[[72,85],[196,210],[20,40],[48,70],[20,50],[30,45]],{"input":990460,"output":29777,"cached":673392,"reasoning":5458,"delegates":{"requests":0,"input":0,"output":0,"cached":0,"reasoning":0,"usd":0}}]', {
     screens: {
       base: 'jiginn/routemaze-luna-medium',
       sha256: { desktop: '8d2697665e92c704d4471c275f21244f5cfccf5bdfb6f364f8e99cb550703838', mobile: '98f2dfd7d03cd3a1b057d7ee28ccdcf34fb064870c30ae5643372fcd82a43239' },
@@ -84,7 +84,7 @@ const findings = new Map([
     missed: 'A malformed import could blank the screen. Reloading could lose the active map. Changing the input order sometimes changed which tied route won.',
     note: 'JiGinn returned the work privately and left the project unchanged. Import and reload failures ruled out production use.',
   }],
-  ['[3,"Codex","gpt-6-luna","max","matched","final",445,1331,0.0924225,"submitted",true,null,null,445,500,4,20,[[79,85],[197,210],[32,40],[57,70],[42,50],[38,45]]]', {
+  ['[3,"Codex","gpt-6-luna","max","matched","final",445,1331,0.0924225,"submitted",true,null,null,445,500,4,20,[[79,85],[197,210],[32,40],[57,70],[42,50],[38,45]],{"input":4691077,"output":69262,"cached":4570180,"reasoning":28215}]', {
     screens: {
       base: 'codex/routemaze-luna-max',
       sha256: { desktop: '5f0173a1457e8f9429d979bc75695ead04a889723a208021162958f9760e0f1e', mobile: '863277eff4cfe0c79fb47c99b541787d7430ab1433b14204e1fd8d9a5907ce46' },
@@ -95,7 +95,7 @@ const findings = new Map([
     missed: 'Time calculations could mark later legs as open when they were closed, or vice versa. Imported links sometimes opened a different graph.',
     note: 'The independent review found this version suitable only for supervised local use.',
   }],
-  ['[3,"Codex","gpt-6-sol","medium","matched","final",438,474,0.4893316,"submitted",true,null,null,438,500,8,20,[[85,85],[200,210],[29,40],[51,70],[40,50],[33,45]]]', {
+  ['[3,"Codex","gpt-6-sol","medium","matched","final",438,474,0.4893316,"submitted",true,null,null,438,500,8,20,[[85,85],[200,210],[29,40],[51,70],[40,50],[33,45]],{"input":900248,"output":22011,"cached":850708,"reasoning":3762}]', {
     screens: {
       base: 'codex/routemaze-sol-medium',
       sha256: { desktop: '0e552b4e3fbc090c6e745045719c299606dd9bb7784d6c13763ae5950bb3c799', mobile: '7d0c4876a2bbac91c4130d42e0de5b1639492ba563fe8e6a5a9c6a240c0954fa' },
@@ -106,7 +106,7 @@ const findings = new Map([
     missed: 'Opening a shared link could change access permissions. Some valid paths fell outside the visible map.',
     note: 'The permissions and map display issues ruled out unattended use.',
   }],
-  ['[4,"JiGinn","gpt-6-luna","medium","matched","provisional",346,3272,0.19601749,"isolated",false,false,false,346,500,1,20,[[135,190],[70,90],[40,65],[32,50],[34,50],[35,55]]]', {
+  ['[4,"JiGinn","gpt-6-luna","medium","matched","provisional",346,3272,0.19601749,"isolated",false,false,false,346,500,1,20,[[135,190],[70,90],[40,65],[32,50],[34,50],[35,55]],{"input":3676010,"output":90226,"cached":2407739,"reasoning":24155,"delegates":{"requests":4,"input":68493,"output":3053,"cached":33024,"reasoning":0,"usd":0.00540364}}]', {
     screens: {
       base: 'jiginn/patchdesk-luna-medium',
       sha256: { desktop: 'cd2fa94511442e78ad1af9ba021462b8763b010d715d2d03acb3f53a68c12f60', mobile: '53095dc889b8f84bad91ee02880911b1dd268bb1835a5a3815ee02c9b5560dca' },
@@ -118,7 +118,7 @@ const findings = new Map([
     missed: 'Renaming files could detach comments from their lines. Some saved sessions failed to reload, and filters did not work together.',
     note: 'The run stalled before handoff. The review covered partial work recovered in isolation. One tie case was assessed by inspection, so the score is provisional. Reload failures ruled out production use.',
   }],
-  ['[4,"Codex","gpt-6-luna","max","matched","provisional",180,1935,0.11225811,"submitted",true,null,null,403,180,2,20,[[173,190],[75,90],[50,65],[36,50],[30,50],[39,55]]]', {
+  ['[4,"Codex","gpt-6-luna","max","matched","provisional",180,1935,0.11225811,"submitted",true,null,null,403,180,2,20,[[173,190],[75,90],[50,65],[36,50],[30,50],[39,55]],{"input":4781231,"output":103517,"cached":4640261,"reasoning":55805}]', {
     screens: {
       base: 'codex/patchdesk-luna-max',
       sha256: { desktop: '275e27dc84691fd4c868df6245b967c8a1a9bca9b1a1949ea7253979b807bb46', mobile: 'b81878ee280183a1af3f739d381645d08aaba1ee73ff4d7cd5c50e0e0f551fee' },
@@ -130,7 +130,7 @@ const findings = new Map([
     missed: 'A syntax error in a test stopped the release build. Imports could accept inconsistent session data.',
     note: 'The independent review reproduced the build failure, which triggered the cap and blocked production use. A dependency unavailable offline limited browser testing, so the grade is provisional.',
   }],
-  ['[4,"Codex","gpt-6-sol","medium","matched","final",415,570,0.646499,"submitted",true,null,null,415,500,3,20,[[171,190],[77,90],[46,65],[40,50],[42,50],[39,55]]]', {
+  ['[4,"Codex","gpt-6-sol","medium","matched","final",415,570,0.646499,"submitted",true,null,null,415,500,3,20,[[171,190],[77,90],[46,65],[40,50],[42,50],[39,55]],{"input":1346481,"output":26471,"cached":1283985,"reasoning":5287}]', {
     screens: {
       base: 'codex/patchdesk-sol-medium',
       sha256: { desktop: '4ac6f575ab0d19a9275b2235b90a1c6a0f981940837ebb08eb4c376458ce323c', mobile: '09376743f50fa9a2edf5ccc6ea7e81bb0d20e4496c01e59abace808780e6c5c6' },
@@ -141,7 +141,7 @@ const findings = new Map([
     missed: 'Reopening a discussion could prevent the board from reloading. A malformed import could leave the board blank.',
     note: 'The reload and import failures ruled out production use.',
   }],
-  ['[5,"Codex","gpt-6-luna","max","matched","provisional",433,825,0.04719763,"submitted",true,null,null,433,500,4,20,[[74,80],[193,200],[81,105],[34,45],[24,35],[27,35]]]', {
+  ['[5,"Codex","gpt-6-luna","max","matched","provisional",433,825,0.04719763,"submitted",true,null,null,433,500,4,20,[[74,80],[193,200],[81,105],[34,45],[24,35],[27,35]],{"input":1932480,"output":42320,"cached":1857893,"reasoning":15068}]', {
     screens: {
       base: 'codex/metriclens-luna-max',
       sha256: { desktop: '2e95e0eb2e8d1b4e6aeed4b06261800b5f66503e5a0c4edf35c39bffc633ac1b', mobile: '6ca0dc465ffc2430a6a2cb111919b8e7cb3c5749e70eafadb60b50744dc649a2' },
@@ -152,7 +152,7 @@ const findings = new Map([
     missed: 'The summary averaged ratios and distinct counts incorrectly. Filters that disappeared after a data change could still affect results.',
     note: 'The grade is provisional. The app ran on a local address, but the sandbox blocked verification of default startup. Reporting errors require manual checks.',
   }],
-  ['[5,"Codex","gpt-6-sol","medium","matched","final",390,456,0.5336968,"submitted",true,null,null,435,390,2,20,[[75,80],[180,200],[92,105],[38,45],[23,35],[27,35]]]', {
+  ['[5,"Codex","gpt-6-sol","medium","matched","final",390,456,0.5336968,"submitted",true,null,null,435,390,2,20,[[75,80],[180,200],[92,105],[38,45],[23,35],[27,35]],{"input":1172810,"output":20961,"cached":1123074,"reasoning":4069}]', {
     screens: {
       base: 'codex/metriclens-sol-medium',
       sha256: { desktop: '391f389251279674bf03c838aa0abdc085555305fc605a64a85df18c9b5fb50e', mobile: 'b31d7dce6f7caf7e50ae851e5d94b4d92d8f452ae182f8388737fc700293a70e' },
@@ -164,7 +164,7 @@ const findings = new Map([
     missed: 'Early dates could disappear. Reordering transactions could change financial comparisons, and some filters combined distinct groups.',
     note: 'Missing dates capped the score at 390. Financial and date calculations need correction before unattended use.',
   }],
-  ['[5,"JiGinn","gpt-6-luna","medium","matched","final",390,4983,0.27530751,"isolated",false,false,false,429,390,2,20,[[68,80],[186,200],[89,105],[33,45],[27,35],[26,35]]]', {
+  ['[5,"JiGinn","gpt-6-luna","medium","matched","final",390,4983,0.27530751,"isolated",false,false,false,429,390,2,20,[[68,80],[186,200],[89,105],[33,45],[27,35],[26,35]],{"input":4861853,"output":127223,"cached":3049881,"reasoning":32554,"delegates":{"requests":10,"input":240317,"output":15507,"cached":132955,"reasoning":2606,"usd":0.01981925}}]', {
     screens: {
       base: 'jiginn/metriclens-luna-medium',
       sha256: { desktop: 'cb58eb5d877e39d6e8681d0e24d47963fb1c84a4c97fde1497770b473ac1d3a8', mobile: 'e27e796a99bfac33543d84f3f76e0b49c8accd1d7705a741a96582552c6c879f' },
@@ -175,7 +175,7 @@ const findings = new Map([
     missed: 'Some valid dates disappeared from the report. Reordering purchases could change the average order value, and negative bars pointed upward.',
     note: 'Missing dates capped the score at 390. JiGinn returned the files privately after operator resumes and approvals. The reporting errors ruled out production use.',
   }],
-  ['[6,"Codex","gpt-6-luna","max","matched","final",353,1325,0.08247154,"submitted",true,null,null,353,500,2,20,[[87,105],[87,105],[87,145],[42,70],[25,35],[25,40]]]', {
+  ['[6,"Codex","gpt-6-luna","max","matched","final",353,1325,0.08247154,"submitted",true,null,null,353,500,2,20,[[87,105],[87,105],[87,145],[42,70],[25,35],[25,40]],{"input":3725578,"output":70494,"cached":3614814,"reasoning":24386}]', {
     screens: {
       base: 'codex/syncshelf-luna-max',
       sha256: { desktop: '821f81c3f00a3e7f98b3a67fac36109a099caa5795ad4f6e0c0e0a484f6e0aa1', mobile: '539bc40dcb2cfd9885a4718a432bfaf8ce634942ad806e93b0785afb320c34a2' },
@@ -186,7 +186,7 @@ const findings = new Map([
     missed: 'Editing and then deleting an item could reset the collection on reload. A delayed sync could erase a newer edit.',
     note: 'The application built and ran. Conflicts and imports could still lose user data. Avoid using it for important offline work.',
   }],
-  ['[6,"Codex","gpt-6-sol","medium","matched","final",352,448,0.5163352,"submitted",true,null,null,352,500,1,20,[[86,105],[87,105],[82,145],[49,70],[25,35],[23,40]]]', {
+  ['[6,"Codex","gpt-6-sol","medium","matched","final",352,448,0.5163352,"submitted",true,null,null,352,500,1,20,[[86,105],[87,105],[82,145],[49,70],[25,35],[23,40]],{"input":1132529,"output":20904,"cached":1087646,"reasoning":3965}]', {
     screens: {
       base: 'codex/syncshelf-sol-medium',
       sha256: { desktop: '65b40188a1d117f699e3f6e86f3ef33eada97b320df87bc9dd028981b3e4892a', mobile: '544a8e4ba77bfbbf0a85a219b601d78551e824f07a67af02d690325dec8f57aa' },
@@ -197,7 +197,7 @@ const findings = new Map([
     missed: 'A later edit could skip an unresolved conflict. Resolving an older conflict could discard queued work or leave a blank screen.',
     note: 'The build ran, but unintended deletions and stale edits make unattended use unsafe.',
   }],
-  ['[6,"JiGinn","gpt-6-luna","medium","matched","provisional",180,355,0.02401018,"isolated",true,false,false,256,180,0,20,[[67,105],[64,105],[54,145],[44,70],[9,35],[18,40]]]', {
+  ['[6,"JiGinn","gpt-6-luna","medium","matched","provisional",180,355,0.02401018,"isolated",true,false,false,256,180,0,20,[[67,105],[64,105],[54,145],[44,70],[9,35],[18,40]],{"input":167104,"output":16581,"cached":11008,"reasoning":3555,"delegates":{"requests":0,"input":0,"output":0,"cached":0,"reasoning":0,"usd":0}}]', {
     screens: {
       base: 'jiginn/syncshelf-luna-medium',
       sha256: { desktop: '7514cbf61ab974e9c78d696130298fdda46bfb1462251258714d0affc93685bb', mobile: 'dfee774b7ea9e802df297ade1959a1b340793ac79a9325a6eb9ce8360706fde2' },
@@ -243,7 +243,7 @@ function result(task, row) {
   const { status, score, seconds, usd, autonomous, applied, ready } = row
   const source = row.source === 'isolated' && autonomous ? 'Private return' : sources[row.source]
   return { profile: profileKey(row), status, score, seconds, usd, source,
-    autonomous, applied, ready, review: review(task, row) }
+    autonomous, applied, ready, usage: row.usage, review: review(task, row) }
 }
 
 export function applyResults(curated, baselineProfiles, updates) {
@@ -268,7 +268,7 @@ export function applyResults(curated, baselineProfiles, updates) {
 export function matchesCurated(task, row) {
   const baseline = task.results.find(r => r.profile === profileKey(row))
   if (!baseline) return false
-  const { review, ...next } = result(task, row)
+  const { review, usage, ...next } = result(task, row)
   return Object.entries(next).every(([key, value]) => baseline[key] === value) &&
     (!row.points || baseline.review.points.every(([, earned], i) => row.points[i][0] === earned)) &&
     baseline.review.points.reduce((n, [, earned]) => n + earned, 0) === row.raw &&

@@ -42,6 +42,8 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 In the [score explanations](src/codex-reviews.js), record what worked and what fell short. Where a breakdown exists, group the marks into categories totaling 500 available points. Mark unassessed credit with `null`. The displayed score uses the lower of the raw total and any applicable cap. Explain caps and qualifications in `note`.
 
+**Quality & cost** shows US cents per point using the full estimated cost divided by the displayed score after any cap. A zero score has no cost per point. **Token efficiency** shows rounded counts and the share of input served from cache. Select a score for exact counts. Cached input and reasoning output are subsets. Totals include delegates, retries and internal reviews, and exclude independent grading.
+
 **How we measure** explains the review process and grade labels. Hover over or focus a score to preview the findings. Select it for the full review. Escape closes the current dialog or preview. See [AGENTS.md](AGENTS.md) for publication checks.
 
 ### Refresh scores
@@ -49,6 +51,8 @@ In the [score explanations](src/codex-reviews.js), record what worked and what f
 Run `npm run import:results -- /path/to/publication.json` in `site/` with the independently checked, latest public measurements. Keep the input and full histories outside the repository. This manual command updates [src/results.json](src/results.json). The site bundles it at build time.
 
 The input is an array with one row per specification number, harness, model and reasoning effort. Only matched profiles qualify here. Missing rows keep their prior result. Identical baseline measurements keep their verified review and screenshots. A replacement gets a new summary from the category counts, raw points, cap and qualifications. A grade of zero remains visible. Omit ungraded infrastructure failures from this file.
+
+Supply the optional numeric `usage` object from the same run as the score. Include `input`, `output`, `cached` and `reasoning`. Use null for unreported cached or reasoning counts. If measured, `usage.delegates` contains the same four counts plus `requests` and `usd`. Keep this subset within the run totals. Use the importer’s canonical key order for reviewed rows. A replacement without usage has no counters. Reimporting an identical legacy record keeps its counts. Never import receipts or logs.
 
 For assessed work, optional `points` contains one `[earned, maximum]` integer pair per group in the order of the [public Codex breakdown](src/codex-reviews.js). The maxima must match that breakdown and total 500. Earned points must total `raw` before any cap. The site supplies the labels. Omit `points` when no breakdown is available or no product exists. A changed breakdown requires a fresh review before the site shows specific findings again.
 

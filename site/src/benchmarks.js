@@ -1,4 +1,5 @@
 import { fillReview, rawScore, scorePreview, unknownCost } from './reviews.js'
+import { costPerPoint, tokenCell } from './usage.js'
 import { development, profiles } from './publication.js'
 
 export function elapsed(seconds) {
@@ -65,6 +66,25 @@ function scoreCell(result, name, id, task) {
   return cell
 }
 
+function measurements(result) {
+  const cells = []
+  function stat(key, label, value) {
+    const cell = element('td', value)
+    cell.className = 'stat ' + key
+    cell.dataset.label = label
+    cells.push(cell)
+    return cell
+  }
+  stat('time', 'Time', elapsed(result.seconds))
+  stat('cost', 'Est. cost', result.usd === null ? 'Unknown' : '$' + result.usd.toFixed(4))
+  stat('point', '¢/point', costPerPoint(result))
+  for (const key of ['input', 'cached', 'output']) {
+    const cell = stat('token ' + key, key[0].toUpperCase() + key.slice(1))
+    tokenCell(cell, result.usage, key)
+  }
+  return cells
+}
+
 function specGroup(task, index, showModel) {
   const group = element('tbody')
   const spec = element('th')
@@ -98,8 +118,7 @@ function specGroup(task, index, showModel) {
     }
     const name = [task.name, profile.harness, showModel && configuration(profile)].filter(Boolean).join(' · ')
     row.append(label, scoreCell(result, name, index + '-' + result.profile, task),
-      element('td', elapsed(result.seconds)),
-      element('td', result.usd === null ? 'Unknown' : '$' + result.usd.toFixed(4)))
+      ...measurements(result))
   }
   return group
 }
@@ -129,5 +148,15 @@ export function initBenchmarks() {
   document.querySelector('#study-scope').textContent = scoreSummary()
   const table = document.querySelector('.runs')
   table.append(...development.map((task, i) => specGroup(task, i, models.size > 1)))
+  const buttons = document.querySelectorAll('.bench-switch button')
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      table.dataset.view = button.dataset.view
+      for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button))
+      document.querySelector('#view-hint').textContent = button.dataset.view === 'tokens'
+        ? 'Cached tokens are part of input. Select a score for exact counts.'
+        : 'Lower cost per point is better.'
+    })
+  }
   scorePreview()
 }

@@ -81,11 +81,12 @@ test('the development baseline preserves the reviewed grades and scope', () => {
   assert.deepEqual(grades('provisional'), { PatchDesk: 180, RepoTriage: 495, Needlework: 180, Switchyard: 180 })
   assert.deepEqual(grades('restricted'), { GateCrash: 348 })
   assert.equal(scoreSummary(curated), '15 specifications · 1 JiGinn score · 15 Codex scores')
-  const { review, ...result } = curated[0].results.find(r => r.profile === 'jiginn')
+  const { review, usage, ...result } = curated[0].results.find(r => r.profile === 'jiginn')
   assert.deepEqual(result, {
     profile: 'jiginn', status: 'final', score: 339, seconds: 8451, usd: 0.40434104,
     source: 'Historical staging', autonomous: false, applied: false, ready: false,
   })
+  assert.equal(usage.input, 8023171)
   assert.equal(review.screens.base, 'jiginn/opsboard-luna-medium')
   assert.match(review.screens.context, /staging/)
 })

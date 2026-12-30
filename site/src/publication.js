@@ -32,6 +32,7 @@ export const curated = [
     results: [
       {
         profile: 'jiginn', status: 'final', score: 339, seconds: 8451, usd: 0.40434104,
+        usage: { input: 8023171, output: 195143, cached: 5506084, reasoning: 65379, delegates: { requests: 12, input: 388557, output: 20558, cached: 195024, reasoning: 4923, usd: 0.03158254 } },
         source: 'Historical staging', autonomous: false, applied: false, ready: false,
         review: {
           screens: {
@@ -56,6 +57,7 @@ export const curated = [
       },
       {
         ...submission, status: 'final', score: 275, seconds: 353, usd: 0.01778141,
+        usage: { input: 595939, output: 16232, cached: 554761, reasoning: 1101 },
         review: codexReviews.OpsBoard,
       },
     ],
@@ -74,6 +76,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 352, seconds: 636, usd: 0.03147505,
+        usage: { input: 1242775, output: 26157, cached: 1176455, reasoning: 6677 },
         review: codexReviews.FormHydra,
       },
     ],
@@ -92,6 +95,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 388, seconds: 303, usd: 0.01397796,
+        usage: { input: 454841, output: 12875, cached: 421596, reasoning: 1190 },
         review: codexReviews.RouteMaze,
       },
     ],
@@ -110,6 +114,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'provisional', score: 180, seconds: 400, usd: 0.01811077,
+        usage: { input: 572732, output: 18700, cached: 539027, reasoning: 2880 },
         review: codexReviews.PatchDesk,
       },
     ],
@@ -128,6 +133,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 373, seconds: 440, usd: 0.02465993,
+        usage: { input: 1074801, output: 19051, cached: 1026063, reasoning: 2801 },
         review: codexReviews.MetricLens,
       },
     ],
@@ -146,6 +152,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 299, seconds: 420, usd: 0.0197845,
+        usage: { input: 649265, output: 19138, cached: 607900, reasoning: 1692 },
         review: codexReviews.SyncShelf,
       },
     ],
@@ -164,6 +171,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 332, seconds: 867, usd: 0.05007375,
+        usage: { input: 2613331, output: 34000, cached: 2536215, reasoning: 4794 },
         review: codexReviews.AssumptionForge,
       },
     ],
@@ -182,6 +190,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'provisional', score: 495, seconds: 82, usd: 0.00410745,
+        usage: { input: 92698, output: 3979, cached: 79465, reasoning: 418 },
         review: codexReviews.RepoTriage,
       },
     ],
@@ -200,6 +209,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 350, seconds: 277, usd: 0.01337238,
+        usage: { input: 603200, output: 11192, cached: 583818, reasoning: 2316 },
         review: codexReviews.ChangeForge,
       },
     ],
@@ -218,6 +228,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'restricted', autonomous: null, score: 348, seconds: 193, usd: 0.00829271,
+        usage: { input: 323955, output: 7726, cached: 310731, reasoning: 767 },
         review: codexReviews.GateCrash,
       },
     ],
@@ -236,6 +247,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'provisional', score: 180, seconds: 505, usd: 0.02575087,
+        usage: { input: 1079377, output: 21933, cached: 1035037, reasoning: 6580 },
         review: codexReviews.Needlework,
       },
     ],
@@ -254,6 +266,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 372, seconds: 739, usd: 0.04629965,
+        usage: { input: 2552032, output: 28124, cached: 2477395, reasoning: 5399 },
         review: codexReviews.AfterLedger,
       },
     ],
@@ -272,6 +285,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'provisional', score: 180, seconds: 711, usd: 0.03985838,
+        usage: { input: 2038056, output: 30856, cached: 1993058, reasoning: 9341 },
         review: codexReviews.Switchyard,
       },
     ],
@@ -290,6 +304,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 280, seconds: 1825, usd: 0.18233782,
+        usage: { input: 13558723, output: 63459, cached: 13391822, reasoning: 31719 },
         review: codexReviews.Confluence,
       },
     ],
@@ -308,6 +323,7 @@ export const curated = [
     results: [
       {
         ...submission, status: 'final', score: 415, seconds: 892, usd: 0.0688617,
+        usage: { input: 4201380, output: 35811, cached: 4102020, reasoning: 11624 },
         review: codexReviews.Escrow,
       },
     ],
