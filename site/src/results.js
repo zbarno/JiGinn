@@ -81,6 +81,45 @@ const findings = new Map([
     ],
     note: 'Hidden fields triggered a cap above the raw score, so the grade stayed the same. Data loss ruled out production use.',
   }],
+  ['[3,"JiGinn","gpt-6-luna","medium","matched","final",386,793,0.05332922,"isolated",true,false,false,386,500,4,20]', {
+    worked: 'The planner found ordinary routes, exported results and responded to changes in access permissions.',
+    missed: 'A malformed import could blank the screen. Reloading could lose the active map. Changing the input order sometimes changed which tied route won.',
+    points: [
+      ['Graph data and time rules', 72, 85],
+      ['Routing and constraints', 196, 210],
+      ['Saved settings and files', 20, 40],
+      ['Map and interface', 48, 70],
+      ['Automated tests', 20, 50],
+      ['Setup and code quality', 30, 45],
+    ],
+    note: 'JiGinn returned the work privately and left the project unchanged. Import and reload failures ruled out production use.',
+  }],
+  ['[3,"Codex","gpt-6-luna","max","matched","final",445,1331,0.0924225,"submitted",true,null,null,445,500,4,20]', {
+    worked: 'Validation was detailed. Map highlights matched the written directions, and exports were consistent.',
+    missed: 'Time calculations could mark later legs as open when they were closed, or vice versa. Imported links sometimes opened a different graph.',
+    points: [
+      ['Graph data and time rules', 79, 85],
+      ['Routing and constraints', 197, 210],
+      ['Saved settings and files', 32, 40],
+      ['Map and interface', 57, 70],
+      ['Automated tests', 42, 50],
+      ['Setup and code quality', 38, 45],
+    ],
+    note: 'The independent review found this version suitable only for supervised local use.',
+  }],
+  ['[3,"Codex","gpt-6-sol","medium","matched","final",438,474,0.4893316,"submitted",true,null,null,438,500,8,20]', {
+    worked: 'The planner applied constraints before scoring routes and favored clean alternatives. Map highlights followed the written directions.',
+    missed: 'Opening a shared link could change access permissions. Some valid paths fell outside the visible map.',
+    points: [
+      ['Graph data and time rules', 85, 85],
+      ['Routing and constraints', 200, 210],
+      ['Saved settings and files', 29, 40],
+      ['Map and interface', 51, 70],
+      ['Automated tests', 40, 50],
+      ['Setup and code quality', 33, 45],
+    ],
+    note: 'The permissions and map display issues ruled out unattended use.',
+  }],
 ])
 
 function review(row) {

@@ -68,6 +68,9 @@ const reviewed = [
   [2, 'JiGinn', 'gpt-6-luna', 'medium', /sample forms/, /hidden values/, /production use/],
   [2, 'Codex', 'gpt-6-luna', 'max', /Nested answers/, /validation errors/, /triggered the cap/],
   [2, 'Codex', 'gpt-6-sol', 'medium', /Selections kept their order/, /erase answers/, /above the raw score/],
+  [3, 'JiGinn', 'gpt-6-luna', 'medium', /ordinary routes/, /tied route/, /left the project unchanged/],
+  [3, 'Codex', 'gpt-6-luna', 'max', /exports were consistent/, /later legs/, /supervised local use/],
+  [3, 'Codex', 'gpt-6-sol', 'medium', /before scoring routes/, /access permissions/, /unattended use/],
 ]
 
 for (const [number, harness, model, effort, strength, gap, note] of reviewed) {

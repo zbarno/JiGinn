@@ -281,6 +281,7 @@
           </details>
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>If a check lists setup steps in the plan, an author Jig can automatically run the missing steps in order before the check. You must approve all the commands first.</p>
             <p>A Jig can read a failure, try a correction and repeat the same approved check. If more investigation is needed, the model can write a new Jig. The next Jig starts with the staged files and saved evidence.</p>
             <p>A new test can be wrong. A Jig can compare its results with the original project, then try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before JiGinn applies changes to your project.</p>
             <p>A command can succeed even if it skips a test that used to pass. A Jig can compare each experiment’s passing test names with every name that previously passed for that check. If the calendar’s back-to-back booking test disappears, the Jig can investigate before keeping the fix. A reviewer cannot waive the missing result.</p>
