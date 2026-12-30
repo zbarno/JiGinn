@@ -245,11 +245,19 @@
           </details>
           <details>
             <summary>Can I use my own model?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. JiGinn checks sign-in and model lists without using inference tokens. Choose a signed-in Codex or Claude Code CLI, or connect a local or hosted OpenAI-compatible endpoint. Maximum quality is recommended. Review the exact model and reasoning level before saving.</p>
-            <p>Open <code>/settings</code> to preview a look, set approvals or change defaults for new assignments. Use <code>/provider</code> and <code>/model</code> for the current task. Your preferences alone cannot authorize changes to your project.</p>
+            <p>Yes. JiGinn checks sign-in and model lists without using inference tokens. Choose a signed-in Codex or Claude Code CLI, or connect a local or hosted OpenAI-compatible endpoint. If your OpenAI subscription offers GPT-6 Luna with Medium reasoning, JiGinn recommends that combination to start.</p>
+            <p>Use <code>/model</code> to choose a model and reasoning effort for your next assignment. Open <code>/settings</code> to save defaults. Changing effort keeps your model. Existing assignments keep their original settings.</p>
+            <figure class="approval-example">
+              <button class="screenshot" type="button" data-open="zoom" data-zoom-title="Select a model" aria-label="Open the full-size model selector">
+                <img src="/terminal/model.png" width="1000" height="700" loading="lazy" alt="OpenAI model selector with GPT-6 Luna selected and Medium highlighted among four reasoning levels.">
+                <svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#maximize"></use></svg>
+              </button>
+              <figcaption><strong>Scripted example</strong> · Use the up and down arrows to choose a model and the left and right arrows to adjust reasoning. Press Enter to select.</figcaption>
+            </figure>
+            <p>Use <code>/provider</code> to change connections and <code>/delegates</code> to configure subagents. Saving preferences alone cannot authorize changes to your project.</p>
             <figure class="approval-example">
               <button class="screenshot" type="button" data-open="zoom" data-zoom-title="JiGinn Settings" aria-label="Open the full-size settings example">
-                <img src="/terminal/settings.png" width="1000" height="700" loading="lazy" alt="JiGinn Settings shows GPT-6 Sol at max reasoning and a shared eight-call subagent allowance.">
+                <img src="/terminal/settings.png" width="1000" height="700" loading="lazy" alt="JiGinn Settings shows GPT-6 Luna, Medium reasoning and eight calls shared by subagents that inherit both settings.">
                 <svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#maximize"></use></svg>
               </button>
               <figcaption><strong>Scripted example</strong> · The terminal shows an account that allows recursive delegation and screenshot sharing. You can decline either separately.</figcaption>
