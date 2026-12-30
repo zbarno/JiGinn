@@ -11,6 +11,10 @@ const showModel = new Set(scored.map(({ result }) => {
   return model + ' · ' + effort
 })).size > 1
 
+function views(screens) {
+  return ['desktop', 'mobile'].filter(view => screens?.[view])
+}
+
 function delivery({ source, autonomous, applied, ready }) {
   const flag = value => value === null ? 'Not recorded' : value ? 'Yes' : 'No'
   return [source, flag(autonomous), flag(applied),
@@ -89,7 +93,7 @@ test('each score opens its own findings, marks, caps and original captures', asy
     await expect(dialog.locator('#score-profile')).toContainText(profiles[result.profile].harness)
     await expect(dialog.locator('#score-worked')).toHaveText(review.worked || '')
     await expect(dialog.locator('#score-missed')).toHaveText(review.missed || '')
-    await expect(dialog.locator('#score-note')).toHaveText(review.note || '')
+    await expect(dialog.locator('#score-note')).toHaveText([review.note, review.screenNote].filter(Boolean).join(' '))
     const hasMarks = Boolean(review.points || review.raw != null)
     await expect(dialog.locator('#score-breakdown')).toBeVisible({ visible: hasMarks })
     if (hasMarks) {
@@ -101,19 +105,93 @@ test('each score opens its own findings, marks, caps and original captures', asy
       if (review.cap != null) breakdown.push(review.cap + ' / 500')
       await expect(dialog.locator('#score-points dd')).toHaveText(breakdown)
     }
-    await expect(dialog.locator('#score-gallery')).toBeVisible({ visible: Boolean(review.screens) })
-    if (review.screens) {
-      for (const view of ['desktop', 'mobile']) {
-        const image = dialog.locator('[data-view=' + view + '] img')
-        await expect(image).toHaveAttribute('alt', review.screens[view])
-        await expect(image).toHaveAttribute('src', '/benchmarks/' + review.screens.base + '-' + view + '.png')
-        await image.evaluate(img => img.decode())
-      }
+    const gallery = dialog.locator('#score-gallery')
+    await expect(gallery).toBeVisible({ visible: Boolean(review.screens) })
+    await expect(gallery.locator('#screen-context')).toHaveText(review.screens?.context || '')
+    const available = views(review.screens)
+    await expect(gallery.locator('img[src]')).toHaveCount(available.length)
+    await expect(gallery.getByRole('button')).toHaveCount(available.length)
+    const { harness, model, effort } = profiles[result.profile]
+    const name = [task.name, harness, model, effort].join(' · ')
+    for (const view of available) {
+      const button = gallery.locator('[data-view=' + view + ']')
+      await expect(button).toHaveAccessibleName('Enlarge ' + view + ' screenshot of ' + name)
+      await expect(button).toHaveAccessibleDescription(review.screens[view])
+      const image = button.locator('img')
+      await expect(image).toHaveAttribute('alt', review.screens[view])
+      await expect(image).toHaveAttribute('src', '/benchmarks/' + review.screens.base + '-' + view + '.png')
+      await image.evaluate(img => img.decode())
     }
     await page.keyboard.press('Escape')
     await expect(score).toBeFocused()
   }
 })
+
+test('switching profiles clears the old screenshot while the new one loads', async ({ page }) => {
+  const first = scored.findIndex(({ result }) => result.review.screens?.desktop)
+  const second = scored.findIndex(({ result }) =>
+    result.review.screens?.desktop && result.profile !== scored[first].result.profile)
+  test.skip(second < 0, 'Needs two profiles with desktop captures')
+  const image = page.locator('#zoom img')
+  async function enlarge(index) {
+    await page.locator('.score').nth(index).press('Enter')
+    await page.locator('#score-detail [data-view=desktop]').press('Enter')
+  }
+  await enlarge(first)
+  await image.evaluate(img => img.decode())
+  const previous = await image.evaluate(img => img.currentSrc)
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  let release
+  const pending = new Promise(resolve => { release = resolve })
+  await page.route('**/benchmarks/**', async route => { await pending; await route.continue() })
+  try {
+    await enlarge(second)
+    expect(await image.evaluate(img => img.currentSrc)).not.toBe(previous)
+    expect(await image.evaluate(img => img.naturalWidth)).toBe(0)
+  } finally {
+    release()
+  }
+  await image.evaluate(img => img.decode())
+  expect(await image.evaluate(img => img.currentSrc)).not.toBe(previous)
+})
+
+for (const [width, height] of [[320, 568], [568, 320], [1280, 900]]) {
+  test('keyboard zoom keeps the profile, grade and focus at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const review = page.locator('#score-detail')
+    const zoom = page.locator('#zoom')
+    const seen = new Set()
+    for (const [index, { task, result }] of scored.entries()) {
+      const { screens } = result.review
+      if (!screens || seen.has(result.profile)) continue
+      seen.add(result.profile)
+      const { harness, model, effort } = profiles[result.profile]
+      const score = page.locator('.score').nth(index)
+      await score.press('Enter')
+      await expect(review.locator('[data-close]')).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(review.getByRole('region')).toBeFocused()
+      for (const view of views(screens)) {
+        await page.keyboard.press('Tab')
+        const button = review.locator('[data-view=' + view + ']')
+        await expect(button).toBeFocused()
+        await page.keyboard.press('Enter')
+        const grade = result.score + '/500' + (result.status === 'final' ? '' : ' · ' + result.status)
+        await expect(zoom).toHaveAccessibleName([task.name, harness, model, effort, view, grade].join(' · '))
+        await expect(zoom.locator('img')).toHaveAttribute('src', new URL('/benchmarks/' + screens.base + '-' + view + '.png', page.url()).href)
+        await expect(zoom.locator('#zoom-description')).toHaveText(screens[view])
+        await expect(zoom.locator('[data-close]')).toBeInViewport()
+        expect(await zoom.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+        await expect(zoom.locator('.zoom-scroll')).toBeInViewport()
+        await page.keyboard.press('Escape')
+        await expect(button).toBeFocused()
+      }
+      await page.keyboard.press('Escape')
+      await expect(score).toBeFocused()
+    }
+  })
+}
 
 test('a short landscape preview leaves the score clickable', async ({ page }) => {
   await page.setViewportSize({ width: 568, height: 320 })
@@ -160,7 +238,7 @@ test.describe('touch reviews', () => {
     await expect(review.locator('#screen-context')).toHaveText(screens.context || '')
     const body = review.getByRole('region')
     expect(await body.evaluate(d => d.scrollWidth <= d.clientWidth)).toBe(true)
-    for (const view of ['desktop', 'mobile']) {
+    for (const view of views(screens)) {
       const button = review.locator('[data-view=' + view + ']')
       await button.evaluate(b => b.scrollIntoView({ block: 'center' }))
       const scrollTop = await body.evaluate(d => d.scrollTop)
@@ -258,5 +336,5 @@ test('a staging assessment or a new profile keeps its own status when switching 
   const body = dialog.getByRole('region')
   expect(await body.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
   await body.press('End')
-  await expect(dialog.locator(result.review.note ? '#score-note' : '#score-missed')).toBeInViewport()
+  await expect(dialog.locator(result.review.note || result.review.screenNote ? '#score-note' : '#score-missed')).toBeInViewport()
 })

@@ -33,7 +33,7 @@ function showPoints(review) {
   const list = document.querySelector('#score-points')
   const hasMarks = points.length || raw != null
   document.querySelector('#score-breakdown').hidden = !hasMarks
-  showCopy('#score-note', note)
+  showCopy('#score-note', [note, review.screenNote].filter(Boolean).join(' '))
   if (!hasMarks) return list.replaceChildren()
   const rows = points.map(([label, value, total]) => pointRow(label, value, total))
   const total = rawScore(review)
@@ -45,23 +45,27 @@ function showPoints(review) {
   list.replaceChildren(...rows)
 }
 
-function gallery(name, screens) {
+function gallery(name, screens, grade) {
   const section = document.querySelector('#score-gallery')
   section.hidden = !screens
   showCopy('#screen-context', screens?.context)
   for (const button of section.querySelectorAll('[data-view]')) {
-    const image = button.querySelector('img')
-    if (!screens) {
-      image.removeAttribute('src')
-      image.alt = ''
+    const view = button.dataset.view
+    const caption = screens?.[view]
+    button.closest('figure').hidden = !caption
+    // Discard the previous pixels even if the next request is still loading.
+    const image = new Image()
+    image.alt = caption || ''
+    button.querySelector('img').replaceWith(image)
+    if (!caption) {
       button.removeAttribute('aria-label')
+      button.removeAttribute('aria-description')
       delete button.dataset.zoomTitle
       continue
     }
-    const view = button.dataset.view
-    button.dataset.zoomTitle = name + ' · ' + view
+    button.dataset.zoomTitle = [name, view, grade].join(' · ')
     button.setAttribute('aria-label', 'Enlarge ' + view + ' screenshot of ' + name)
-    image.alt = screens[view]
+    button.setAttribute('aria-description', caption)
     image.src = '/benchmarks/' + screens.base + '-' + view + '.png'
   }
 }
@@ -85,7 +89,8 @@ export function fillReview(task, result) {
   showCopy('#score-worked', review.worked)
   showCopy('#score-missed', review.missed)
   showPoints(review)
-  gallery([task.name, harness, model, effort].join(' · '), review.screens)
+  const grade = score + '/500' + (status === 'final' ? '' : ' · ' + status)
+  gallery([task.name, harness, model, effort].join(' · '), review.screens, grade)
 }
 
 export function scorePreview() {

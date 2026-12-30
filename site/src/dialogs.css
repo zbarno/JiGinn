@@ -74,6 +74,8 @@ dialog h3 { font-size: 20px; margin-bottom: 8px }
 #score-delivery dd:first-of-type { color: var(--cyan) }
 .captures { display: grid; grid-template-columns: 2.4fr 1fr; gap: 12px; margin-top: 12px }
 .captures figure { margin: 0; min-width: 0 }
+.captures:has(figure[hidden]) { grid-template-columns: 1fr }
+.captures figure[hidden] + figure { width: min(42%, 152px) }
 .captures .screenshot { height: clamp(108px, 29vw, 188px); overflow: hidden; border: 1px solid #ae9afd61 }
 .captures img { width: 100%; height: 100%; object-fit: cover; object-position: top }
 .captures figcaption { margin-top: 5px; color: var(--text); font-size: 14px }

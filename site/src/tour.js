@@ -47,7 +47,7 @@ export function initTour() {
   const list = document.querySelector('.tour-steps')
   const capture = document.querySelector('#capture')
   const zoom = document.querySelector('#zoom')
-  const detail = zoom.querySelector('img')
+  const pane = zoom.querySelector('.zoom-scroll')
   const caption = document.querySelector('#step-copy')
   const description = zoom.querySelector('#zoom-description')
   const title = zoom.querySelector('#zoom-title')
@@ -73,9 +73,12 @@ export function initTour() {
   function updateDetail(trigger) {
     const figure = trigger?.closest('figure')
     const image = figure ? trigger.querySelector('img') : capture
+    // A reused image can display the previous product under the new title while loading.
+    const detail = trigger ? new Image() : pane.querySelector('img')
     detail.dataset.view = trigger?.dataset.view || 'terminal'
     detail.src = image.src
     detail.alt = image.alt
+    if (trigger) pane.replaceChildren(detail)
     controls.hidden = Boolean(figure)
     if (figure) {
       title.textContent = trigger.dataset.zoomTitle

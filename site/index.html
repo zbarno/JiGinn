@@ -239,9 +239,10 @@
           <details>
             <summary>Can a Jig ask the model for help while it runs?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Delegation is off by default. Enabling it lets the author Jig and its subprocesses send text and files from the sandbox to your signed-in OpenAI subscription through Rust. Only enable it for material you can share.</p>
-            <p>Set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Tasks can run in parallel and return results in the order requested.</p>
+            <p>Set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Parallel tasks can each receive different files, questions and observations. Results return in the order requested.</p>
             <p>Delegates inherit the primary model and reasoning effort. Use <code>/delegates</code> before a new assignment to change either setting for routine, standard, complex or exceptional work. A Jig can request one of those levels. The provider stays the same.</p>
             <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls.</p>
+            <p>For visual questions, also enable <code>JIGINN_DELEGATE_IMAGES=1</code> before starting. With a compatible model, a Jig can send selected PNGs, keep the app open and test the answer against the same live session. Visible text goes with the image. Only enable this for content you can share.</p>
             <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply.</p>
             <p>The next author Jig can use <code>agents.previous</code> to inspect its parent’s saved answer or proposed edits without spending another model call. Applying changes to your project still requires independent review.</p>
           </details>
@@ -269,8 +270,8 @@
           <details>
             <summary>What should I check before approving a Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Read the target, command and possible effects. Check whether you are allowing local tools, subprocesses and private files for one Jig or the rest of the session. Press <kbd>I</kbd> to inspect the Jig and press it again to return. If the request goes beyond your plan, deny it.</p>
-            <p>If delegation is on, treat anything the Jig or its subprocesses can read as information they could send to Luna. Keep secrets outside the project. Independent checks never get this permission.</p>
-            <p>For browser work, check whether the Jig can use local Chromium for its own experiments. These have no external network access and cannot replace the separately approved browser check.</p>
+            <p>If delegation is on, treat anything the Jig or its subprocesses can read as information they could send to an authorized model. Keep secrets outside the project. Independent checks never get this permission.</p>
+            <p>For browser work, check whether the Jig can use local Chromium for its own experiments. For desktop work, it can operate an app on a private display. Neither gives it access to your desktop, personal browser or the external network. These experiments cannot replace approved checks.</p>
             <figure class="approval-example">
               <button class="screenshot" type="button" data-open="zoom" data-zoom-title="Approval example" aria-label="Open the full-size approval example">
                 <img src="/terminal/replacement.png" width="1440" height="800" loading="lazy" alt="The high-risk approval prompt asks to let Jig 2 run a Python check on the exact bytes of interactive-result.txt.">

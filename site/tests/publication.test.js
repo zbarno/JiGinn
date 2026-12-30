@@ -1,8 +1,10 @@
 import { test } from 'node:test'
-import { existsSync } from 'node:fs'
+import { lstatSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { scoreSummary, elapsed } from '../src/benchmarks.js'
 import { curated, development, profiles, release } from '../src/publication.js'
+import { profileKey } from '../src/results.js'
+import updates from '../src/results.json' with { type: 'json' }
 
 function nonempty(value) {
   assert.equal(typeof value, 'string')
@@ -139,19 +141,72 @@ test('review marks total 500, explain any cap and agree with the table', () => {
   }
 })
 
-test('published captures have both originals and descriptions for their own harness', () => {
-  for (const { name, results } of development) {
-    for (const { review, profile } of results) {
+test('every imported breakdown uses its own raw points and the published group order', () => {
+  for (const row of updates) {
+    const task = development.find(t => t.number === row.number)
+    const { review, score } = task.results.find(result => result.profile === profileKey(row))
+    assert.equal(score, row.score)
+    if (!row.points) continue
+    const baseline = curated.find(t => t.number === row.number).results.find(r => r.profile === 'codex')
+    const names = baseline.review.points.map(([name]) => name)
+    assert.equal(review.raw, row.raw)
+    assert.deepEqual(review.points, row.points.map(([earned, total], i) => [names[i], earned, total]))
+  }
+})
+
+function original(base, view) {
+  const file = 'public/benchmarks/' + base + '-' + view + '.png'
+  assert.ok(lstatSync(file).isFile(), file)
+  const image = readFileSync(file)
+  assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file)
+  return image.readUInt32BE(16)
+}
+
+function capturePolicy(hasInterface, { score, source, review }) {
+  if (review) assert.doesNotMatch(JSON.stringify(review), /file:\/\/|\/(?:mnt|home|Users|tmp|var\/tmp)\/|[a-z]:\\|localhost:\d+|127\.0\.0\.1:/i)
+  const visual = hasInterface && score !== null && source !== 'No product'
+  if (!visual) {
+    assert.ok(!review?.screens && !review?.screenNote)
+    return
+  }
+  if (!review.screens?.desktop || !review.screens.mobile) nonempty(review.screenNote)
+}
+
+test('graded interfaces need verified views or a public explanation, even for a zero score', () => {
+  const check = changes => capturePolicy(true, { score: 0, source: 'Submitted product', review: {}, ...changes })
+  assert.throws(() => check({}))
+  assert.throws(() => check({ review: { screens: { desktop: 'List' } } }))
+  assert.throws(() => check({ review: { screenNote: 'See file:///private' } }))
+  check({ review: { screenNote: 'The interface failed to start.' } })
+  check({ source: 'No product' })
+  check({ score: null })
+  capturePolicy(false, { score: 200, review: {} })
+})
+
+test('verified screenshots belong to the exact app, harness, model and effort shown', () => {
+  const linked = new Set()
+  for (const { name, results, visual } of development) {
+    const baseline = curated.find(task => task.name === name).results.find(r => r.profile === 'codex')
+    for (const row of results) {
+      capturePolicy(visual, row)
+      const { review, profile } = row
       const screens = review?.screens
-      if (profile === 'codex' && review?.points) {
-        assert.equal(Boolean(screens), !['RepoTriage', 'ChangeForge', 'GateCrash'].includes(name))
-      }
       if (!screens) continue
-      assert.ok(screens.base.startsWith(profiles[profile].harness.toLowerCase() + '/'))
+      const historical = review === baseline.review
+      const { harness, model, effort } = profiles[profile]
+      const variant = historical ? name : [name, model.replace(/^GPT-6-/, ''), effort].join('-')
+      assert.equal(screens.base, (harness + '/' + variant).toLowerCase())
+      assert.ok(!linked.has(screens.base), 'Repeated screenshot ' + screens.base)
+      linked.add(screens.base)
+      if (screens.context !== undefined) nonempty(screens.context)
+      const widths = {}
       for (const view of ['desktop', 'mobile']) {
+        if (!Object.hasOwn(screens, view)) continue
         nonempty(screens[view])
-        assert.ok(existsSync('public/benchmarks/' + screens.base + '-' + view + '.png'))
+        widths[view] = original(screens.base, view)
       }
+      assert.ok(widths.desktop || widths.mobile, screens.base)
+      if (widths.desktop && widths.mobile) assert.ok(widths.desktop > widths.mobile, screens.base)
     }
   }
 })

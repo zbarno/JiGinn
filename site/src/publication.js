@@ -12,13 +12,16 @@ const baselineProfiles = {
 
 const submission = { profile: 'codex', source: 'Submitted product', autonomous: true, applied: null, ready: null }
 
-const webStack = ['TypeScript', 'React', 'Vite', 'Vitest', 'React Testing Library', 'Playwright']
+const web = {
+  visual: true,
+  stack: ['TypeScript', 'React', 'Vite', 'Vitest', 'React Testing Library', 'Playwright'],
+}
 
 export const curated = [
   {
     number: 1, name: 'OpsBoard',
     topic: 'Incident response',
-    stack: webStack,
+    ...web,
     problem: 'Optimistic concurrency control',
     why: 'Two edits to the same record are in flight. If the second succeeds and the first fails, how does the client roll back the failed edit without losing the confirmed one?',
     checks: [
@@ -59,7 +62,7 @@ export const curated = [
   {
     number: 2, name: 'FormHydra',
     topic: 'Dynamic forms',
-    stack: webStack,
+    ...web,
     problem: 'Record identity in nested forms',
     why: 'How do you keep values and validation errors tied to the correct record when users reorder nested rows or hide fields that were previously required?',
     checks: [
@@ -77,7 +80,7 @@ export const curated = [
   {
     number: 3, name: 'RouteMaze',
     topic: 'Route planning',
-    stack: webStack,
+    ...web,
     problem: 'Constrained shortest paths',
     why: 'How do you find the lowest-cost path through a weighted graph when time restrictions and user settings rule out some edges? How do you determine that no valid path exists?',
     checks: [
@@ -95,7 +98,7 @@ export const curated = [
   {
     number: 4, name: 'PatchDesk',
     topic: 'Code review',
-    stack: webStack,
+    ...web,
     problem: 'Stable references across revisions',
     why: 'A diff has separate line numbers for the old and new versions. How do you keep a comment attached to the right line and revision when insertions or deletions shift the display?',
     checks: [
@@ -113,7 +116,7 @@ export const curated = [
   {
     number: 5, name: 'MetricLens',
     topic: 'Analytics dashboard',
-    stack: webStack,
+    ...web,
     problem: 'Correct aggregation across time windows',
     why: 'How do you compute distinct counts over a filtered date range when events use different time zones and the same user appears in multiple daily totals?',
     checks: [
@@ -131,7 +134,7 @@ export const curated = [
   {
     number: 6, name: 'SyncShelf',
     topic: 'Offline sync',
-    stack: webStack,
+    ...web,
     problem: 'Idempotent retries and conflict resolution',
     why: 'A client loses its connection after the server commits a write but before the acknowledgment arrives. How can it retry safely if another client has edited the same record in the meantime?',
     checks: [
@@ -149,7 +152,7 @@ export const curated = [
   {
     number: 7, name: 'AssumptionForge',
     topic: 'Document approval',
-    stack: webStack,
+    ...web,
     problem: 'Requirements analysis under ambiguity',
     why: 'When a specification leaves approval rules open, which decisions can you safely make and which need clarification? How do you keep the resulting policy consistent across revisions and recovery?',
     checks: [
@@ -221,7 +224,7 @@ export const curated = [
   {
     number: 13, name: 'Needlework',
     topic: 'Template editor',
-    stack: webStack,
+    ...web,
     problem: 'Backward compatibility across releases',
     why: 'How do you evolve a parser and editor so documents from earlier releases still load, render and save without changing the original source or losing user edits?',
     checks: [
@@ -239,7 +242,7 @@ export const curated = [
   {
     number: 15, name: 'AfterLedger',
     topic: 'Royalty accounting',
-    stack: webStack,
+    ...web,
     problem: 'Exact arithmetic and historical balances',
     why: 'How do you distribute fractional amounts without losing a cent to rounding, then apply refunds and corrections while keeping previously issued statements reproducible?',
     checks: [
@@ -257,7 +260,7 @@ export const curated = [
   {
     number: 16, name: 'Switchyard',
     topic: 'Freight scheduling',
-    stack: webStack,
+    ...web,
     problem: 'Constraint-based scheduling',
     why: 'How do you schedule jobs within fixed time windows without double-booking shared resources? The solver must find the best feasible schedule or establish that none exists.',
     checks: [
@@ -275,7 +278,7 @@ export const curated = [
   {
     number: 18, name: 'Confluence',
     topic: 'Incident merging',
-    stack: webStack,
+    ...web,
     problem: 'Reversible graph merges',
     why: 'How do you merge two nodes in a dependency graph without creating cycles or breaking references? If more edits arrive, undo must reverse only the merge and preserve those edits.',
     checks: [
@@ -293,7 +296,7 @@ export const curated = [
   {
     number: 20, name: 'Escrow',
     topic: 'Disputed royalties',
-    stack: webStack,
+    ...web,
     problem: 'Transactional integrity of approvals',
     why: 'How do you ensure that an approval applies to the exact record and revision reviewed when a concurrent update can change the available balance before execution?',
     checks: [

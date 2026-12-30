@@ -108,6 +108,7 @@ function checkReview(row, expected) {
   assert.match(current.missed, expected.gap)
   assert.match(current.note, expected.note)
   assert.equal(current.points.reduce((sum, [, amount]) => sum + amount, 0), row.raw)
+  assert.deepEqual(current.points.map(([, earned, total]) => [earned, total]), row.points)
   assert.equal(current.raw, row.raw)
   assert.equal(current.cap, row.cap < 500 ? row.cap : undefined)
   const task = curated.find(t => t.number === row.number)
@@ -117,15 +118,90 @@ function checkReview(row, expected) {
   for (const change of [
     { seconds: row.seconds + 1 }, { usd: row.usd === null ? 0 : null },
     { status: row.status === 'final' ? 'provisional' : 'final' },
-    { score: row.score - 1, raw: row.raw - 1 }, { full_credit: row.full_credit + 1 },
+    { score: row.score - 1, cap: row.score - 1 }, { full_credit: row.full_credit + 1 },
     { autonomous: !row.autonomous }, { effort: row.effort === 'high' ? 'medium' : 'high' },
     { model: row.model === 'gpt-6-luna' ? 'gpt-6-sol' : 'gpt-6-luna' },
   ]) {
     const newer = review({ ...row, ...change })
-    assert.equal(newer.points, undefined)
-    assert.equal(newer.raw, change.raw ?? row.raw)
+    assert.deepEqual(newer.points, current.points)
+    assert.equal(newer.raw, row.raw)
     assert.equal(newer.screens, undefined)
     assert.notEqual(newer.worked, current.worked)
     assert.notEqual(newer.note, current.note)
   }
 }
+
+test('a new point distribution or grade replaces the findings even when the profile is unchanged', () => {
+  const row = updates.find(r => r.raw > r.cap)
+  const task = curated.find(t => t.number === row.number)
+  const ref = task.results.find(r => r.profile === 'codex').review.points
+  for (const delta of [0, -1, 1]) {
+    const points = structuredClone(row.points)
+    points[0][0] -= 1
+    points[1][0] += 1 + delta
+    const raw = row.raw + delta
+    const input = { ...row, raw, score: Math.min(raw, row.cap), points }
+    const rows = mergeResults([row], [input])
+    const { development } = applyResults(curated, profiles, rows)
+    const results = development.find(t => t.number === row.number).results
+    const { review } = results.find(r => r.profile === profileKey(row))
+    assert.match(review.worked, /before caps/)
+    assert.doesNotMatch(review.missed, /The cap reduced/)
+    assert.equal(review.raw, raw)
+    assert.deepEqual(review.points, points.map(([earned, total], i) => [ref[i][0], earned, total]))
+    assert.equal(review.screens, undefined)
+  }
+})
+
+test('unchanged historical measurements retain their review only with matching groups', () => {
+  const task = curated[0]
+  const baseline = task.results.find(r => r.profile === 'codex')
+  const { score, status, seconds, usd, autonomous, applied, ready } = baseline
+  const points = baseline.review.points.map(([, earned, total]) => [earned, total])
+  const row = { number: task.number, harness: 'Codex', model: 'gpt-6-luna', effort: 'medium',
+    configuration: 'matched', source: 'submitted', status, score, seconds, usd, applied, ready,
+    autonomous, raw: score, cap: 500, categories: points.length, full_credit: 0 }
+  assert.deepEqual(mergeResults([], [row]), [])
+  assert.deepEqual(mergeResults([], [{ ...row, points }]), [])
+  const changed = structuredClone(points)
+  changed[0][0] -= 1
+  changed[1][0] += 1
+  const rows = mergeResults([], [{ ...row, points: changed }])
+  assert.equal(rows.length, 1)
+  const { development } = applyResults(curated, profiles, rows)
+  const { review } = development[0].results.find(r => r.profile === 'codex')
+  assert.equal(review.screens, undefined)
+  assert.notEqual(review.worked, baseline.review.worked)
+  assert.deepEqual(review.points.map(([, earned, total]) => [earned, total]), changed)
+  assert.deepEqual(mergeResults(rows, [{ ...row, points }]), [])
+})
+
+test('older input without groups still gets a numeric summary without stale details', () => {
+  const { points, ...row } = updates[0]
+  const rows = mergeResults(updates, [row])
+  const { development } = applyResults(curated, profiles, rows)
+  const task = development.find(t => t.number === row.number)
+  const { review } = task.results.find(r => r.profile === profileKey(row))
+  assert.equal(review.points, undefined)
+  assert.equal(review.raw, row.raw)
+  assert.match(review.worked, /before caps/)
+})
+
+test('only complete ordered pairs of public numeric marks can enter the publication', () => {
+  const row = updates[0]
+  const [[earned, total], ...rest] = row.points
+  const extra = Object.assign([earned, total], { explanation: 'private' })
+  const invalid = [
+    null, undefined, false, {}, [], row.points.slice(1), [...row.points, [0, 1]], row.points.toReversed(),
+    ...[null, earned, {}, [], [earned], [earned, total, 'private'], extra,
+      [earned + 1, total], [earned, total + 1], [total + 1, total], [0, 0],
+    ].map(pair => [pair, ...rest]),
+  ]
+  for (const value of [-1, 1.5, Infinity, NaN, Number.MAX_SAFE_INTEGER + 1, '1', true, null, [], {}]) {
+    invalid.push([[value, total], ...rest], [[earned, value], ...rest])
+  }
+  for (const points of invalid) assert.throws(() => mergeResults([], [{ ...row, points }]), /group/)
+  const none = { ...row, source: 'none', raw: null, cap: null, categories: 0, full_credit: 0, score: 0 }
+  assert.throws(() => mergeResults([], [none]), /no-product/)
+  assert.throws(() => mergeResults([], [{ ...row, private: 1 }]), /measurement fields/)
+})

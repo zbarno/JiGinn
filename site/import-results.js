@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { curated } from './src/publication.js'
+import { codexReviews } from './src/codex-reviews.js'
 import { matchesCurated, profileKey } from './src/results.js'
 import existing from './src/results.json' with { type: 'json' }
 
@@ -17,8 +18,27 @@ function requireField(ok, message) {
   if (!ok) throw new Error(message)
 }
 
+function arrayOfSize(value, size) {
+  return Array.isArray(value) && value.length === size && Object.keys(value).length === size
+}
+
+function checkedPoints(task, row) {
+  const groups = codexReviews[task.name].points
+  requireField(arrayOfSize(row.points, groups.length), 'Expected one pair per published score group')
+  const pairs = groups.map(([, , total], i) => {
+    const pair = row.points[i]
+    requireField(arrayOfSize(pair, 2) && points(pair[0]) && points(pair[1]) &&
+      pair[1] === total && total > 0 && pair[0] <= total, 'Invalid score group or maximum')
+    return [pair[0], total]
+  })
+  requireField(pairs.reduce((sum, [earned]) => sum + earned, 0) === row.raw &&
+    pairs.reduce((sum, [, total]) => sum + total, 0) === 500, 'Score groups must total the raw points out of 500')
+  return pairs
+}
+
 function validate(row) {
-  requireField(row && Object.keys(row).length === fields.length && fields.every(k => Object.hasOwn(row, k)),
+  requireField(row && fields.every(k => Object.hasOwn(row, k)) &&
+    Object.keys(row).every(k => fields.includes(k) || k === 'points'),
     'Expected only the public measurement fields')
   requireField(['Codex', 'JiGinn'].includes(row.harness) && row.configuration === 'matched',
     'Import only matched profiles for the published comparison')
@@ -31,8 +51,9 @@ function validate(row) {
   requireField([row.autonomous, row.applied, row.ready].every(v => v === null || typeof v === 'boolean'),
     'Invalid completion or readiness')
   if (row.source === 'none') {
-    requireField(row.score === 0 && row.raw === null && row.cap === null && row.categories === 0 &&
-      row.full_credit === 0 && row.status === 'final' && !row.applied && !row.ready, 'Invalid no-product result')
+    requireField(!Object.hasOwn(row, 'points') && row.score === 0 && row.raw === null && row.cap === null &&
+      row.categories === 0 && row.full_credit === 0 && row.status === 'final' && !row.applied && !row.ready,
+      'Invalid no-product result')
     return
   }
   requireField(['submitted', 'historical_staging', 'isolated', 'applied'].includes(row.source)
@@ -53,7 +74,9 @@ function checkedRows(input) {
     requireField(task, 'Unknown or restricted specification')
     const key = row.number + ':' + profileKey(row)
     requireField(!rows.has(key), 'Duplicate specification and profile')
-    rows.set(key, Object.fromEntries(fields.map(field => [field, row[field]])))
+    const publicRow = Object.fromEntries(fields.map(field => [field, row[field]]))
+    if (Object.hasOwn(row, 'points')) publicRow.points = checkedPoints(task, row)
+    rows.set(key, publicRow)
   }
   return rows
 }
@@ -62,7 +85,8 @@ export function mergeResults(before, input) {
   const merged = checkedRows(before)
   for (const [key, row] of checkedRows(input)) {
     const task = curated.find(item => item.number === row.number)
-    if (!matchesCurated(task, row)) merged.set(key, row)
+    if (matchesCurated(task, row)) merged.delete(key)
+    else merged.set(key, row)
   }
   return [...merged.values()].sort((a, b) => a.number - b.number || profileKey(a).localeCompare(profileKey(b)))
 }
