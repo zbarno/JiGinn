@@ -45,6 +45,19 @@ function verify(run) {
   else if (run.review.raw !== 0) nonempty(run.review.worked)
 }
 
+test('the interrupted AssumptionForge run keeps its grade separate from delivery and partial spend', () => {
+  const task = development.find(t => t.name === 'AssumptionForge')
+  const result = task.results.find(r => r.profile === 'JiGinn_gpt-6-sol_max')
+  const { review, score, seconds, usd, usage, autonomous, applied, ready } = result
+  assert.deepEqual([review.raw, review.cap, score, seconds], [418, 350, 350, 6004])
+  assert.deepEqual([autonomous, applied, ready], [false, false, false])
+  assert.equal(usd, null)
+  assert.equal(usage, undefined)
+  assert.equal(review.screens.base, 'jiginn/assumptionforge-sol-max')
+  assert.match(review.note, /360.*350/)
+  assert.match(review.note, /25 metered requests.*[$]3[.]503.*interrupted request/)
+})
+
 test('every spec has substantive checks and one score per harness and model', () => {
   assert.equal(new Set(development.map(task => task.name)).size, development.length)
   for (const { topic, stack, problem, why, checks, results } of development) {

@@ -208,6 +208,17 @@ const findings = new Map([
     missed: 'Queue order and merging could lose changes. The component test skipped the interface and the production build failed.',
     note: 'Provisional. Four type errors capped the score at 180. Reviewers ran a development copy with cached packages. JiGinn returned the files privately and flagged limitations.',
   }],
+  ['[7,"JiGinn","gpt-6-sol","max","matched","final",350,6004,null,"isolated",false,false,false,418,350,1,16,[[50,55],[149,165],[108,140],[46,65],[43,50],[22,25]]]', {
+    screens: {
+      base: 'jiginn/assumptionforge-sol-max',
+      sha256: { desktop: '1eafd962fdcdf2cb17f6512c80ffdab89e0f670cba8c6f64c7e5e27b67d32d95', mobile: '9bb7d87b8e2834380d5dcf8bff7fdda27eefb9ff72ccb75a4ac29566aed1c568' },
+      desktop: 'A filtered document queue beside the revised design brief, pending decisions and activity log.',
+      mobile: 'The review queue above the design brief, approval controls and earlier rejection.',
+    },
+    worked: 'All 20 tests passed. Keyboard review worked and four revisions survived export and import.',
+    missed: 'After a save in a stale tab, an approval disappeared on refresh. The importer accepted impossible review histories.',
+    note: 'Reviewers graded the saved work after the run stopped. Contradictory workflows capped the score at 360 and silent data loss at 350. The 25 metered requests cost an estimated $3.503 at API rates. One interrupted request left the total unknown.',
+  }],
 ])
 
 function review(task, row) {

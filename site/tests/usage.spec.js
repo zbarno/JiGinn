@@ -16,7 +16,16 @@ test('the token view preserves every score and its own full-run counts', async (
   const rows = development.flatMap(t => t.results)
   for (const [i, r] of rows.entries()) {
     const row = page.locator('.runs tbody tr').nth(i)
-    if (r.score === null || !r.usage) continue
+    if (r.score === null) continue
+    if (!r.usage) {
+      await expect(row.locator('.input, .cached, .output')).toHaveText(['—', '—', '—'])
+      await row.locator('.score').press('Enter')
+      await expect(usage).toContainText('Unavailable')
+      await expect(usage.locator('.cache-bar')).toBeHidden()
+      await expect(usage.locator('.delegate-usage')).toBeHidden()
+      await page.keyboard.press('Escape')
+      continue
+    }
     const { input, cached, output, reasoning, delegates } = r.usage
     const exact = n => n.toLocaleString('en-US')
     await expect(row.locator('.input')).toHaveAttribute('title', exact(input) + ' tokens')
