@@ -83,7 +83,8 @@ test('the development baseline preserves the reviewed grades and scope', () => {
     profile: 'jiginn', status: 'final', score: 339, seconds: 8451, usd: 0.40434104,
     source: 'Historical staging', autonomous: false, applied: false, ready: false,
   })
-  assert.equal(review.screens, undefined)
+  assert.equal(review.screens.base, 'jiginn/opsboard-luna-medium')
+  assert.match(review.screens.context, /staging/)
 })
 
 test('an unsuccessful run with no product counts as zero and grading failures stay unscored', () => {

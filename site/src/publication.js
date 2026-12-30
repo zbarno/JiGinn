@@ -31,6 +31,12 @@ export const curated = [
         profile: 'jiginn', status: 'final', score: 339, seconds: 8451, usd: 0.40434104,
         source: 'Historical staging', autonomous: false, applied: false, ready: false,
         review: {
+          screens: {
+            base: 'jiginn/opsboard-luna-medium',
+            desktop: 'A dark incident board with the payment authorization failure and its timeline open.',
+            mobile: 'A blocked notification incident and an unresolved dependency warning below the list.',
+            context: 'These screenshots show the saved version assessed in staging.',
+          },
           worked: '36 tests passed. Edits appeared immediately, the latest title survived out-of-order replies, and risk scoring and file round trips worked.',
           missed: 'A failed deletion could lose data. Retries and partial failures could break dependency rules. An invalid filter could leave the board blank.',
           points: [

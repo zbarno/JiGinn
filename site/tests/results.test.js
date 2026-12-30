@@ -110,7 +110,10 @@ function checkReview(row, expected) {
   assert.equal(current.points.reduce((sum, [, amount]) => sum + amount, 0), row.raw)
   assert.equal(current.raw, row.raw)
   assert.equal(current.cap, row.cap < 500 ? row.cap : undefined)
-  assert.equal(current.screens, undefined)
+  const task = curated.find(t => t.number === row.number)
+  const variant = [task.name, row.model.replace('gpt-6-', ''), row.effort].join('-').toLowerCase()
+  assert.equal(current.screens.base, row.harness.toLowerCase() + '/' + variant)
+  if (variant === 'patchdesk-luna-max') assert.match(current.screens.context, /build failed/)
   for (const change of [
     { seconds: row.seconds + 1 }, { usd: row.usd === null ? 0 : null },
     { status: row.status === 'final' ? 'provisional' : 'final' },
@@ -121,6 +124,7 @@ function checkReview(row, expected) {
     const newer = review({ ...row, ...change })
     assert.equal(newer.points, undefined)
     assert.equal(newer.raw, change.raw ?? row.raw)
+    assert.equal(newer.screens, undefined)
     assert.notEqual(newer.worked, current.worked)
     assert.notEqual(newer.note, current.note)
   }
