@@ -13,7 +13,27 @@ export function profileKey({ harness, model, effort }) {
   return [harness, model, effort].join('_')
 }
 
+// The full public row in the importer's canonical field order is the lookup
+// key. A new measurement automatically falls back to its own numeric review.
+const findings = new Map([
+  ['[1,"Codex","gpt-6-luna","max","matched","final",361,1730,0.10872607,"submitted",true,null,null,361,500,2,21]', {
+    worked: 'The build and submitted tests passed. Risk scoring and sorting worked, and the board showed conflicts.',
+    missed: 'Partial failures and reloads could lose data. Retrying one change could affect another. Keyboard focus was hard to follow.',
+    points: [
+      ['Incident data and risk', 85, 105],
+      ['Saving and recovery', 106, 155],
+      ['Filtering, history and files', 79, 100],
+      ['Interface and accessibility', 31, 50],
+      ['Automated tests', 32, 45],
+      ['Setup and code quality', 28, 45],
+    ],
+    note: 'The independent review found this version suitable for a demo. Data recovery problems ruled out production use.',
+  }],
+])
+
 function review(row) {
+  const verified = findings.get(JSON.stringify(Object.values(row)))
+  if (verified) return verified
   if (row.source === 'none') return { missed: 'The run ended without an implementation to assess.' }
   const { raw, cap, categories, full_credit: full } = row
   const credit = full + ' of ' + categories + (categories === 1 ? ' category' : ' categories') + ' earned full credit.'

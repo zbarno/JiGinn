@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mergeResults } from '../import-results.js'
 import { curated, development, profiles } from '../src/publication.js'
-import { applyResults } from '../src/results.js'
+import { applyResults, profileKey } from '../src/results.js'
 import updates from '../src/results.json' with { type: 'json' }
 
 test('the committed public measurements are canonical and leave the restricted row untouched', () => {
@@ -46,4 +46,28 @@ test('Codex Luna Max and Sol Medium stay distinct from Luna Medium and each othe
     { harness: 'Codex', model: 'GPT-6-Luna', effort: 'Max' },
     { harness: 'Codex', model: 'GPT-6-Sol', effort: 'Medium' },
   ])
+})
+
+test('the reviewed Luna Max breakdown belongs only to its exact public measurements', () => {
+  const row = updates.find(r => r.number === 1 && r.harness === 'Codex' && r.model === 'gpt-6-luna' && r.effort === 'max')
+  function review(data) {
+    const results = applyResults(curated, profiles, [data]).development[0].results
+    return results.find(r => r.profile === profileKey(data)).review
+  }
+  const current = review(row)
+  assert.match(current.worked, /Risk scoring and sorting/)
+  assert.match(current.missed, /reloads could lose data/)
+  assert.match(current.note, /demo.*production/)
+  assert.equal(current.points.reduce((sum, [, amount]) => sum + amount, 0), row.raw)
+  assert.equal(current.screens, undefined)
+  for (const change of [
+    { seconds: row.seconds + 1 }, { usd: row.usd + 0.000001 }, { status: 'provisional' },
+    { score: row.score - 1, raw: row.raw - 1 }, { full_credit: row.full_credit + 1 },
+    { autonomous: false }, { effort: 'medium' }, { model: 'gpt-6-sol', effort: 'medium' },
+  ]) {
+    const newer = review({ ...row, ...change })
+    assert.equal(newer.points, undefined)
+    assert.notEqual(newer.worked, current.worked)
+    assert.notEqual(newer.note, current.note)
+  }
 })

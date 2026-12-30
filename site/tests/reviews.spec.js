@@ -227,7 +227,7 @@ test('a staging assessment or a new profile keeps its own status when switching 
   const first = scored.findIndex(({ result }) => result.review.screens && result.source === 'Submitted product')
   test.skip(first < 0, 'No current submission has screenshots')
   await page.locator('.score').nth(first).click()
-  await expect(dialog.locator('#score-delivery dd')).toHaveText(['Submitted product', 'Yes', 'Not recorded', 'Not assessed'])
+  await expect(dialog.locator('#score-delivery dd')).toHaveText(['Submitted product', 'Yes', 'Not recorded', 'No internal assessment'])
   await expect(dialog.locator('#score-gallery')).toBeVisible()
   await page.keyboard.press('Escape')
   const second = scored.findIndex(({ result }) => !result.review.screens)
@@ -235,7 +235,7 @@ test('a staging assessment or a new profile keeps its own status when switching 
   const result = scored[second].result
   const flag = value => value === null ? 'Not recorded' : value ? 'Yes' : 'No'
   await expect(dialog.locator('#score-delivery dd')).toHaveText([result.source, flag(result.autonomous),
-    flag(result.applied), result.ready === null ? 'Not assessed' : result.ready ? 'Confirmed' : 'Not established'])
+    flag(result.applied), result.ready === null ? 'No internal assessment' : result.ready ? 'Confirmed' : 'Not established'])
   await expect(dialog.locator('#score-gallery')).toBeHidden()
   await expect(dialog.locator('#score-gallery img[src]')).toHaveCount(0)
   const body = dialog.getByRole('region')

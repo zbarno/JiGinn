@@ -1,1 +1,3 @@
-[]
+[
+  {"number":1,"harness":"Codex","model":"gpt-6-luna","effort":"max","configuration":"matched","status":"final","score":361,"seconds":1730,"usd":0.10872607,"source":"submitted","autonomous":true,"applied":null,"ready":null,"raw":361,"cap":500,"full_credit":2,"categories":21}
+]
