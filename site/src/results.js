@@ -3,7 +3,7 @@
 const sources = {
   historical_staging: 'Historical staging',
   submitted: 'Submitted product',
-  isolated: 'Private return',
+  isolated: 'Isolated work',
   applied: 'Applied product',
   none: 'No product',
 }
@@ -120,6 +120,45 @@ const findings = new Map([
     ],
     note: 'The permissions and map display issues ruled out unattended use.',
   }],
+  ['[4,"JiGinn","gpt-6-luna","medium","matched","provisional",346,3272,0.19601749,"isolated",false,false,false,346,500,1,20]', {
+    worked: 'The local build and tests passed. Replies worked, comments without a matching line stayed visible and the preview handled raw HTML safely.',
+    missed: 'Renaming files could detach comments from their lines. Some saved sessions failed to reload, and filters did not work together.',
+    points: [
+      ['Line changes and anchoring', 135, 190],
+      ['Discussions and Markdown', 70, 90],
+      ['Filtering, ordering and files', 40, 65],
+      ['Interface and accessibility', 32, 50],
+      ['Automated tests', 34, 50],
+      ['Setup, code and documentation', 35, 55],
+    ],
+    note: 'The run stalled before handoff. The review covered partial work recovered in isolation. One tie case was assessed by inspection, so the score is provisional. Reload failures ruled out production use.',
+  }],
+  ['[4,"Codex","gpt-6-luna","max","matched","provisional",180,1935,0.11225811,"submitted",true,null,null,403,180,2,20]', {
+    worked: 'In isolated checks, routine sessions worked and comments stayed attached to the right lines.',
+    missed: 'A syntax error in a test stopped the release build. Imports could accept inconsistent session data.',
+    points: [
+      ['Line changes and anchoring', 173, 190],
+      ['Discussions and Markdown', 75, 90],
+      ['Filtering, ordering and files', 50, 65],
+      ['Interface and accessibility', 36, 50],
+      ['Automated tests', 30, 50],
+      ['Setup, code and documentation', 39, 55],
+    ],
+    note: 'The independent review reproduced the build failure, which triggered the cap and blocked production use. A dependency unavailable offline limited browser testing, so the grade is provisional.',
+  }],
+  ['[4,"Codex","gpt-6-sol","medium","matched","final",415,570,0.646499,"submitted",true,null,null,415,500,3,20]', {
+    worked: 'Comments tracked moves and renames well. Unattached comments stayed visible, and keyboard navigation worked smoothly.',
+    missed: 'Reopening a discussion could prevent the board from reloading. A malformed import could leave the board blank.',
+    points: [
+      ['Line changes and anchoring', 171, 190],
+      ['Discussions and Markdown', 77, 90],
+      ['Filtering, ordering and files', 46, 65],
+      ['Interface and accessibility', 40, 50],
+      ['Automated tests', 42, 50],
+      ['Setup, code and documentation', 39, 55],
+    ],
+    note: 'The reload and import failures ruled out production use.',
+  }],
 ])
 
 function review(row) {
@@ -137,7 +176,7 @@ function review(row) {
   const notes = {
     historical_staging: 'The assessment covers a saved version from a run that stopped before delivery.',
     submitted: 'The assessment covers the submitted product.',
-    isolated: 'The harness returned this work privately and left the project unchanged.',
+    isolated: 'The assessment covers work in isolation. The project stayed unchanged.',
     applied: 'The assessment covers the version applied to the workspace.',
   }
   const note = notes[row.source] + (row.status === 'provisional'
@@ -147,7 +186,8 @@ function review(row) {
 
 function result(row) {
   const { status, score, seconds, usd, autonomous, applied, ready } = row
-  return { profile: profileKey(row), status, score, seconds, usd, source: sources[row.source],
+  const source = row.source === 'isolated' && autonomous ? 'Private return' : sources[row.source]
+  return { profile: profileKey(row), status, score, seconds, usd, source,
     autonomous, applied, ready, review: review(row) }
 }
 

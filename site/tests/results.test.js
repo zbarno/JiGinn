@@ -62,6 +62,20 @@ test('Codex Luna Max and Sol Medium stay distinct from Luna Medium and each othe
   ])
 })
 
+test('isolated work is a private return only when the harness completed the handoff', () => {
+  const original = updates.find(row => row.source === 'isolated')
+  for (const autonomous of [false, null, true]) {
+    const row = { ...original, autonomous, seconds: original.seconds + 1 }
+    const { development } = applyResults(curated, profiles, [row])
+    const task = development.find(t => t.number === row.number)
+    const result = task.results.find(r => r.profile === profileKey(row))
+    assert.equal(result.source, autonomous ? 'Private return' : 'Isolated work')
+    assert.equal(result.autonomous, autonomous)
+    assert.equal(result.applied, false)
+    assert.doesNotMatch(result.review.note, /returned/)
+  }
+})
+
 const reviewed = [
   [1, 'Codex', 'gpt-6-luna', 'max', /Risk scoring and sorting/, /reloads could lose data/, /demo.*production/],
   [1, 'Codex', 'gpt-6-sol', 'medium', /latest title survived/, /lose saved work/, /unattended use/],
@@ -71,6 +85,9 @@ const reviewed = [
   [3, 'JiGinn', 'gpt-6-luna', 'medium', /ordinary routes/, /tied route/, /left the project unchanged/],
   [3, 'Codex', 'gpt-6-luna', 'max', /exports were consistent/, /later legs/, /supervised local use/],
   [3, 'Codex', 'gpt-6-sol', 'medium', /before scoring routes/, /access permissions/, /unattended use/],
+  [4, 'JiGinn', 'gpt-6-luna', 'medium', /raw HTML/, /detach comments/, /stalled before handoff.*inspection/],
+  [4, 'Codex', 'gpt-6-luna', 'max', /right lines/, /syntax error/, /reproduced.*offline/],
+  [4, 'Codex', 'gpt-6-sol', 'medium', /moves and renames/, /reloading/, /production use/],
 ]
 
 for (const [number, harness, model, effort, strength, gap, note] of reviewed) {
