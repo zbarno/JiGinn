@@ -22,15 +22,16 @@ function pointRow(label, value, total) {
   return row
 }
 
-function showPoints({ points, cap, note }) {
+function showPoints({ points = [], raw, cap, note }) {
   const list = document.querySelector('#score-points')
-  document.querySelector('#score-breakdown').hidden = !points
+  const hasMarks = points.length || raw != null
+  document.querySelector('#score-breakdown').hidden = !hasMarks
   showCopy('#score-note', note)
-  if (!points) return list.replaceChildren()
+  if (!hasMarks) return list.replaceChildren()
   const rows = points.map(([label, value, total]) => pointRow(label, value, total))
-  const raw = points.reduce((sum, [, value]) => sum + (value ?? 0), 0)
+  const total = raw ?? points.reduce((sum, [, value]) => sum + (value ?? 0), 0)
   const partial = points.some(([, value]) => value === null)
-  const summary = pointRow(partial ? 'Observed points' : 'Raw score', raw, 500)
+  const summary = pointRow(partial ? 'Observed points' : 'Raw score', total, 500)
   summary.className = 'subtotal'
   rows.push(summary)
   if (cap != null) rows.push(pointRow('Score cap', cap, 500))
@@ -72,10 +73,11 @@ export function fillReview(task, result) {
   showCopy('#score-applied', yesNo(result.applied))
   showCopy('#score-readiness', result.ready === null ? 'Not assessed' : result.ready ? 'Confirmed' : 'Not established')
   document.querySelector('#worked-title').hidden = !review.worked
+  document.querySelector('#missed-title').hidden = !review.missed
   showCopy('#score-worked', review.worked)
   showCopy('#score-missed', review.missed)
   showPoints(review)
-  gallery(task.name + ' · ' + harness, review.screens)
+  gallery([task.name, harness, model, effort].join(' · '), review.screens)
 }
 
 export function scorePreview() {

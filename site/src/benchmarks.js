@@ -54,8 +54,9 @@ function scoreCell(result, name, id, task) {
   heading.append(element('span', name), element('b', result.score + ' / 500'))
   tip.append(heading)
   if (worked) tip.append(element('strong', 'What worked'), element('p', worked))
-  tip.append(element('strong', 'What fell short'), element('p', missed),
-    element('small', result.source + (screens ? ' · Select for review and screenshots' : ' · Select for full review')))
+  if (missed) tip.append(element('strong', 'What fell short'), element('p', missed))
+  const qualification = result.status === 'final' ? result.source : result.source + ' · ' + result.status
+  tip.append(element('small', qualification + (screens ? ' · Select for review and screenshots' : ' · Select for full review')))
   score.setAttribute('aria-describedby', tip.id)
   cell.append(score, tip)
   return cell
@@ -113,8 +114,10 @@ function specButton(task) {
 
 export function initBenchmarks() {
   const models = new Set(development.flatMap(task => task.results.map(r => configuration(profiles[r.profile]))))
+  document.querySelector('#bench-match').textContent = models.size === 1 ? 'Same model.' : 'Same task.'
   document.querySelector('#study-model').textContent = models.size === 1
-    ? [...models][0] + ' reasoning effort · Scores out of 500' : 'Scores out of 500'
+    ? [...models][0] + ' reasoning effort · Scores out of 500'
+    : 'Compare rows with the same model and reasoning effort · Scores out of 500'
   document.querySelector('#study-scope').textContent = scoreSummary()
   const table = document.querySelector('.runs')
   table.append(...development.map((task, i) => specGroup(task, i, models.size > 1)))

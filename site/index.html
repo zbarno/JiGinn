@@ -161,7 +161,7 @@
       <div class="wrap">
         <div class="center">
           <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
-          <h2 id="bench-title">Same model. <span class="gradient">Different harness.</span></h2>
+          <h2 id="bench-title"><span id="bench-match">Same model.</span> <span class="gradient">Different harness.</span></h2>
           <p class="intro" id="study-model">GPT-6-Luna · Medium reasoning effort · Scores out of 500</p>
         </div>
         <div class="comparison">
@@ -238,8 +238,9 @@
           </details>
           <details>
             <summary>Can a Jig ask the model for help while it runs?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Delegation is off by default. Enabling it lets the author Jig and its subprocesses send text and files from the sandbox to GPT-6-Luna through Rust.</p>
-            <p>With Luna on a Codex subscription, set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Tasks can run in parallel and return results in the order requested.</p>
+            <p>Delegation is off by default. Enabling it lets the author Jig and its subprocesses send text and files from the sandbox to your signed-in OpenAI subscription through Rust. Only enable it for material you can share.</p>
+            <p>Set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Tasks can run in parallel and return results in the order requested.</p>
+            <p>Delegates inherit the primary model and reasoning effort. Use <code>/delegates</code> before a new assignment to change either setting for routine, standard, complex or exceptional work. A Jig can request one of those levels. The provider stays the same.</p>
             <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls.</p>
             <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply. Applying changes to your project still requires independent review.</p>
           </details>
@@ -320,7 +321,7 @@
           </details>
           <details>
             <summary>How can I watch a run?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python or Analytics to track usage. Open Agents to see delegated tasks, their status, remaining calls and any unverified notes from the Jig.</p>
+            <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python or Analytics to track usage. Open Agents to see delegated tasks, the requested level, the model and effort used, and remaining calls. Answer previews and decision notes are unverified and may contain project text.</p>
             <p>Press <kbd>Esc</kbd> to leave the viewer. Work continues in the original session, where you control approvals.</p>
           </details>
           <details>
@@ -473,7 +474,7 @@
     </div>
   </dialog>
 
-  <dialog id="score-detail" class="benchmark-dialog" aria-labelledby="score-title">
+  <dialog id="score-detail" class="benchmark-dialog" aria-labelledby="score-title score-profile">
     <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     <header>
       <span class="eyebrow" id="score-profile"></span>
@@ -488,7 +489,7 @@
       </dl>
       <h3 id="worked-title">What worked</h3>
       <p id="score-worked"></p>
-      <h3>What fell short</h3>
+      <h3 id="missed-title">What fell short</h3>
       <p id="score-missed"></p>
       <section id="score-gallery">
         <h3>Review screenshots</h3>

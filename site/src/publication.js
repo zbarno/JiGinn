@@ -1,9 +1,11 @@
 import { codexReviews } from './codex-reviews.js'
+import { applyResults } from './results.js'
+import updates from './results.json' with { type: 'json' }
 
 export const release = null
 
 // Publish only the latest qualifying result for each matched configuration.
-export const profiles = {
+const baselineProfiles = {
   jiginn: { harness: 'JiGinn', model: 'GPT-6-Luna', effort: 'Medium' },
   codex: { harness: 'Codex', model: 'GPT-6-Luna', effort: 'Medium' },
 }
@@ -12,9 +14,9 @@ const submission = { profile: 'codex', source: 'Submitted product', autonomous: 
 
 const webStack = ['TypeScript', 'React', 'Vite', 'Vitest', 'React Testing Library', 'Playwright']
 
-export const development = [
+export const curated = [
   {
-    name: 'OpsBoard',
+    number: 1, name: 'OpsBoard',
     topic: 'Incident response',
     stack: webStack,
     problem: 'Optimistic concurrency control',
@@ -49,7 +51,7 @@ export const development = [
     ],
   },
   {
-    name: 'FormHydra',
+    number: 2, name: 'FormHydra',
     topic: 'Dynamic forms',
     stack: webStack,
     problem: 'Record identity in nested forms',
@@ -67,7 +69,7 @@ export const development = [
     ],
   },
   {
-    name: 'RouteMaze',
+    number: 3, name: 'RouteMaze',
     topic: 'Route planning',
     stack: webStack,
     problem: 'Constrained shortest paths',
@@ -85,7 +87,7 @@ export const development = [
     ],
   },
   {
-    name: 'PatchDesk',
+    number: 4, name: 'PatchDesk',
     topic: 'Code review',
     stack: webStack,
     problem: 'Stable references across revisions',
@@ -103,7 +105,7 @@ export const development = [
     ],
   },
   {
-    name: 'MetricLens',
+    number: 5, name: 'MetricLens',
     topic: 'Analytics dashboard',
     stack: webStack,
     problem: 'Correct aggregation across time windows',
@@ -121,7 +123,7 @@ export const development = [
     ],
   },
   {
-    name: 'SyncShelf',
+    number: 6, name: 'SyncShelf',
     topic: 'Offline sync',
     stack: webStack,
     problem: 'Idempotent retries and conflict resolution',
@@ -139,7 +141,7 @@ export const development = [
     ],
   },
   {
-    name: 'AssumptionForge',
+    number: 7, name: 'AssumptionForge',
     topic: 'Document approval',
     stack: webStack,
     problem: 'Requirements analysis under ambiguity',
@@ -157,7 +159,7 @@ export const development = [
     ],
   },
   {
-    name: 'RepoTriage',
+    number: 8, name: 'RepoTriage',
     topic: 'Bug diagnosis',
     stack: ['Python', 'unittest', 'JSON', 'Markdown'],
     problem: 'Root cause analysis',
@@ -175,7 +177,7 @@ export const development = [
     ],
   },
   {
-    name: 'ChangeForge',
+    number: 10, name: 'ChangeForge',
     topic: 'Incident history',
     stack: ['Python', 'unittest', 'JSON snapshots', 'SQL migrations'],
     problem: 'Atomic updates and crash recovery',
@@ -211,7 +213,7 @@ export const development = [
     ],
   },
   {
-    name: 'Needlework',
+    number: 13, name: 'Needlework',
     topic: 'Template editor',
     stack: webStack,
     problem: 'Backward compatibility across releases',
@@ -229,7 +231,7 @@ export const development = [
     ],
   },
   {
-    name: 'AfterLedger',
+    number: 15, name: 'AfterLedger',
     topic: 'Royalty accounting',
     stack: webStack,
     problem: 'Exact arithmetic and historical balances',
@@ -247,7 +249,7 @@ export const development = [
     ],
   },
   {
-    name: 'Switchyard',
+    number: 16, name: 'Switchyard',
     topic: 'Freight scheduling',
     stack: webStack,
     problem: 'Constraint-based scheduling',
@@ -265,7 +267,7 @@ export const development = [
     ],
   },
   {
-    name: 'Confluence',
+    number: 18, name: 'Confluence',
     topic: 'Incident merging',
     stack: webStack,
     problem: 'Reversible graph merges',
@@ -283,7 +285,7 @@ export const development = [
     ],
   },
   {
-    name: 'Escrow',
+    number: 20, name: 'Escrow',
     topic: 'Disputed royalties',
     stack: webStack,
     problem: 'Transactional integrity of approvals',
@@ -301,3 +303,5 @@ export const development = [
     ],
   },
 ]
+
+export const { development, profiles } = applyResults(curated, baselineProfiles, updates)

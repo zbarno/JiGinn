@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import { existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { scoreSummary, elapsed } from '../src/benchmarks.js'
-import { development, profiles, release } from '../src/publication.js'
+import { curated, development, profiles, release } from '../src/publication.js'
 
 function nonempty(value) {
   assert.equal(typeof value, 'string')
@@ -37,9 +37,9 @@ function verify(run) {
     return
   }
   assert.ok(Number.isInteger(run.score) && run.score >= 0 && run.score <= 500)
-  nonempty(run.review.missed)
+  if (run.score !== 500) nonempty(run.review.missed)
   if (run.source === 'No product') assert.equal(run.score, 0)
-  else nonempty(run.review.worked)
+  else if (run.review.raw !== 0) nonempty(run.review.worked)
 }
 
 test('every spec has substantive checks and one score per harness and model', () => {
@@ -69,7 +69,7 @@ test('every spec has substantive checks and one score per harness and model', ()
 
 test('the development baseline preserves the reviewed grades and scope', () => {
   assert.equal(development.length, 15)
-  const grades = status => Object.fromEntries(development.flatMap(({ name, results }) =>
+  const grades = status => Object.fromEntries(curated.flatMap(({ name, results }) =>
     results.filter(r => r.profile === 'codex' && r.status === status).map(r => [name, r.score])))
   assert.deepEqual(grades('final'), {
     OpsBoard: 275, FormHydra: 352, RouteMaze: 388, MetricLens: 373, SyncShelf: 299,
@@ -77,8 +77,8 @@ test('the development baseline preserves the reviewed grades and scope', () => {
   })
   assert.deepEqual(grades('provisional'), { PatchDesk: 180, RepoTriage: 495, Needlework: 180, Switchyard: 180 })
   assert.deepEqual(grades('restricted'), { GateCrash: 348 })
-  assert.equal(scoreSummary(), '15 specifications · 1 JiGinn score · 15 Codex scores')
-  const { review, ...result } = development[0].results.find(r => r.profile === 'jiginn')
+  assert.equal(scoreSummary(curated), '15 specifications · 1 JiGinn score · 15 Codex scores')
+  const { review, ...result } = curated[0].results.find(r => r.profile === 'jiginn')
   assert.deepEqual(result, {
     profile: 'jiginn', status: 'final', score: 339, seconds: 8451, usd: 0.40434104,
     source: 'Historical staging', autonomous: false, applied: false, ready: false,
@@ -120,6 +120,7 @@ test('review marks total 500, explain any cap and agree with the table', () => {
       const { points, cap, note } = review
       if (!points) {
         if (score !== 0) nonempty(note)
+        if (review.raw != null) assert.equal(Math.min(review.raw, cap ?? 500), score)
         continue
       }
       assert.equal(points.reduce((sum, [, , total]) => sum + total, 0), 500)
@@ -141,7 +142,9 @@ test('published captures have both originals and descriptions for their own harn
   for (const { name, results } of development) {
     for (const { review, profile } of results) {
       const screens = review?.screens
-      if (profile === 'codex') assert.equal(Boolean(screens), !['RepoTriage', 'ChangeForge', 'GateCrash'].includes(name))
+      if (profile === 'codex' && review?.points) {
+        assert.equal(Boolean(screens), !['RepoTriage', 'ChangeForge', 'GateCrash'].includes(name))
+      }
       if (!screens) continue
       assert.ok(screens.base.startsWith(profiles[profile].harness.toLowerCase() + '/'))
       for (const view of ['desktop', 'mobile']) {

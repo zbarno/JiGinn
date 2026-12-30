@@ -34,7 +34,7 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 [src/publication.js](src/publication.js) supplies the release and benchmark data. Set `release` to `null` for **Release info** and the [starter spec](public/reading-list.md). To show **Get JiGinn**, provide a `version`, a Linux `platform` including architecture and an HTTPS `url` for the binary or archive.
 
-- Record each harness, model and reasoning effort in `profiles`. For each specification, select the latest qualifying result for that configuration and harness generation before importing it. Keep full histories private.
+- Keep the reviewed baseline in `curated`. Give each specification open to updates its stable public `number`. The restricted record has no import key.
 - Give each entry in `development` a name and a short application `topic`. Name the general engineering challenge in `problem`. In `why`, pose the question a developer needs to solve and identify the constraint that makes it difficult. Put scenario details in `checks` and list the verified technology `stack`.
 - Each result has a `profile`, grade `status`, `score`, `review`, full-run `seconds` and estimated API cost in `usd`. Round time to the nearest second. Keep unknown measurements null. Preserve provisional and restricted labels.
 - Identify the work in `source`, including historical staging, privately returned changes or an applied product. Record `autonomous`, `applied` and `ready` separately as booleans or null for unknown. An unsuccessful run with no product gets 0 and a reason. For grading infrastructure failures, retain any prior qualifying grade or show an ungraded row with a null score.
@@ -42,6 +42,14 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 In the [score explanations](src/codex-reviews.js), record what worked and what fell short. Where a breakdown exists, group the marks into categories totaling 500 available points. Mark unassessed credit with `null`. The displayed score uses the lower of the raw total and any applicable cap. Explain caps and qualifications in `note`.
 
 **How we measure** explains the review process and grade labels. Hover over or focus a score to preview the findings. Select it for the full review. Escape closes the current dialog or preview. See [AGENTS.md](AGENTS.md) for publication checks.
+
+### Refresh scores
+
+Run `npm run import:results -- /path/to/publication.json` in `site/` with the independently checked, latest public measurements. Keep the input and full histories outside the repository. This manual command updates [src/results.json](src/results.json). The site bundles it at build time.
+
+The input is an array with one row per specification number, harness, model and reasoning effort. Only matched profiles qualify here. Missing rows keep their prior result. Identical baseline measurements keep their verified review and screenshots. A replacement gets a new summary from the category counts, raw points, cap and qualifications. A grade of zero remains visible. Omit ungraded infrastructure failures from this file.
+
+Check the diff, each model identifier, score, cost, time and delivery status against the authorized export. Run the build and browser tests before committing. Publishing remains a separate manual step.
 
 ## Deploy manually
 
