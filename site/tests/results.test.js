@@ -14,6 +14,20 @@ test('the committed public measurements are canonical and leave the restricted r
   assert.deepEqual(mergeResults(updates, []), updates)
 })
 
+test('an explicit unknown cost keeps the grade and stays distinct from a measured zero', () => {
+  const { usd, ...withoutCost } = updates[0]
+  const unknown = { ...withoutCost, usd: null }
+  const zero = { ...withoutCost, usd: 0 }
+  assert.deepEqual(mergeResults([zero], [unknown]), [unknown])
+  assert.deepEqual(mergeResults([unknown], [zero]), [zero])
+  assert.throws(() => mergeResults([], [withoutCost]), /public measurement fields/)
+  assert.throws(() => mergeResults([], [unknown, zero]), /Duplicate/)
+  assert.throws(() => mergeResults([], [{ ...unknown, subtotal: 0 }]), /public measurement fields/)
+  for (const value of [-1, Infinity, -Infinity, NaN, undefined, false, '', '0', 'null', {}, []]) {
+    assert.throws(() => mergeResults([], [{ ...withoutCost, usd: value }]), /USD/)
+  }
+})
+
 test('the manual importer rejects private fields, unknown specifications and inconsistent measurements', () => {
   const row = { number: 1, harness: 'JiGinn', model: 'gpt-6-luna', effort: 'medium',
     configuration: 'matched', source: 'historical_staging', status: 'final',
@@ -49,20 +63,24 @@ test('Codex Luna Max and Sol Medium stay distinct from Luna Medium and each othe
 })
 
 const reviewed = [
-  ['gpt-6-luna', 'max', /Risk scoring and sorting/, /reloads could lose data/, /demo.*production/],
-  ['gpt-6-sol', 'medium', /latest title survived/, /lose saved work/, /unattended use/],
+  [1, 'Codex', 'gpt-6-luna', 'max', /Risk scoring and sorting/, /reloads could lose data/, /demo.*production/],
+  [1, 'Codex', 'gpt-6-sol', 'medium', /latest title survived/, /lose saved work/, /unattended use/],
+  [2, 'JiGinn', 'gpt-6-luna', 'medium', /sample forms/, /hidden values/, /production use/],
+  [2, 'Codex', 'gpt-6-luna', 'max', /Nested answers/, /validation errors/, /triggered the cap/],
+  [2, 'Codex', 'gpt-6-sol', 'medium', /Selections kept their order/, /erase answers/, /above the raw score/],
 ]
 
-for (const [model, effort, strength, gap, note] of reviewed) {
-  test('the reviewed ' + model + ' ' + effort + ' breakdown requires an exact match', () => {
-    const row = updates.find(r => r.number === 1 && r.harness === 'Codex' && r.model === model && r.effort === effort)
+for (const [number, harness, model, effort, strength, gap, note] of reviewed) {
+  test('the review for ' + [number, harness, model, effort].join(' ') + ' requires an exact match', () => {
+    const row = updates.find(r => r.number === number && r.harness === harness && r.model === model && r.effort === effort)
     checkReview(row, { strength, gap, note })
   })
 }
 
 function checkReview(row, expected) {
   function review(data) {
-    const results = applyResults(curated, profiles, [data]).development[0].results
+    const { development } = applyResults(curated, profiles, [data])
+    const { results } = development.find(task => task.number === data.number)
     return results.find(r => r.profile === profileKey(data)).review
   }
   const current = review(row)
@@ -70,14 +88,19 @@ function checkReview(row, expected) {
   assert.match(current.missed, expected.gap)
   assert.match(current.note, expected.note)
   assert.equal(current.points.reduce((sum, [, amount]) => sum + amount, 0), row.raw)
+  assert.equal(current.raw, row.raw)
+  assert.equal(current.cap, row.cap < 500 ? row.cap : undefined)
   assert.equal(current.screens, undefined)
   for (const change of [
-    { seconds: row.seconds + 1 }, { usd: row.usd + 0.000001 }, { status: 'provisional' },
+    { seconds: row.seconds + 1 }, { usd: row.usd === null ? 0 : null },
+    { status: row.status === 'final' ? 'provisional' : 'final' },
     { score: row.score - 1, raw: row.raw - 1 }, { full_credit: row.full_credit + 1 },
-    { autonomous: false }, { effort: 'high' }, { model: 'gpt-6-luna', effort: 'medium' },
+    { autonomous: !row.autonomous }, { effort: row.effort === 'high' ? 'medium' : 'high' },
+    { model: row.model === 'gpt-6-luna' ? 'gpt-6-sol' : 'gpt-6-luna' },
   ]) {
     const newer = review({ ...row, ...change })
     assert.equal(newer.points, undefined)
+    assert.equal(newer.raw, change.raw ?? row.raw)
     assert.notEqual(newer.worked, current.worked)
     assert.notEqual(newer.note, current.note)
   }

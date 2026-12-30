@@ -190,7 +190,7 @@
               </tr>
             </thead>
           </table>
-          <p class="bench-footer">Time (h:mm:ss) covers the full run, including checks and approval waits. Estimated API cost in USD includes retries, delegated calls and internal reviews. Both exclude external grading.</p>
+          <p class="bench-footer">Time (h:mm:ss) covers the full run, including checks and approval waits. Estimated API cost in USD includes retries, delegated calls and internal reviews. Both exclude external grading. Cost is unknown when usage or pricing data is incomplete.</p>
         </div>
       </div>
     </section>
@@ -242,7 +242,8 @@
             <p>Set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Tasks can run in parallel and return results in the order requested.</p>
             <p>Delegates inherit the primary model and reasoning effort. Use <code>/delegates</code> before a new assignment to change either setting for routine, standard, complex or exceptional work. A Jig can request one of those levels. The provider stays the same.</p>
             <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls.</p>
-            <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply. Applying changes to your project still requires independent review.</p>
+            <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply.</p>
+            <p>The next author Jig can use <code>agents.previous</code> to inspect its parent’s saved answer or proposed edits without spending another model call. Applying changes to your project still requires independent review.</p>
           </details>
           <details>
             <summary>Which files can the model see during planning?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -487,6 +488,7 @@
         <dt>Applied to workspace</dt><dd id="score-applied"></dd>
         <dt>Production readiness</dt><dd id="score-readiness"></dd>
       </dl>
+      <p id="score-cost" hidden></p>
       <h3 id="worked-title">What worked</h3>
       <p id="score-worked"></p>
       <h3 id="missed-title">What fell short</h3>

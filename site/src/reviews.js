@@ -1,5 +1,7 @@
 import { profiles } from './publication.js'
 
+export const unknownCost = 'The estimated cost of the full run is unknown.'
+
 function showCopy(selector, text) {
   const block = document.querySelector(selector)
   block.hidden = !text
@@ -22,14 +24,19 @@ function pointRow(label, value, total) {
   return row
 }
 
-function showPoints({ points = [], raw, cap, note }) {
+export function rawScore({ points = [], raw }) {
+  return raw ?? points.reduce((sum, [, value]) => sum + (value ?? 0), 0)
+}
+
+function showPoints(review) {
+  const { points = [], raw, cap, note } = review
   const list = document.querySelector('#score-points')
   const hasMarks = points.length || raw != null
   document.querySelector('#score-breakdown').hidden = !hasMarks
   showCopy('#score-note', note)
   if (!hasMarks) return list.replaceChildren()
   const rows = points.map(([label, value, total]) => pointRow(label, value, total))
-  const total = raw ?? points.reduce((sum, [, value]) => sum + (value ?? 0), 0)
+  const total = rawScore(review)
   const partial = points.some(([, value]) => value === null)
   const summary = pointRow(partial ? 'Observed points' : 'Raw score', total, 500)
   summary.className = 'subtotal'
@@ -72,6 +79,7 @@ export function fillReview(task, result) {
   showCopy('#score-completion', yesNo(result.autonomous))
   showCopy('#score-applied', yesNo(result.applied))
   showCopy('#score-readiness', result.ready === null ? 'No internal assessment' : result.ready ? 'Confirmed' : 'Not established')
+  showCopy('#score-cost', result.usd === null ? unknownCost : '')
   document.querySelector('#worked-title').hidden = !review.worked
   document.querySelector('#missed-title').hidden = !review.missed
   showCopy('#score-worked', review.worked)

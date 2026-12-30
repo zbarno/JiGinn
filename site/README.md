@@ -36,7 +36,8 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 - Keep the reviewed baseline in `curated`. Give each specification open to updates its stable public `number`. The restricted record has no import key.
 - Give each entry in `development` a name and a short application `topic`. Name the general engineering challenge in `problem`. In `why`, pose the question a developer needs to solve and identify the constraint that makes it difficult. Put scenario details in `checks` and list the verified technology `stack`.
-- Each result has a `profile`, grade `status`, `score`, `review`, full-run `seconds` and estimated API cost in `usd`. Round time to the nearest second. Keep unknown measurements null. Preserve provisional and restricted labels.
+- Each result has a `profile`, grade `status`, `score`, `review`, full-run `seconds` and estimated API cost in `usd`. Round time to the nearest second. Preserve provisional and restricted labels.
+- Always include `usd`. Supply a nonnegative number for a complete estimate or `null` when usage or pricing is incomplete. The table shows **Unknown** for `null`. Reserve `0` for a confirmed zero estimate.
 - Identify the work in `source`, including historical staging, privately returned changes or an applied product. Record `autonomous`, `applied` and `ready` separately as booleans or null for unknown. An unsuccessful run with no product gets 0 and a reason. For grading infrastructure failures, retain any prior qualifying grade or show an ungraded row with a null score.
 
 In the [score explanations](src/codex-reviews.js), record what worked and what fell short. Where a breakdown exists, group the marks into categories totaling 500 available points. Mark unassessed credit with `null`. The displayed score uses the lower of the raw total and any applicable cap. Explain caps and qualifications in `note`.

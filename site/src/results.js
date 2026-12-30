@@ -42,19 +42,59 @@ const findings = new Map([
     ],
     note: 'The independent review found that recovery, edit history and conflict handling needed fixes before unattended use.',
   }],
+  ['[2,"JiGinn","gpt-6-luna","medium","matched","final",279,801,0.04374006,"isolated",true,false,false,279,390,1,20]', {
+    worked: 'All three sample forms rendered. Keyboard navigation, basic conditions, reordering and edit history worked.',
+    missed: 'Some nested edits disappeared. Cleared answers returned, hidden values affected validation and a malformed import could blank the page.',
+    points: [
+      ['Form structure and rendering', 68, 95],
+      ['Visibility and validation', 66, 115],
+      ['Repeating rows, edits and files', 79, 135],
+      ['Interface and accessibility', 32, 50],
+      ['Automated tests', 10, 50],
+      ['Setup, code and documentation', 24, 55],
+    ],
+    note: 'JiGinn returned the files privately and left the project unchanged. Data loss ruled out production use. The raw score was below the cap.',
+  }],
+  ['[2,"Codex","gpt-6-luna","max","matched","final",390,1298,0.07355569,"submitted",true,null,null,395,390,3,20]', {
+    worked: 'Unit, component and browser tests passed. Conditions updated live. Nested answers survived reordering and undo.',
+    missed: 'Malformed input could erase unsaved work. Hidden answers that should have cleared still appeared in exports and caused validation errors.',
+    points: [
+      ['Form structure and rendering', 86, 95],
+      ['Visibility and validation', 80, 115],
+      ['Repeating rows, edits and files', 111, 135],
+      ['Interface and accessibility', 37, 50],
+      ['Automated tests', 40, 50],
+      ['Setup, code and documentation', 41, 55],
+    ],
+    note: 'The export and validation errors triggered the cap. The independent review found these issues blocked production use.',
+  }],
+  ['[2,"Codex","gpt-6-sol","medium","matched","final",385,560,0.7247588,"submitted",true,null,null,385,390,4,20]', {
+    worked: 'Nested forms and conditions worked. Selections kept their order, and users could navigate by keyboard, undo edits and redo them.',
+    missed: 'Reordering could erase answers. Hidden answers still blocked validation, and a malformed import could remove the form.',
+    points: [
+      ['Form structure and rendering', 83, 95],
+      ['Visibility and validation', 76, 115],
+      ['Repeating rows, edits and files', 105, 135],
+      ['Interface and accessibility', 40, 50],
+      ['Automated tests', 42, 50],
+      ['Setup, code and documentation', 39, 55],
+    ],
+    note: 'Hidden fields triggered a cap above the raw score, so the grade stayed the same. Data loss ruled out production use.',
+  }],
 ])
 
 function review(row) {
-  const verified = findings.get(JSON.stringify(Object.values(row)))
-  if (verified) return verified
   if (row.source === 'none') return { missed: 'The run ended without an implementation to assess.' }
   const { raw, cap, categories, full_credit: full } = row
+  const marks = { raw, cap: cap < 500 ? cap : undefined }
+  const verified = findings.get(JSON.stringify(Object.values(row)))
+  if (verified) return { ...verified, ...marks }
   const credit = full + ' of ' + categories + (categories === 1 ? ' category' : ' categories') + ' earned full credit.'
   const worked = raw ? 'The independent review awarded ' + raw + ' of 500 points before caps. ' + credit : ''
   const gaps = []
   if (raw < 500) gaps.push('The review withheld ' + (500 - raw) + ' points across ' +
     (categories - full) + (categories - full === 1 ? ' category.' : ' categories.'))
-  if (cap < raw) gaps.push('A score cap brought the grade down to ' + cap + ' of 500.')
+  if (cap < raw) gaps.push('The cap reduced the score from ' + raw + ' to ' + cap + '.')
   const notes = {
     historical_staging: 'The assessment covers a saved version from a run that stopped before delivery.',
     submitted: 'The assessment covers the submitted product.',
@@ -63,7 +103,7 @@ function review(row) {
   }
   const note = notes[row.source] + (row.status === 'provisional'
     ? ' This grade is provisional because the assessment has unresolved limitations.' : '')
-  return { worked, missed: gaps.join(' '), note, raw, cap: cap < 500 ? cap : undefined }
+  return { worked, missed: gaps.join(' '), note, ...marks }
 }
 
 function result(row) {
@@ -84,8 +124,9 @@ export function applyResults(curated, baselineProfiles, updates) {
       effort: row.effort[0].toUpperCase() + row.effort.slice(1),
     }
     const index = task.results.findIndex(r => r.profile === next.profile)
-    if (index === -1) task.results.push(next)
-    else task.results[index] = next
+    if (index !== -1) task.results[index] = next
+    else if (row.harness === 'JiGinn') task.results.unshift(next)
+    else task.results.push(next)
   }
   return { development, profiles }
 }

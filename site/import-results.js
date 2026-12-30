@@ -25,7 +25,9 @@ function validate(row) {
   requireField(typeof row.model === 'string' && publicModel.test(row.model)
     && ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].includes(row.effort), 'Unknown model or effort')
   requireField(['final', 'provisional'].includes(row.status) && points(row.score)
-    && integer(row.seconds) && Number.isFinite(row.usd) && row.usd >= 0, 'Invalid grade, duration or cost')
+    && integer(row.seconds), 'Invalid grade or duration')
+  requireField(row.usd === null || (Number.isFinite(row.usd) && row.usd >= 0),
+    'Expected a nonnegative USD estimate or null for an unknown cost')
   requireField([row.autonomous, row.applied, row.ready].every(v => v === null || typeof v === 'boolean'),
     'Invalid completion or readiness')
   if (row.source === 'none') {

@@ -83,7 +83,7 @@ test('the FAQ explains the opt-in delegation budget and isolated proposals', asy
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     await answer.locator('summary').press('Enter')
-    await expect(answer.locator('code:visible')).toHaveText(['JIGINN_DELEGATE_CALLS=4', '/delegates', 'agents.ask', 'agents.run'])
+    await expect(answer.locator('code:visible')).toHaveText(['JIGINN_DELEGATE_CALLS=4', '/delegates', 'agents.ask', 'agents.run', 'agents.previous'])
     await expect(answer).toContainText('signed-in OpenAI subscription')
     await expect(answer).toContainText('inherit the primary model and reasoning effort')
     await expect(answer).toContainText('routine, standard, complex or exceptional work')
@@ -91,6 +91,7 @@ test('the FAQ explains the opt-in delegation budget and isolated proposals', asy
     await expect(answer).toContainText('agents.ask for a text answer')
     await expect(answer).toContainText('Rust runs it in a separate sandbox')
     await expect(answer).toContainText('Only actual file edits become proposals')
+    await expect(answer).toContainText('without spending another model call')
     await expect(answer).toContainText('Printing a patch leaves the files unchanged')
     await expect(answer).toContainText('off by default')
     await expect(answer).toContainText('across the whole assignment')

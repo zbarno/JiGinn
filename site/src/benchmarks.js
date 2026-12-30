@@ -1,4 +1,4 @@
-import { fillReview, scorePreview } from './reviews.js'
+import { fillReview, rawScore, scorePreview, unknownCost } from './reviews.js'
 import { development, profiles } from './publication.js'
 
 export function elapsed(seconds) {
@@ -49,12 +49,15 @@ function scoreCell(result, name, id, task) {
   // A scrollable preview must not take focus from the score during Tab navigation.
   tip.tabIndex = -1
   tip.hidden = true
-  const { worked, missed, screens } = result.review
+  const { worked, missed, screens, points, cap } = result.review
   const heading = element('header')
   heading.append(element('span', name), element('b', result.score + ' / 500'))
   tip.append(heading)
+  const total = rawScore(result.review)
+  if (points && cap < total) tip.append(element('p', 'The cap reduced the score from ' + total + ' to ' + cap + '.'))
   if (worked) tip.append(element('strong', 'What worked'), element('p', worked))
   if (missed) tip.append(element('strong', 'What fell short'), element('p', missed))
+  if (result.usd === null) tip.append(element('p', unknownCost))
   const qualification = result.status === 'final' ? result.source : result.source + ' · ' + result.status
   tip.append(element('small', qualification + (screens ? ' · Select for review and screenshots' : ' · Select for full review')))
   score.setAttribute('aria-describedby', tip.id)
@@ -96,7 +99,7 @@ function specGroup(task, index, showModel) {
     const name = [task.name, profile.harness, showModel && configuration(profile)].filter(Boolean).join(' · ')
     row.append(label, scoreCell(result, name, index + '-' + result.profile, task),
       element('td', elapsed(result.seconds)),
-      element('td', result.usd === null ? '—' : '$' + result.usd.toFixed(4)))
+      element('td', result.usd === null ? 'Unknown' : '$' + result.usd.toFixed(4)))
   }
   return group
 }

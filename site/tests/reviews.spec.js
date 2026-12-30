@@ -11,6 +11,12 @@ const showModel = new Set(scored.map(({ result }) => {
   return model + ' · ' + effort
 })).size > 1
 
+function delivery({ source, autonomous, applied, ready }) {
+  const flag = value => value === null ? 'Not recorded' : value ? 'Yes' : 'No'
+  return [source, flag(autonomous), flag(applied),
+    ready === null ? 'No internal assessment' : ready ? 'Confirmed' : 'Not established']
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/#benchmarks')
   await page.evaluate(() => document.fonts.ready)
@@ -77,7 +83,9 @@ test('each score opens its own findings, marks, caps and original captures', asy
     await expect(dialog.locator('h2')).toContainText(task.name)
     await expect(dialog.locator('h2 span')).toHaveText(value + ' / 500')
     await expect(dialog.locator('#score-profile')).toContainText(status)
-    await expect(dialog.locator('#score-source')).toHaveText(result.source)
+    await expect(dialog.locator('#score-delivery dd')).toHaveText(delivery(result))
+    await expect(dialog.locator('#score-cost')).toBeVisible({ visible: result.usd === null })
+    if (result.usd === null) await expect(dialog.locator('#score-cost')).toContainText('cost of the full run is unknown')
     await expect(dialog.locator('#score-profile')).toContainText(profiles[result.profile].harness)
     await expect(dialog.locator('#score-worked')).toHaveText(review.worked || '')
     await expect(dialog.locator('#score-missed')).toHaveText(review.missed || '')
@@ -87,7 +95,9 @@ test('each score opens its own findings, marks, caps and original captures', asy
     if (hasMarks) {
       const breakdown = (review.points || []).map(([,earned, max]) =>
         earned === null ? max + ' unassessed' : earned + ' / ' + max)
-      breakdown.push((review.raw ?? review.points.reduce((n,[,earned]) => n + (earned ?? 0), 0)) + ' / 500')
+      const raw = review.raw ?? review.points.reduce((n,[,earned]) => n + (earned ?? 0), 0)
+      breakdown.push(raw + ' / 500')
+      if (review.cap < raw) await expect(score).toHaveAccessibleDescription(new RegExp('from ' + raw + ' to ' + review.cap))
       if (review.cap != null) breakdown.push(review.cap + ' / 500')
       await expect(dialog.locator('#score-points dd')).toHaveText(breakdown)
     }
@@ -195,13 +205,14 @@ test('the table keeps development grades, scale, elapsed time and cost together'
       if (showModel) await expect(row.locator('.harness')).toContainText(model + ' · ' + effort)
       if (result.source !== 'Submitted product') await expect(row.locator('.harness')).toContainText(result.source)
       await expect(row.getByRole('cell').nth(1)).toHaveText(elapsed(result.seconds))
-      await expect(row.getByRole('cell').nth(2)).toHaveText(result.usd === null ? '—' : '$' + result.usd.toFixed(4))
+      await expect(row.getByRole('cell').nth(2)).toHaveText(result.usd === null ? 'Unknown' : '$' + result.usd.toFixed(4))
       if (result.score === null) {
         await expect(score).toHaveCount(0)
         await expect(row).toContainText('Ungraded')
         continue
       }
       await expect(score).toHaveText(String(result.score))
+      if (result.usd === null) await expect(score).toHaveAccessibleDescription(/cost of the full run is unknown/)
       await expect(score).toHaveAccessibleDescription(new RegExp((result.review.worked || result.review.missed).slice(0, 10)))
       expect(await score.evaluate(el => parseFloat(el.style.getPropertyValue('--score')))).toBe(result.score / 5)
     }
@@ -241,9 +252,7 @@ test('a staging assessment or a new profile keeps its own status when switching 
   const second = scored.findIndex(({ result }) => !result.review.screens)
   await page.locator('.score').nth(second).click()
   const result = scored[second].result
-  const flag = value => value === null ? 'Not recorded' : value ? 'Yes' : 'No'
-  await expect(dialog.locator('#score-delivery dd')).toHaveText([result.source, flag(result.autonomous),
-    flag(result.applied), result.ready === null ? 'No internal assessment' : result.ready ? 'Confirmed' : 'Not established'])
+  await expect(dialog.locator('#score-delivery dd')).toHaveText(delivery(result))
   await expect(dialog.locator('#score-gallery')).toBeHidden()
   await expect(dialog.locator('#score-gallery img[src]')).toHaveCount(0)
   const body = dialog.getByRole('region')
