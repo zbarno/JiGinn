@@ -113,7 +113,7 @@
           <div class="layer-copy">
             <p class="eyebrow">03 / Rust</p>
             <h3>Enforce the boundaries</h3>
-            <p>Rust enforces permissions and isolates each run. Fresh checks and independent review guard delivery to your project.</p>
+            <p>Rust enforces permissions and isolates each run. Fresh checks and independent review guard changes to your project.</p>
           </div>
         </article>
       </div>
@@ -178,7 +178,7 @@
             </div>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
           </div>
-          <p id="score-help">Select a benchmark name to see what it tests and why. Hover or focus for highlights. Select a score for the breakdown and available screenshots.</p>
+          <p id="score-help">Select a benchmark name to see what it tests and why. Hover or focus for highlights. Select a score for the full review, completion status and available screenshots.</p>
           <table class="runs" aria-labelledby="study-title" aria-describedby="study-scope score-help">
             <thead>
               <tr>
@@ -190,7 +190,7 @@
               </tr>
             </thead>
           </table>
-          <p class="bench-footer">The average excludes provisional and restricted grades. Time (h:mm:ss) includes verification and approval waits. Estimated API cost in USD includes retries and internal reviews. Both exclude external grading.</p>
+          <p class="bench-footer">Time (h:mm:ss) covers the full run, including checks and approval waits. Estimated API cost in USD includes retries, delegated calls and internal reviews. Both exclude external grading.</p>
         </div>
       </div>
     </section>
@@ -241,7 +241,7 @@
             <p>Delegation is off by default. Enabling it lets the author Jig and its subprocesses send text and files from the sandbox to GPT-6-Luna through Rust.</p>
             <p>With Luna on a Codex subscription, set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Tasks can run in parallel and return results in the order requested.</p>
             <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls.</p>
-            <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply. Delivery still requires independent review.</p>
+            <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply. Applying changes to your project still requires independent review.</p>
           </details>
           <details>
             <summary>Which files can the model see during planning?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -280,7 +280,7 @@
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>A Jig can read a failure, try a correction and repeat the same approved check. If more investigation is needed, the model can write a new Jig. The next Jig starts with the staged files and saved evidence.</p>
-            <p>A new test can be wrong. A Jig can compare its results with the original project, then try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before delivery.</p>
+            <p>A new test can be wrong. A Jig can compare its results with the original project, then try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before JiGinn applies changes to your project.</p>
             <p>A command can succeed even if it skips a test that used to pass. A Jig can compare each experiment’s passing test names with every name that previously passed for that check. If the calendar’s back-to-back booking test disappears, the Jig can investigate before keeping the fix. A reviewer cannot waive the missing result.</p>
             <fieldset class="faq-example repair-example">
               <legend>Scripted example · Choose a step</legend>
@@ -316,12 +316,17 @@
           <details>
             <summary>Can a project pass its tests and still need work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Yes. A test can verify the math and miss a broken button. Before judging a change, an independent model asks what Python could still measure. It sees your request, selected starter files, changed paths, approved commands, current source excerpts and excerpts from the latest checks. After a repair, JiGinn can highlight the original requirements that need another look. The investigator gets no earlier verdict. It can write a fresh read-only Jig to investigate a gap, or skip the experiment when the evidence already answers the question. If a check keeps failing on unchanged files, JiGinn can also ask for an independent measurement before another repair. The original check stays in force. If the measurement was wrong, a reviewer can propose a correction to the failed step. You decide whether to approve it.</p>
-            <p>Each investigation needs authorization. For example, a Jig can generate many inputs, check that they reached the right screen and narrow a failure down to one example. A fresh reviewer checks the method, observations and staged work against your request. A missed requirement can still block delivery. A repaired version needs fresh evidence.</p>
+            <p>Each investigation needs authorization. For example, a Jig can generate many inputs, check that they reached the right screen and narrow a failure down to one example. A fresh reviewer checks the method, observations and staged work against your request. A missed requirement can still block changes to your project. A repaired version needs fresh evidence.</p>
           </details>
           <details>
             <summary>How can I watch a run?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python or Analytics to track usage. Open Agents to see delegated tasks, their status, remaining calls and any unverified notes from the Jig.</p>
             <p>Press <kbd>Esc</kbd> to leave the viewer. Work continues in the original session, where you control approvals.</p>
+          </details>
+          <details>
+            <summary>Can I inspect unfinished work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
+            <p>Yes. If a change still has gaps, JiGinn can return the files it changed in a private folder. You can inspect them without applying them to your project. If the run stops early, JiGinn looks for a safe saved version and tells you when none is available.</p>
+            <p>Press <kbd>F8</kbd> in the terminal or run <code>jiginn status RUN_ID</code>. The report separates the author’s summary from verified checks and independent findings. It also shows remaining work, production readiness, time, tokens and estimated cost when available.</p>
           </details>
           <details>
             <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
@@ -330,7 +335,7 @@
           </details>
           <details>
             <summary>What if a reviewer is wrong?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Suppose a reviewer says <code>parse("")</code> raises the wrong error. A fresh Jig can inspect the implementation and use an approved check to test that claim. The model can use the result to explain or correct the behavior. Independent review can still block delivery.</p>
+            <p>Suppose a reviewer says <code>parse("")</code> raises the wrong error. A fresh Jig can inspect the implementation and use an approved check to test that claim. The model can use the result to explain or correct the behavior. Independent review can still prevent a change to your project.</p>
             <p>A reviewer can propose extra checks. Existing checks stay in place. If a check itself fails for the wrong reason, a Jig can present evidence. A correction needs independent review and your approval. JiGinn then runs the full suite again.</p>
             <p>If the browser opens a blank page at both screen sizes before any action succeeds, the reviewer can propose serving the app from its actual build directory. The actions and assertions stay exactly the same.</p>
           </details>
@@ -443,13 +448,12 @@
     <h2 id="method-title">How we measure</h2>
     <div class="reading" tabindex="0" role="region" aria-label="Scoring method">
       <h3>Same starting point</h3>
-      <p>For each comparison, both harnesses get the same requirements, starter files, model and reasoning effort.</p>
-      <h3>Independent grading</h3>
-      <p>Reviewers grade anonymous submissions out of 500 using the specification’s rubric. They run the software where applicable, inspect the submitted tests and try additional cases.</p>
-      <h3>Where the points go</h3>
-      <p>Each score groups related marks from the review. They add up to a raw total out of 500. Some failures set a maximum score. When several caps apply, the lowest one sets the limit.</p>
+      <p>Each matched comparison uses the same task, starter files, model and reasoning effort, including any delegated calls.</p>
+      <h3>What reviewers test</h3>
+      <p>Independent reviewers score the best available work out of 500 against the same requirements. They run the software where possible, inspect the submitted tests and try their own cases. For example, can a failed save erase a later edit? Does the software handle ambiguous input safely?</p>
       <h3>Reading the scores</h3>
-      <p>The table shows scored submissions. Only final grades count toward the average. A provisional grade has unresolved limitations. A restricted grade covers only part of the assignment.</p>
+      <p>Each row shows the latest qualifying result for that harness version and model. Historical staging means reviewers graded a saved version from a run that didn’t deliver it. A score measures product quality. Autonomous completion means the harness returned work on its own. Each review also shows whether it applied changes and whether the product was ready for production.</p>
+      <p>A run with no product to assess scores zero. A grading infrastructure failure leaves the result ungraded. A provisional grade has unresolved limitations. A restricted grade covers only part of the task. If score caps apply, the lowest cap sets the maximum.</p>
     </div>
   </dialog>
 
@@ -476,7 +480,13 @@
       <h2 id="score-title"></h2>
     </header>
     <div class="reading" tabindex="0" role="region" aria-label="Review findings">
-      <h3>What worked</h3>
+      <dl id="score-delivery">
+        <dt>Work assessed</dt><dd id="score-source"></dd>
+        <dt>Autonomous completion</dt><dd id="score-completion"></dd>
+        <dt>Applied to workspace</dt><dd id="score-applied"></dd>
+        <dt>Production readiness</dt><dd id="score-readiness"></dd>
+      </dl>
+      <h3 id="worked-title">What worked</h3>
       <p id="score-worked"></p>
       <h3>What fell short</h3>
       <p id="score-missed"></p>
@@ -500,11 +510,11 @@
           </figure>
         </div>
       </section>
-      <section>
+      <section id="score-breakdown">
         <h3>Score breakdown</h3>
         <dl id="score-points"></dl>
-        <p id="score-note"></p>
       </section>
+      <p id="score-note"></p>
     </div>
   </dialog>
 </body>

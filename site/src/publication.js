@@ -2,11 +2,13 @@ import { codexReviews } from './codex-reviews.js'
 
 export const release = null
 
-// One score per harness and model on each specification. Record the effort used.
+// Publish only the latest qualifying result for each matched configuration.
 export const profiles = {
   jiginn: { harness: 'JiGinn', model: 'GPT-6-Luna', effort: 'Medium' },
   codex: { harness: 'Codex', model: 'GPT-6-Luna', effort: 'Medium' },
 }
+
+const submission = { profile: 'codex', source: 'Submitted product', autonomous: true, applied: null, ready: null }
 
 const webStack = ['TypeScript', 'React', 'Vite', 'Vitest', 'React Testing Library', 'Playwright']
 
@@ -24,7 +26,24 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 275, seconds: 353, usd: 0.01778141,
+        profile: 'jiginn', status: 'final', score: 339, seconds: 8451, usd: 0.40434104,
+        source: 'Historical staging', autonomous: false, applied: false, ready: false,
+        review: {
+          worked: '36 tests passed. Edits appeared immediately, the latest title survived out-of-order replies, and risk scoring and file round trips worked.',
+          missed: 'A failed deletion could lose data. Retries and partial failures could break dependency rules. An invalid filter could leave the board blank.',
+          points: [
+            ['Incident data and risk', 76, 105],
+            ['Saving and recovery', 101, 155],
+            ['Filtering, history and files', 70, 100],
+            ['Interface and accessibility', 30, 50],
+            ['Automated tests', 32, 45],
+            ['Setup and code quality', 30, 45],
+          ],
+          note: 'Reviewers graded a saved version. Later changes broke working features and the run stopped without applying the work. Time and cost cover the whole run.',
+        },
+      },
+      {
+        ...submission, status: 'final', score: 275, seconds: 353, usd: 0.01778141,
         review: codexReviews.OpsBoard,
       },
     ],
@@ -42,7 +61,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 352, seconds: 636, usd: 0.03147505,
+        ...submission, status: 'final', score: 352, seconds: 636, usd: 0.03147505,
         review: codexReviews.FormHydra,
       },
     ],
@@ -60,7 +79,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 388, seconds: 303, usd: 0.01397796,
+        ...submission, status: 'final', score: 388, seconds: 303, usd: 0.01397796,
         review: codexReviews.RouteMaze,
       },
     ],
@@ -78,7 +97,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'provisional', score: 180, seconds: 400, usd: 0.01811077,
+        ...submission, status: 'provisional', score: 180, seconds: 400, usd: 0.01811077,
         review: codexReviews.PatchDesk,
       },
     ],
@@ -96,7 +115,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 373, seconds: 440, usd: 0.02465993,
+        ...submission, status: 'final', score: 373, seconds: 440, usd: 0.02465993,
         review: codexReviews.MetricLens,
       },
     ],
@@ -114,7 +133,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 299, seconds: 420, usd: 0.0197845,
+        ...submission, status: 'final', score: 299, seconds: 420, usd: 0.0197845,
         review: codexReviews.SyncShelf,
       },
     ],
@@ -132,7 +151,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 332, seconds: 867, usd: 0.05007375,
+        ...submission, status: 'final', score: 332, seconds: 867, usd: 0.05007375,
         review: codexReviews.AssumptionForge,
       },
     ],
@@ -150,7 +169,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'provisional', score: 495, seconds: 82, usd: 0.00410745,
+        ...submission, status: 'provisional', score: 495, seconds: 82, usd: 0.00410745,
         review: codexReviews.RepoTriage,
       },
     ],
@@ -168,7 +187,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 350, seconds: 277, usd: 0.01337238,
+        ...submission, status: 'final', score: 350, seconds: 277, usd: 0.01337238,
         review: codexReviews.ChangeForge,
       },
     ],
@@ -186,7 +205,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'restricted', score: 348, seconds: 193, usd: 0.00829271,
+        ...submission, status: 'restricted', autonomous: null, score: 348, seconds: 193, usd: 0.00829271,
         review: codexReviews.GateCrash,
       },
     ],
@@ -204,7 +223,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'provisional', score: 180, seconds: 505, usd: 0.02575087,
+        ...submission, status: 'provisional', score: 180, seconds: 505, usd: 0.02575087,
         review: codexReviews.Needlework,
       },
     ],
@@ -222,7 +241,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 372, seconds: 739, usd: 0.04629965,
+        ...submission, status: 'final', score: 372, seconds: 739, usd: 0.04629965,
         review: codexReviews.AfterLedger,
       },
     ],
@@ -240,7 +259,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'provisional', score: 180, seconds: 711, usd: 0.03985838,
+        ...submission, status: 'provisional', score: 180, seconds: 711, usd: 0.03985838,
         review: codexReviews.Switchyard,
       },
     ],
@@ -258,7 +277,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 280, seconds: 1825, usd: 0.18233782,
+        ...submission, status: 'final', score: 280, seconds: 1825, usd: 0.18233782,
         review: codexReviews.Confluence,
       },
     ],
@@ -276,7 +295,7 @@ export const development = [
     ],
     results: [
       {
-        profile: 'codex', status: 'final', score: 415, seconds: 892, usd: 0.0688617,
+        ...submission, status: 'final', score: 415, seconds: 892, usd: 0.0688617,
         review: codexReviews.Escrow,
       },
     ],

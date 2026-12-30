@@ -25,11 +25,21 @@ test('a published Linux build needs an explicit version, platform and URL', () =
 })
 
 function verify(run) {
-  nonempty(run.review.worked)
-  nonempty(run.review.missed)
-  assert.ok(Number.isInteger(run.score) && run.score >= 0 && run.score <= 500)
+  nonempty(run.source)
+  for (const value of [run.autonomous, run.applied, run.ready]) {
+    assert.ok(value === null || typeof value === 'boolean')
+  }
   assert.ok(run.usd === null || (Number.isFinite(run.usd) && run.usd >= 0))
   assert.ok(run.seconds === null || (Number.isInteger(run.seconds) && run.seconds >= 0))
+  if (run.status === 'ungraded') {
+    assert.equal(run.score, null)
+    assert.equal(run.source, 'Grading failure')
+    return
+  }
+  assert.ok(Number.isInteger(run.score) && run.score >= 0 && run.score <= 500)
+  nonempty(run.review.missed)
+  if (run.source === 'No product') assert.equal(run.score, 0)
+  else nonempty(run.review.worked)
 }
 
 test('every spec has substantive checks and one score per harness and model', () => {
@@ -49,15 +59,15 @@ test('every spec has substantive checks and one score per harness and model', ()
       verify(row)
       const { harness, model, effort } = profiles[row.profile]
       for (const label of [harness, model, effort]) nonempty(label)
-      const pair = JSON.stringify([harness, model])
+      const pair = JSON.stringify([harness, model, effort])
       assert.ok(!pairs.has(pair), 'Duplicate benchmark score for ' + harness + ' / ' + model)
       pairs.add(pair)
-      assert.ok(['final', 'provisional', 'restricted'].includes(row.status))
+      assert.ok(['final', 'provisional', 'restricted', 'ungraded'].includes(row.status))
     }
   }
 })
 
-test('the development baseline preserves grades and uses only final scores in the mean', () => {
+test('the development baseline preserves the reviewed grades and scope', () => {
   assert.equal(development.length, 15)
   const grades = status => Object.fromEntries(development.flatMap(({ name, results }) =>
     results.filter(r => r.profile === 'codex' && r.status === status).map(r => [name, r.score])))
@@ -67,7 +77,25 @@ test('the development baseline preserves grades and uses only final scores in th
   })
   assert.deepEqual(grades('provisional'), { PatchDesk: 180, RepoTriage: 495, Needlework: 180, Switchyard: 180 })
   assert.deepEqual(grades('restricted'), { GateCrash: 348 })
-  assert.match(scoreSummary(), /343\.6 \/ 500 across 10 final grades/)
+  assert.equal(scoreSummary(), '15 specifications · 1 JiGinn score · 15 Codex scores')
+  const { review, ...result } = development[0].results.find(r => r.profile === 'jiginn')
+  assert.deepEqual(result, {
+    profile: 'jiginn', status: 'final', score: 339, seconds: 8451, usd: 0.40434104,
+    source: 'Historical staging', autonomous: false, applied: false, ready: false,
+  })
+  assert.equal(review.screens, undefined)
+})
+
+test('an unsuccessful run with no product counts as zero and grading failures stay unscored', () => {
+  const unavailable = { source: 'Grading failure', score: null, status: 'ungraded',
+    profile: 'codex', seconds: 56, usd: null, autonomous: null, applied: null, ready: null }
+  const failed = { ...unavailable, profile: 'jiginn', status: 'final', score: 0,
+    source: 'No product', review: { missed: 'No implementation to assess.' } }
+  verify(unavailable)
+  verify(failed)
+  assert.throws(() => verify({ ...unavailable, score: 0 }))
+  assert.throws(() => verify({ ...failed, score: 100 }))
+  assert.equal(scoreSummary([{ results: [failed, unavailable] }]), '1 specification · 1 JiGinn score')
 })
 
 test('every benchmark has its own rationale and the correct project technologies', () => {
@@ -88,7 +116,12 @@ test('run duration is distinct from a missing time', () => {
 test('review marks total 500, explain any cap and agree with the table', () => {
   for (const { results } of development) {
     for (const { review, score, status } of results) {
+      if (score === null) continue
       const { points, cap, note } = review
+      if (!points) {
+        if (score !== 0) nonempty(note)
+        continue
+      }
       assert.equal(points.reduce((sum, [, , total]) => sum + total, 0), 500)
       let raw = 0
       for (const [name, earned, max] of points) {
@@ -98,20 +131,19 @@ test('review marks total 500, explain any cap and agree with the table', () => {
         else assert.ok(Number.isInteger(earned) && earned >= 0 && earned <= max)
         raw += earned ?? 0
       }
-      if (status !== 'final' || cap) nonempty(note)
+      if (status !== 'final' || cap != null) nonempty(note)
       assert.equal(Math.min(raw, cap ?? 500), score)
     }
   }
 })
 
-test('every visual review has original desktop and mobile captures with descriptions', () => {
+test('published captures have both originals and descriptions for their own harness', () => {
   for (const { name, results } of development) {
-    for (const { review } of results) {
-      const { screens } = review
-      if (['RepoTriage', 'ChangeForge', 'GateCrash'].includes(name)) {
-        assert.equal(screens, undefined)
-        continue
-      }
+    for (const { review, profile } of results) {
+      const screens = review?.screens
+      if (profile === 'codex') assert.equal(Boolean(screens), !['RepoTriage', 'ChangeForge', 'GateCrash'].includes(name))
+      if (!screens) continue
+      assert.ok(screens.base.startsWith(profiles[profile].harness.toLowerCase() + '/'))
       for (const view of ['desktop', 'mobile']) {
         nonempty(screens[view])
         assert.ok(existsSync('public/benchmarks/' + screens.base + '-' + view + '.png'))

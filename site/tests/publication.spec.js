@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { development, profiles, release } from '../src/publication.js'
-import { elapsed } from '../src/benchmarks.js'
+import { development, release } from '../src/publication.js'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -94,7 +93,7 @@ test('the FAQ explains the opt-in delegation budget and isolated proposals', asy
     await expect(answer).toContainText('the author Jig and its subprocesses send text and files')
     await expect(answer).toContainText('no network access, provider credentials or further model calls')
     await expect(answer).toContainText('calling Jig decides which changes to apply')
-    await expect(answer).toContainText('Delivery still requires independent review')
+    await expect(answer).toContainText('Applying changes to your project still requires independent review')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     await answer.locator('summary').press('Space')
   }
@@ -106,7 +105,7 @@ test('the FAQ explains repairs and testing a disputed review finding', async ({ 
   await workflow.locator('summary').press('Enter')
   await expect(workflow).toContainText('repeat the same approved check')
   await expect(workflow).toContainText('staged files and saved evidence')
-  await expect(workflow).toContainText('approved checks still have to pass before delivery')
+  await expect(workflow).toContainText('approved checks still have to pass before JiGinn applies changes')
   await expect(workflow).toContainText('A command can succeed even if it skips a test')
   await expect(workflow).toContainText('every name that previously passed for that check')
   await expect(workflow).toContainText('back-to-back booking test')
@@ -116,7 +115,7 @@ test('the FAQ explains repairs and testing a disputed review finding', async ({ 
   await expect(review).toContainText('A correction needs independent review and your approval')
   await expect(review).toContainText('A fresh Jig can inspect')
   await expect(review).toContainText('use an approved check')
-  await expect(review).toContainText('Independent review can still block delivery')
+  await expect(review).toContainText('Independent review can still prevent a change to your project')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
@@ -256,7 +255,7 @@ test('the verification FAQ explains the limit of passing tests', async ({ page }
   await expect(answer).toContainText('skip the experiment')
   await expect(answer).toContainText('investigation needs authorization')
   await expect(answer).toContainText('A fresh reviewer checks the method')
-  await expect(answer).toContainText('missed requirement can still block delivery')
+  await expect(answer).toContainText('missed requirement can still block changes to your project')
   await expect(answer).toContainText('A repaired version needs fresh evidence')
   await question.press('Space')
   await expect(page.locator('details[open]')).toHaveCount(0)
@@ -301,45 +300,6 @@ test('the file change FAQ separates verification and write permission', async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
-test('the table keeps development grades, scale, elapsed time and cost together', async ({ page }) => {
-  const table = page.getByRole('table', { name: 'Development benchmarks' })
-  await expect(page.locator('#benchmarks')).not.toContainText(/synthetic|paired projects/i)
-  await expect(page.locator('#study-scope')).toContainText('343.6 / 500 across 10 final grades')
-  await expect(page.locator('[data-status=provisional]')).toHaveCount(4)
-  await expect(page.locator('[data-status=restricted]')).toHaveCount(1)
-  await expect(table.getByRole('columnheader')).toHaveText(['Specification', 'Harness', 'Score / 500', 'Time', 'Est. cost'])
-  await expect(table.locator('tbody')).toHaveCount(development.length)
-  for (const [index, task] of development.entries()) {
-    const group = table.locator('tbody').nth(index)
-    await expect(group.locator('.spec')).toHaveAttribute('rowspan', String(task.results.length))
-    await expect(group.locator('.spec button')).toHaveAttribute('aria-haspopup', 'dialog')
-    await expect(group.locator('.harness strong')).toHaveText(task.results.map(r => profiles[r.profile].harness))
-    for (const [i, result] of task.results.entries()) {
-      const row = group.locator('tr').nth(i)
-      await expect(row).toHaveAttribute('data-status', result.status)
-      const score = row.getByRole('button', { name: /out of 500/ })
-      await expect(score).toHaveText(String(result.score))
-      await expect(score).toHaveAccessibleDescription(new RegExp(result.review.worked.slice(0, 10)))
-      expect(await score.evaluate(el => parseFloat(el.style.getPropertyValue('--score')))).toBe(result.score / 5)
-      await expect(row.getByRole('cell').nth(1)).toHaveText(elapsed(result.seconds))
-      await expect(row.getByRole('cell').nth(2)).toHaveText('$' + result.usd.toFixed(4))
-    }
-  }
-})
-
-test('scores keep visible bars on phones, tablets and desktops', async ({ page }) => {
-  for (const width of [320, 390, 768, 800, 1280]) {
-    await page.setViewportSize({ width, height: 800 })
-    await expect(page.locator('.spec strong')).toHaveText(development.map(t => t.name))
-    await expect(page.locator('.score')).toHaveText(development.flatMap(t => t.results.map(r => String(r.score))))
-    const widths = await page.locator('.score').evaluateAll(items =>
-      items.map(el => parseFloat(getComputedStyle(el, '::before').width)))
-    expect(Math.min(...widths)).toBeGreaterThan(32)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
-    await expect(page.locator('[data-status="failed"]')).toHaveCount(0)
-  }
-})
-
 test.describe('score explanations by touch', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
   test('benchmark names open the right details on touch and reset scroll', async ({ page }) => {
@@ -381,12 +341,25 @@ test('How we measure explains scoring separately from the benchmarks', async ({ 
   await trigger.press('Enter')
   const method = page.getByRole('dialog', { name: 'How we measure' })
   await expect(method).toContainText('out of 500')
-  await expect(method).toContainText('Only final grades')
+  await expect(method).toContainText('Historical staging')
+  await expect(method).toContainText('no product to assess scores zero')
+  await expect(method).toContainText('grading infrastructure failure leaves the result ungraded')
   for (const task of development) await expect(method).not.toContainText(task.name)
   await method.getByRole('region').press('End')
   await expect(method.locator('p').last()).toBeInViewport()
   await expect(method.getByRole('button', { name: 'Close' })).toBeInViewport()
   await page.keyboard.press('Escape')
   await expect(trigger).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
+test('the FAQ distinguishes an isolated return from applying a change', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  const item = page.locator('details').filter({ hasText: 'Can I inspect unfinished work?' })
+  await item.locator('summary').press('Enter')
+  await expect(item).toContainText('without applying them')
+  await expect(item).toContainText('verified checks and independent findings')
+  await expect(item.locator('code')).toHaveText('jiginn status RUN_ID')
+  await expect(item.locator('kbd')).toHaveText('F8')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })

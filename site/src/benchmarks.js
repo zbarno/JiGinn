@@ -13,13 +13,15 @@ function configuration(profile) {
   return profile.model + ' · ' + profile.effort
 }
 
-export function scoreSummary() {
-  const results = development.flatMap(task => task.results)
-  const final = results.filter(row => row.profile === 'codex' && row.status === 'final')
-  const mean = final.reduce((sum, row) => sum + row.score, 0) / final.length
-  const coverage = results.some(row => profiles[row.profile].harness === 'JiGinn')
-    ? '' : ' JiGinn has no published scores for these specs yet.'
-  return 'Codex averages ' + mean.toFixed(1) + ' / 500 across ' + final.length + ' final grades.' + coverage
+export function scoreSummary(tasks = development) {
+  const rows = tasks.flatMap(task => task.results).filter(row => row.score !== null)
+  const counts = new Map()
+  for (const row of rows) {
+    const { harness } = profiles[row.profile]
+    counts.set(harness, (counts.get(harness) || 0) + 1)
+  }
+  const totals = Array.from(counts, ([name, n]) => n + ' ' + name + (n === 1 ? ' score' : ' scores'))
+  return [tasks.length + (tasks.length === 1 ? ' specification' : ' specifications'), ...totals].join(' · ')
 }
 
 function element(tag, text) {
@@ -30,6 +32,10 @@ function element(tag, text) {
 
 function scoreCell(result, name, id, task) {
   const cell = element('td')
+  if (result.score === null) {
+    cell.append(element('small', 'Ungraded'))
+    return cell
+  }
   const score = element('button')
   score.append(element('span', result.score))
   score.className = 'score'
@@ -46,9 +52,10 @@ function scoreCell(result, name, id, task) {
   const { worked, missed, screens } = result.review
   const heading = element('header')
   heading.append(element('span', name), element('b', result.score + ' / 500'))
-  tip.append(heading, element('strong', 'What worked'), element('p', worked),
-    element('strong', 'What fell short'), element('p', missed),
-    element('small', screens ? 'Select for points and screenshots' : 'Select for the score breakdown'))
+  tip.append(heading)
+  if (worked) tip.append(element('strong', 'What worked'), element('p', worked))
+  tip.append(element('strong', 'What fell short'), element('p', missed),
+    element('small', result.source + (screens ? ' · Select for review and screenshots' : ' · Select for full review')))
   score.setAttribute('aria-describedby', tip.id)
   cell.append(score, tip)
   return cell
@@ -73,8 +80,10 @@ function specGroup(task, index, showModel) {
     label.scope = 'row'
     label.append(element('strong', profile.harness))
     if (showModel) label.append(element('small', configuration(profile)))
-    if (result.status !== 'final') {
-      const badge = element('small', result.status[0].toUpperCase() + result.status.slice(1))
+    const tags = result.source === 'Submitted product' ? [] : [result.source]
+    if (['provisional', 'restricted'].includes(result.status)) tags.push(result.status)
+    for (const tag of tags) {
+      const badge = element('small', tag[0].toUpperCase() + tag.slice(1))
       badge.className = 'grade'
       label.append(badge)
     }

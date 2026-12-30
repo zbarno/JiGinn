@@ -1,7 +1,11 @@
 import { test, expect } from '@playwright/test'
-import { development } from '../src/publication.js'
+import { development, profiles } from '../src/publication.js'
+import { elapsed, scoreSummary } from '../src/benchmarks.js'
 
-const firstScore = development[0].results[0]
+const scored = development.flatMap(task => task.results
+  .filter(result => result.score !== null)
+  .map(result => ({ task, result })))
+const firstScore = scored[0].result
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/#benchmarks')
@@ -24,16 +28,13 @@ test('scores explain themselves on hover and keyboard focus with Escape dismissa
   await trigger.focus()
   await expect(tooltip).toBeVisible()
   await page.keyboard.press('Tab')
-  await expect(page.locator('.spec button').nth(1)).toBeFocused()
-  await expect(tooltip).toHaveCount(0)
-  await page.keyboard.press('Tab')
-  await expect(tooltip).toContainText(development[1].name + ' · Codex')
-  await expect(tooltip).toContainText(development[1].results[0].review.missed)
+  await expect(tooltip).toContainText(scored[1].task.name + ' · Codex')
+  await expect(tooltip).toContainText(scored[1].result.review.missed)
   await page.keyboard.press('Escape')
   await expect(tooltip).toHaveCount(0)
   await expect(page.locator('.score').nth(1)).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('dialog', { name: /FormHydra/ })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: /OpsBoard/ })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.locator('.score').nth(1)).toBeFocused()
   await expect(tooltip).toHaveCount(0)
@@ -46,11 +47,15 @@ test('score reasons survive keyboard scrolling with motion enabled', async ({ pa
   for (const [index, task] of development.entries()) {
     await page.keyboard.press('Tab')
     await expect(page.locator('.spec button').nth(index)).toBeFocused()
-    await page.keyboard.press('Tab')
-    const score = page.locator('.score').nth(index)
-    await expect(score).toBeFocused()
-    await expect(score).toBeInViewport({ ratio: 0.95 })
-    await expect(page.getByRole('tooltip')).toContainText(task.results[0].review.missed)
+    const group = page.locator('.runs tbody').nth(index)
+    for (const [i, result] of task.results.entries()) {
+      if (result.score === null) continue
+      await page.keyboard.press('Tab')
+      const score = group.locator('tr').nth(i).locator('.score')
+      await expect(score).toBeFocused()
+      await expect(score).toBeInViewport({ ratio: 0.95 })
+      await expect(page.getByRole('tooltip')).toContainText(result.review.missed)
+    }
   }
 })
 
@@ -60,22 +65,27 @@ test('each score opens its own findings, marks, caps and original captures', asy
     .filter(entry => entry.name.includes('/benchmarks/')).length)
   await page.locator('.score').first().hover()
   expect(await downloads()).toBe(0)
-  for (const [i, task] of development.entries()) {
+  for (const [i, { task, result }] of scored.entries()) {
     const score = page.locator('.score').nth(i)
-    const { status, review, score: value } = task.results[0]
+    const { status, review, score: value } = result
     await score.press('Enter')
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('h2')).toContainText(task.name)
     await expect(dialog.locator('h2 span')).toHaveText(value + ' / 500')
     await expect(dialog.locator('#score-profile')).toContainText(status)
-    await expect(dialog.locator('#score-worked')).toHaveText(review.worked)
+    await expect(dialog.locator('#score-source')).toHaveText(result.source)
+    await expect(dialog.locator('#score-profile')).toContainText(profiles[result.profile].harness)
+    await expect(dialog.locator('#score-worked')).toHaveText(review.worked || '')
     await expect(dialog.locator('#score-missed')).toHaveText(review.missed)
     await expect(dialog.locator('#score-note')).toHaveText(review.note || '')
-    const breakdown = review.points.map(([,earned, max]) =>
-      earned === null ? max + ' unassessed' : earned + ' / ' + max)
-    breakdown.push(review.points.reduce((n,[,earned]) => n + (earned ?? 0), 0) + ' / 500')
-    if (review.cap) breakdown.push(review.cap + ' / 500')
-    await expect(dialog.locator('dd')).toHaveText(breakdown)
+    await expect(dialog.locator('#score-breakdown')).toBeVisible({ visible: Boolean(review.points) })
+    if (review.points) {
+      const breakdown = review.points.map(([,earned, max]) =>
+        earned === null ? max + ' unassessed' : earned + ' / ' + max)
+      breakdown.push(review.points.reduce((n,[,earned]) => n + (earned ?? 0), 0) + ' / 500')
+      if (review.cap != null) breakdown.push(review.cap + ' / 500')
+      await expect(dialog.locator('#score-points dd')).toHaveText(breakdown)
+    }
     await expect(dialog.locator('#score-gallery')).toBeVisible({ visible: Boolean(review.screens) })
     if (review.screens) {
       for (const view of ['desktop', 'mobile']) {
@@ -107,7 +117,7 @@ test.describe('touch reviews', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
 
   test('zooming in and out preserves the score and scroll position', async ({ page }) => {
-    await page.locator('.score').nth(3).tap()
+    await page.getByRole('button', { name: /PatchDesk · Codex/ }).tap()
     const review = page.locator('#score-detail')
     await expect(review).toHaveAccessibleName(/PatchDesk/)
     await expect(review.locator('#screen-context')).toContainText('component')
@@ -133,4 +143,65 @@ test.describe('touch reviews', () => {
     await expect(review).toBeHidden()
     await expect(page.getByRole('tooltip')).toHaveCount(0)
   })
+})
+
+test('the table keeps development grades, scale, elapsed time and cost together', async ({ page }) => {
+  const table = page.getByRole('table', { name: 'Development benchmarks' })
+  await expect(page.locator('#benchmarks')).not.toContainText(/synthetic|paired projects/i)
+  await expect(page.locator('#study-scope')).toHaveText(scoreSummary())
+  await expect(page.locator('[data-status=provisional]')).toHaveCount(4)
+  await expect(page.locator('[data-status=restricted]')).toHaveCount(1)
+  await expect(table.getByRole('columnheader')).toHaveText(['Specification', 'Harness', 'Score / 500', 'Time', 'Est. cost'])
+  await expect(table.locator('tbody')).toHaveCount(development.length)
+  for (const [index, task] of development.entries()) {
+    const group = table.locator('tbody').nth(index)
+    await expect(group.locator('.spec')).toHaveAttribute('rowspan', String(task.results.length))
+    await expect(group.locator('.spec button')).toHaveAttribute('aria-haspopup', 'dialog')
+    await expect(group.locator('.harness strong')).toHaveText(task.results.map(r => profiles[r.profile].harness))
+    for (const [i, result] of task.results.entries()) {
+      const row = group.locator('tr').nth(i)
+      await expect(row).toHaveAttribute('data-status', result.status)
+      const score = row.getByRole('button', { name: /out of 500/ })
+      await expect(row.getByRole('cell').nth(1)).toHaveText(elapsed(result.seconds))
+      await expect(row.getByRole('cell').nth(2)).toHaveText(result.usd === null ? '—' : '$' + result.usd.toFixed(4))
+      if (result.score === null) {
+        await expect(score).toHaveCount(0)
+        await expect(row).toContainText('Ungraded')
+        continue
+      }
+      await expect(score).toHaveText(String(result.score))
+      await expect(score).toHaveAccessibleDescription(new RegExp((result.review.worked || result.review.missed).slice(0, 10)))
+      expect(await score.evaluate(el => parseFloat(el.style.getPropertyValue('--score')))).toBe(result.score / 5)
+    }
+  }
+})
+
+test('scores keep visible bars on phones, tablets and desktops', async ({ page }) => {
+  for (const width of [320, 390, 768, 800, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await expect(page.locator('.spec strong')).toHaveText(development.map(t => t.name))
+    await expect(page.locator('.score')).toHaveText(scored.map(({ result }) => String(result.score)))
+    const widths = await page.locator('.score').evaluateAll(items =>
+      items.map(el => parseFloat(getComputedStyle(el, '::before').width)))
+    expect(Math.min(...widths)).toBeGreaterThan(32)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await expect(page.locator('.runs [data-harness=JiGinn] .grade')).toHaveText('Historical staging')
+  }
+})
+
+test('a staging assessment keeps its own status when switching from a submitted product', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  const dialog = page.locator('#score-detail')
+  await page.getByRole('button', { name: /OpsBoard · Codex/ }).click()
+  await expect(dialog.locator('#score-delivery dd')).toHaveText(['Submitted product', 'Yes', 'Not recorded', 'Not assessed'])
+  await expect(dialog.locator('#score-gallery')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: /OpsBoard · JiGinn/ }).click()
+  await expect(dialog.locator('#score-delivery dd')).toHaveText(['Historical staging', 'No', 'No', 'Not established'])
+  await expect(dialog.locator('#score-gallery')).toBeHidden()
+  await expect(dialog.locator('#score-gallery img[src]')).toHaveCount(0)
+  const body = dialog.getByRole('region')
+  expect(await body.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  await body.press('End')
+  await expect(dialog.locator('#score-note')).toBeInViewport()
 })

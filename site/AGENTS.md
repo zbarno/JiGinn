@@ -6,7 +6,8 @@ See [README.md](README.md) for the build, data format and manual release steps.
 ## Benchmarks
 
 - Verify each number against the reviewed results. Identify the model, reasoning effort, sample size and units. Explain which results contribute to each average.
-- Group independently scored deliveries by specification. Show one score per harness and model for each specification. Use the repeatable development benchmarks. Mark provisional grades and restricted scope. Keep the original grades for scored deliveries, including low grades. Omit unsuccessful starts, one-off synthetic trials and private staging results. Never add a placeholder score or an attempt history.
+- Use repeatable development benchmarks. Publish only the latest completed qualifying result for each specification and harness/model configuration in the applicable generation. Include independently assessed work even if it was never applied. Label historical staging, provisional grades and restricted scope. Retain low scores. An unsuccessful run with no assessable product gets zero. A grading infrastructure failure gets no score. Keep attempt history and synthetic trials off the site.
+- Separate product quality, autonomous completion, application to the workspace and production readiness. Keep matched comparisons on the same model and reasoning effort throughout, including delegates. Count all model calls in cost estimates.
 - Keep the comparison focused on scores, elapsed time and estimated cost. Each score previews strengths and gaps on hover and focus. Selecting it opens the breakdown and any verified screenshots. Explain score caps and unassessed areas. Each benchmark name opens a dialog with its purpose, concrete checks and verified technology stack. Keep the measurement dialog focused on grading. Update the data and tests together. Keep raw transcripts, private tasks, evaluator materials and local paths out of the site.
 
 ## Screenshots and interaction

@@ -24,15 +24,17 @@ function pointRow(label, value, total) {
 
 function showPoints({ points, cap, note }) {
   const list = document.querySelector('#score-points')
+  document.querySelector('#score-breakdown').hidden = !points
+  showCopy('#score-note', note)
+  if (!points) return list.replaceChildren()
   const rows = points.map(([label, value, total]) => pointRow(label, value, total))
   const raw = points.reduce((sum, [, value]) => sum + (value ?? 0), 0)
   const partial = points.some(([, value]) => value === null)
   const summary = pointRow(partial ? 'Observed points' : 'Raw score', raw, 500)
   summary.className = 'subtotal'
   rows.push(summary)
-  if (cap) rows.push(pointRow('Score cap', cap, 500))
+  if (cap != null) rows.push(pointRow('Score cap', cap, 500))
   list.replaceChildren(...rows)
-  showCopy('#score-note', note)
 }
 
 function gallery(name, screens) {
@@ -44,6 +46,8 @@ function gallery(name, screens) {
     if (!screens) {
       image.removeAttribute('src')
       image.alt = ''
+      button.removeAttribute('aria-label')
+      delete button.dataset.zoomTitle
       continue
     }
     const view = button.dataset.view
@@ -62,6 +66,12 @@ export function fillReview(task, result) {
   const mark = document.createElement('span')
   mark.textContent = score + ' / 500'
   title.replaceChildren(task.name, mark)
+  const yesNo = value => value === null ? 'Not recorded' : value ? 'Yes' : 'No'
+  showCopy('#score-source', result.source)
+  showCopy('#score-completion', yesNo(result.autonomous))
+  showCopy('#score-applied', yesNo(result.applied))
+  showCopy('#score-readiness', result.ready === null ? 'Not assessed' : result.ready ? 'Confirmed' : 'Not established')
+  document.querySelector('#worked-title').hidden = !review.worked
   showCopy('#score-worked', review.worked)
   showCopy('#score-missed', review.missed)
   showPoints(review)
