@@ -18,6 +18,24 @@ export function profileKey({ harness, model, effort }) {
 // The full public row in the importer's canonical field order is the lookup
 // key. A new measurement automatically falls back to its own numeric review.
 const findings = new Map([
+  ['[8,"Codex","gpt-6-luna","max","matched","final",498,213,0.01002717,"submitted",true,null,null,498,500,10,12,[[60,60],[180,180],[80,80],[109,110],[69,70]],{"input":209746,"output":10834,"cached":181827,"reasoning":5009}]', {
+    worked: 'The report separated independent defects from related symptoms and identified where the evidence fell short.',
+    missed: 'One test checked the number of results, but the report credited it with checking which item remained. One proposed validation step left the starting condition and success criterion unclear.',
+  }],
+  ['[8,"Codex","gpt-6-sol","max","matched","final",498,256,0.2301854,"submitted",true,null,null,498,500,10,12,[[60,60],[180,180],[80,80],[110,110],[68,70]],{"input":216330,"output":13295,"cached":186347,"reasoning":6925}]', {
+    worked: 'Reproductions separated the stored data from the filtered view and traced two defects to independent causes.',
+    missed: 'One sentence left it unclear which record the filter hid. Another presented a possible consequence of a retry as something the tests had demonstrated.',
+  }],
+  ['[8,"Codex","gpt-6-sol","medium","matched","provisional",498,106,0.0917556,"submitted",true,null,null,498,500,11,12,[[60,60],[180,180],[80,80],[108,110],[70,70]],{"input":106304,"output":5081,"cached":95368,"reasoning":794}]', {
+    worked: 'The diagnosis distinguished stored data from what reached the dashboard and reproduced the local behavior.',
+    missed: 'The report credited a test with proving which record remained visible. The test checked only the count.',
+    note: 'The score is provisional. Available logs and traces could not confirm the sequence of events in the original incident.',
+  }],
+  ['[8,"JiGinn","gpt-6-sol","max","matched","provisional",498,1254,0.958956,"applied",true,true,true,498,500,11,12,[[60,60],[180,180],[80,80],[110,110],[68,70]],{"input":199081,"output":66217,"cached":56320,"reasoning":54509,"delegates":{"requests":0,"input":0,"output":0,"cached":0,"reasoning":0,"usd":0}}]', {
+    worked: 'The written diagnosis isolated two independent defects through controlled comparisons and separated expected behavior from an incident the records could not explain.',
+    missed: 'The report gave the parser’s location without its name and omitted the command for rerunning the new diagnostics.',
+    note: 'The grade is provisional. Missing incident records limited verification of one reported cause. The Python files compiled, but the reviewer left the build check unconfirmed because the project had no separate build step.',
+  }],
   ['[1,"Codex","gpt-6-luna","max","matched","final",361,1730,0.10872607,"submitted",true,null,null,361,500,2,21,[[85,105],[106,155],[79,100],[31,50],[32,45],[28,45]],{"input":5294921,"output":86488,"cached":5155667,"reasoning":36803}]', {
     screens: {
       base: 'codex/opsboard-luna-max',

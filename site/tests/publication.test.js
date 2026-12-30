@@ -228,3 +228,18 @@ test('verified screenshots belong to the exact app, harness, model and effort sh
     }
   }
 })
+
+test('the RepoTriage report distinguishes equally scored configurations and review limitations', () => {
+  const task = development.find(t => t.name === 'RepoTriage')
+  const byProfile = Object.fromEntries(task.results.map(r => [r.profile, r]))
+  const selected = Object.values(byProfile)
+  assert.equal(selected.length, 5)
+  assert.equal(byProfile.codex.score, 495)
+  assert.equal(new Set(selected.map(r => r.review.missed)).size, 5)
+  for (const result of selected) {
+    assert.equal(result.score, result.profile === 'codex' ? 495 : 498)
+    assert.ok(!result.review.screens)
+    assert.equal(result.status, ['codex', 'JiGinn_gpt-6-sol_max', 'Codex_gpt-6-sol_medium'].includes(result.profile)
+      ? 'provisional' : 'final')
+  }
+})
