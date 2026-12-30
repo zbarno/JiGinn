@@ -48,26 +48,37 @@ test('Codex Luna Max and Sol Medium stay distinct from Luna Medium and each othe
   ])
 })
 
-test('the reviewed Luna Max breakdown belongs only to its exact public measurements', () => {
-  const row = updates.find(r => r.number === 1 && r.harness === 'Codex' && r.model === 'gpt-6-luna' && r.effort === 'max')
+const reviewed = [
+  ['gpt-6-luna', 'max', /Risk scoring and sorting/, /reloads could lose data/, /demo.*production/],
+  ['gpt-6-sol', 'medium', /latest title survived/, /lose saved work/, /unattended use/],
+]
+
+for (const [model, effort, strength, gap, note] of reviewed) {
+  test('the reviewed ' + model + ' ' + effort + ' breakdown requires an exact match', () => {
+    const row = updates.find(r => r.number === 1 && r.harness === 'Codex' && r.model === model && r.effort === effort)
+    checkReview(row, { strength, gap, note })
+  })
+}
+
+function checkReview(row, expected) {
   function review(data) {
     const results = applyResults(curated, profiles, [data]).development[0].results
     return results.find(r => r.profile === profileKey(data)).review
   }
   const current = review(row)
-  assert.match(current.worked, /Risk scoring and sorting/)
-  assert.match(current.missed, /reloads could lose data/)
-  assert.match(current.note, /demo.*production/)
+  assert.match(current.worked, expected.strength)
+  assert.match(current.missed, expected.gap)
+  assert.match(current.note, expected.note)
   assert.equal(current.points.reduce((sum, [, amount]) => sum + amount, 0), row.raw)
   assert.equal(current.screens, undefined)
   for (const change of [
     { seconds: row.seconds + 1 }, { usd: row.usd + 0.000001 }, { status: 'provisional' },
     { score: row.score - 1, raw: row.raw - 1 }, { full_credit: row.full_credit + 1 },
-    { autonomous: false }, { effort: 'medium' }, { model: 'gpt-6-sol', effort: 'medium' },
+    { autonomous: false }, { effort: 'high' }, { model: 'gpt-6-luna', effort: 'medium' },
   ]) {
     const newer = review({ ...row, ...change })
     assert.equal(newer.points, undefined)
     assert.notEqual(newer.worked, current.worked)
     assert.notEqual(newer.note, current.note)
   }
-})
+}

@@ -217,6 +217,14 @@ test('scores keep visible bars on phones, tablets and desktops', async ({ page }
       items.map(el => parseFloat(getComputedStyle(el, '::before').width)))
     expect(Math.min(...widths)).toBeGreaterThan(32)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    const models = page.locator('.runs .profile span:first-child')
+    const wrapped = await models.evaluateAll(labels => labels.filter(label => {
+      if (!/^GPT-6-(Luna|Sol)$/.test(label.textContent)) return false
+      const range = document.createRange()
+      range.selectNodeContents(label)
+      return new Set(Array.from(range.getClientRects(), rect => rect.top)).size > 1
+    }).map(label => label.textContent))
+    expect(wrapped).toEqual([])
     await expect(page.locator('#bench-match')).toHaveText(showModel ? 'Same task.' : 'Same model.')
   }
 })

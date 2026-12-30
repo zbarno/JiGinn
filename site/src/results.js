@@ -29,6 +29,19 @@ const findings = new Map([
     ],
     note: 'The independent review found this version suitable for a demo. Data recovery problems ruled out production use.',
   }],
+  ['[1,"Codex","gpt-6-sol","medium","matched","final",378,974,1.3690388,"submitted",true,null,null,378,500,1,21]', {
+    worked: 'The build and tests passed. Risk scoring and keyboard navigation in the list worked. The latest title survived out-of-order replies.',
+    missed: 'A retry could break dependency rules and lose saved work. Undoing bulk edits, tracking unresolved conflicts and managing focus in dialogs were unreliable.',
+    points: [
+      ['Incident data and risk', 87, 105],
+      ['Saving and recovery', 119, 155],
+      ['Filtering, history and files', 75, 100],
+      ['Interface and accessibility', 36, 50],
+      ['Automated tests', 32, 45],
+      ['Setup and code quality', 29, 45],
+    ],
+    note: 'The independent review found that recovery, edit history and conflict handling needed fixes before unattended use.',
+  }],
 ])
 
 function review(row) {

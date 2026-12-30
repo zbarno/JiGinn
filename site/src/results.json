@@ -1,3 +1,4 @@
 [
-  {"number":1,"harness":"Codex","model":"gpt-6-luna","effort":"max","configuration":"matched","status":"final","score":361,"seconds":1730,"usd":0.10872607,"source":"submitted","autonomous":true,"applied":null,"ready":null,"raw":361,"cap":500,"full_credit":2,"categories":21}
+  {"number":1,"harness":"Codex","model":"gpt-6-luna","effort":"max","configuration":"matched","status":"final","score":361,"seconds":1730,"usd":0.10872607,"source":"submitted","autonomous":true,"applied":null,"ready":null,"raw":361,"cap":500,"full_credit":2,"categories":21},
+  {"number":1,"harness":"Codex","model":"gpt-6-sol","effort":"medium","configuration":"matched","status":"final","score":378,"seconds":974,"usd":1.3690388,"source":"submitted","autonomous":true,"applied":null,"ready":null,"raw":378,"cap":500,"full_credit":1,"categories":21}
 ]

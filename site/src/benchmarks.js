@@ -80,7 +80,12 @@ function specGroup(task, index, showModel) {
     label.className = 'harness'
     label.scope = 'row'
     label.append(element('strong', profile.harness))
-    if (showModel) label.append(element('small', configuration(profile)))
+    if (showModel) {
+      const settings = element('small')
+      settings.className = 'profile'
+      settings.append(element('span', profile.model), element('span', ' · '), profile.effort)
+      label.append(settings)
+    }
     const tags = result.source === 'Submitted product' ? [] : [result.source]
     if (['provisional', 'restricted'].includes(result.status)) tags.push(result.status)
     for (const tag of tags) {
