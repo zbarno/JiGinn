@@ -349,8 +349,8 @@
           </details>
           <details>
             <summary>Can I inspect unfinished work?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. If a change still has gaps, JiGinn can return the files it changed in a private folder. You can inspect them without applying them to your project. If the run stops early, JiGinn looks for a safe saved version and tells you when none is available.</p>
-            <p>Press <kbd>F8</kbd> in the terminal or run <code>jiginn status RUN_ID</code>. The report separates the author’s summary from verified checks and independent findings. It also shows remaining work, production readiness, time, tokens and estimated cost when available.</p>
+            <p>Yes. Press <kbd>F8</kbd> or run <code>jiginn status RUN_ID</code>. The report separates the author’s summary from verified checks and independent findings. It shows remaining work and production readiness. If a request has no recorded reply, you can still see reported tokens, but the total cost is unknown.</p>
+            <p>Status and watch are read-only. If a run stopped with a safe checkpoint, use <code>jiginn export RUN_ID</code> to get a private copy of the changes. You can inspect them without applying them to your project, restarting the run or calling a model.</p>
           </details>
           <details>
             <summary>What survives an unfinished Jig?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
