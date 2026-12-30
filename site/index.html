@@ -246,12 +246,12 @@
           </details>
           <details>
             <summary>Can a Jig ask the model for help while it runs?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>First launch recommends subagents. You choose whether to enable them. Enabling them lets the author Jig and its subprocesses send text and files from the sandbox to your signed-in OpenAI subscription through Rust. Only enable it for material you can share.</p>
+            <p>Subagents work with OpenAI and Claude subscriptions and compatible custom endpoints. You choose whether to enable them. When enabled, the author Jig and its subprocesses send text and files you can share through Rust to the selected provider. Switching connections requires a new choice.</p>
             <p>Yes allows eight extra calls. Set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Parallel tasks can each receive different files, questions and observations. Results return in the order requested.</p>
-            <p>Delegates inherit the primary model and reasoning effort. Use <code>/delegates</code> before a new assignment to change either setting for routine, standard, complex or exceptional work. A Jig can request one of those levels. The provider stays the same.</p>
+            <p>Delegates inherit the primary model and reasoning effort. Use <code>/delegates</code> to choose supported settings for routine, standard, complex or exceptional work. Claude uses its default reasoning level. A Jig can request one of those levels. The provider stays the same.</p>
             <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access or provider credentials.</p>
             <p>With recursive delegation enabled, that program can ask another agent for help or a separate proposal. One additional level shares the same call budget. For automation, use <code>JIGINN_DELEGATE_RECURSIVE=1</code> with a call allowance.</p>
-            <p>For visual questions, allow screenshot sharing in Tools &amp; MCP or set <code>JIGINN_DELEGATE_IMAGES=1</code> before starting. With a compatible model, a Jig can send selected PNGs, keep the app open and test the answer against the same live session. Visible text goes with the image. Only enable this for content you can share.</p>
+            <p>For visual questions, use a signed-in OpenAI subscription with verified image support. Allow screenshot sharing in Tools &amp; MCP or set <code>JIGINN_DELEGATE_IMAGES=1</code> before starting. With a compatible model, a Jig can send selected PNGs, keep the app open and test the answer against the same live session. Visible text goes with the image. Only enable this for content you can share.</p>
             <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply.</p>
             <p>The next author Jig can use <code>agents.previous</code> to inspect its parent’s saved answer or proposed edits without spending another model call. Applying changes to your project still requires independent review.</p>
           </details>
@@ -292,7 +292,7 @@
           <details>
             <summary>What happens if a check fails?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
             <p>If a check lists setup steps in the plan, an author Jig can automatically run the missing steps in order before the check. You must approve all the commands first.</p>
-            <p>A Jig can read a failure, try a correction and repeat the same approved check. If more investigation is needed, the model can write a new Jig. The next Jig starts with the staged files and saved evidence.</p>
+            <p>A Jig can read a failure, try a correction and repeat the same approved check. If more investigation is needed, the model can write a new Jig. The next Jig starts with the staged files and saved evidence. JiGinn gives the model a short history of earlier attempts alongside current results. Restoring a checkpoint brings back the history for that version.</p>
             <p>A new test can be wrong. A Jig can compare its results with the original project, then try another test or fix in a disposable copy. That experiment leaves the staged files untouched. The approved checks still have to pass before JiGinn applies changes to your project.</p>
             <p>A command can succeed even if it skips a test that used to pass. A Jig can compare each experiment’s passing test names with every name that previously passed for that check. If the calendar’s back-to-back booking test disappears, the Jig can investigate before keeping the fix. A reviewer cannot waive the missing result.</p>
             <fieldset class="faq-example repair-example">
@@ -333,7 +333,7 @@
           </details>
           <details>
             <summary>How can I watch a run?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python or Analytics to track usage. Open Agents to see delegated tasks, the requested level, the model and effort used, and remaining calls. Answer previews and decision notes are unverified and may contain project text.</p>
+            <p>Open a second terminal and run <code>jiginn watch RUN_ID</code> with the session ID. Click Jigs to inspect the Python. Analytics shows how much input the author and delegates used, how much the provider reported as cached and when JiGinn shortened the history for a turn. The full records stay available. Open Agents to see delegated tasks, the requested level, the model and effort used, and remaining calls. Answer previews and decision notes are unverified and may contain project text.</p>
             <p>Press <kbd>Esc</kbd> to leave the viewer. Work continues in the original session, where you control approvals.</p>
           </details>
           <details>

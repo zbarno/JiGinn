@@ -44,21 +44,29 @@ test('the manual importer rejects private fields, unknown specifications and inc
   }
 })
 
-test('Codex Luna Max and Sol Medium stay distinct from Luna Medium and each other', () => {
-  // Exercise just the identities with the same fixture metrics for both new rows.
+test('Each harness, model and effort has a distinct comparison', () => {
+  // Hold the fixture metrics constant so only the comparison identities change.
   const fixture = { number: 1, harness: 'Codex', configuration: 'matched', source: 'submitted',
     status: 'final', score: 1, raw: 1, cap: 500, categories: 2, full_credit: 0,
     seconds: 1, usd: 0, autonomous: true, ready: null, applied: null }
   const rows = mergeResults([], [
     { ...fixture, model: 'gpt-6-luna', effort: 'max' },
     { ...fixture, model: 'gpt-6-sol', effort: 'medium' },
+    { ...fixture, model: 'gpt-6-sol', effort: 'max' },
+    { ...fixture, harness: 'JiGinn', model: 'gpt-6-sol', effort: 'max',
+      source: 'isolated', applied: false, ready: false },
   ])
   const merged = applyResults(curated, profiles, rows)
   const identities = merged.development[0].results.map(row => merged.profiles[row.profile])
   assert.deepEqual(identities.filter(p => p.harness === 'Codex'), [
     { harness: 'Codex', model: 'GPT-6-Luna', effort: 'Medium' },
     { harness: 'Codex', model: 'GPT-6-Luna', effort: 'Max' },
+    { harness: 'Codex', model: 'GPT-6-Sol', effort: 'Max' },
     { harness: 'Codex', model: 'GPT-6-Sol', effort: 'Medium' },
+  ])
+  assert.deepEqual(identities.filter(p => p.harness === 'JiGinn'), [
+    { harness: 'JiGinn', model: 'GPT-6-Sol', effort: 'Max' },
+    { harness: 'JiGinn', model: 'GPT-6-Luna', effort: 'Medium' },
   ])
 })
 
