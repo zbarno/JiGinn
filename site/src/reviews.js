@@ -83,7 +83,7 @@ export function fillReview(task, result) {
   showCopy('#score-source', result.source)
   showCopy('#score-completion', yesNo(result.autonomous))
   showCopy('#score-applied', yesNo(result.applied))
-  showCopy('#score-readiness', result.ready === null ? 'No internal assessment' : result.ready ? 'Confirmed' : 'Not established')
+  showCopy('#score-readiness', result.ready === null ? 'No internal assessment' : result.ready ? 'Passed' : 'Not established')
   showCopy('#score-cost', result.usd === null ? unknownCost : '')
   document.querySelector('#worked-title').hidden = !review.worked
   document.querySelector('#missed-title').hidden = !review.missed

@@ -23,7 +23,7 @@ function views(screens) {
 function delivery({ source, autonomous, applied, ready }) {
   const flag = value => value === null ? 'Not recorded' : value ? 'Yes' : 'No'
   return [source, flag(autonomous), flag(applied),
-    ready === null ? 'No internal assessment' : ready ? 'Confirmed' : 'Not established']
+    ready === null ? 'No internal assessment' : ready ? 'Passed' : 'Not established']
 }
 
 test.beforeEach(async ({ page }) => {

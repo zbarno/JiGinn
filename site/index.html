@@ -476,7 +476,7 @@
       <h3>What reviewers test</h3>
       <p>Independent reviewers score the best available work out of 500 against the same requirements. They run the software where possible, inspect the submitted tests and try their own cases. For example, can a failed save erase a later edit? Does the software handle ambiguous input safely?</p>
       <h3>Reading the scores</h3>
-      <p>Each row shows the latest qualifying result for that harness version and model. Historical staging means reviewers graded a saved version from a run that didn’t deliver it. A score measures product quality. Autonomous completion means the harness returned work on its own. Each review also shows whether it applied changes and whether the product was ready for production.</p>
+      <p>Each row shows the latest qualifying result for that harness version and model. Historical staging means reviewers graded a saved version from a run that didn’t deliver it. A score measures product quality. Autonomous completion means the harness returned work on its own. Each review also shows whether it applied changes and whether its own checks indicated production readiness. The independent review can find issues those checks missed.</p>
       <p>A run with no product to assess scores zero. A grading infrastructure failure leaves the result ungraded. A provisional grade has unresolved limitations. A restricted grade covers only part of the task. If score caps apply, the lowest cap sets the maximum.</p>
     </div>
   </dialog>
@@ -508,7 +508,7 @@
         <dt>Work assessed</dt><dd id="score-source"></dd>
         <dt>Autonomous completion</dt><dd id="score-completion"></dd>
         <dt>Applied to workspace</dt><dd id="score-applied"></dd>
-        <dt>Production readiness</dt><dd id="score-readiness"></dd>
+        <dt>Internal readiness check</dt><dd id="score-readiness"></dd>
       </dl>
       <p id="score-cost" hidden></p>
       <h3 id="worked-title">What worked</h3>

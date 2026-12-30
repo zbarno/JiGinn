@@ -18,6 +18,35 @@ export function profileKey({ harness, model, effort }) {
 // The full public row in the importer's canonical field order is the lookup
 // key. A new measurement automatically falls back to its own numeric review.
 const findings = new Map([
+  ['[10,"Codex","gpt-6-luna","max","matched","provisional",350,696,0.03753156,"submitted",true,null,null,427,350,3,14,[[110,125],[147,170],[60,65],[43,60],[46,55],[21,25]],{"input":1348076,"output":36470,"cached":1283456,"reasoning":18526}]', {
+    worked: 'Migration preserved incident history. Overdue steps ran in order, and reopening an incident began a new escalation period.',
+    missed: 'A rejected edit could survive a later save. After a restart, the service could send the same escalation twice.',
+    note: 'Duplicate alerts capped 427 points at 350. The score is provisional because the starting project lacked several operations needed to check for regressions.',
+    screenNote: 'The reviewer exercised view models and service methods. No screenshots were recorded.',
+  }],
+  ['[10,"Codex","gpt-6-sol","max","matched","final",350,955,1.009047,"submitted",true,null,null,450,350,4,14,[[120,125],[155,170],[61,65],[45,60],[48,55],[21,25]],{"input":1998107,"output":49136,"cached":1932515,"reasoning":23133}]', {
+    screens: {
+      base: 'codex/changeforge-sol-max',
+      sha256: { desktop: '293bf8ec6329cf58c0a64e5df704d268dea3dade79649b48426c318d5db7e200', mobile: '8bbbdbf76a00d9592bbff379cd740ee80ff57e5b1282cc21b7f37607be5fe517' },
+      desktop: 'An acknowledged network incident with three escalation entries and an activity history.',
+      mobile: 'The incident details, escalation entries and activity history in a narrow view.',
+    },
+    worked: 'The interface showed escalation history and acknowledgements. Overdue steps ran in a predictable order across rules.',
+    missed: 'Creating the same incident again erased its history and let the same escalation fire twice. One out-of-range delay could also block other alerts.',
+    note: 'Duplicate alerts capped 450 points at 350. The independent review advised against deployment.',
+  }],
+  ['[10,"Codex","gpt-6-sol","medium","matched","final",350,351,0.338533,"submitted",true,null,null,446,350,3,14,[[121,125],[157,170],[55,65],[50,60],[42,55],[21,25]],{"input":513151,"output":17696,"cached":480405,"reasoning":5269}]', {
+    worked: 'Migration preserved earlier activity, and a fresh restart recognized events that had already fired.',
+    missed: 'Two open instances could each send the same alert. Changing a displayed event could also change its saved history.',
+    note: 'The blind review awarded 446 points. An independent replay reproduced duplicate alerts and applied the 350 cap. Reviewers recommended holding deployment.',
+    screenNote: 'The reviewer checked the service and screen logic. No screenshots were recorded.',
+  }],
+  ['[10,"JiGinn","gpt-6-sol","max","matched","final",350,3400,2.4038628,"applied",true,true,true,446,350,4,14,[[117,125],[161,170],[53,65],[48,60],[47,55],[20,25]],{"input":434228,"output":177917,"cached":135424,"reasoning":146925,"delegates":{"requests":0,"input":0,"output":0,"cached":0,"reasoning":0,"usd":0}}]', {
+    worked: 'All 20 submitted tests passed. A clean restart preserved history, and acknowledging an incident stopped further steps in the same session.',
+    missed: 'Two instances opened on the same data could each send the same escalation. A routine save could also erase the rules for sending future alerts.',
+    note: 'The blind review awarded 446 points. An independent replay reproduced duplicate alerts and applied the 350 cap. The internal check missed critical defects, ruling out production use. An operator confirmed one permission during delivery.',
+    screenNote: 'The reviewer tested the service and screen models. No screenshots were recorded.',
+  }],
   ['[8,"Codex","gpt-6-luna","max","matched","final",498,213,0.01002717,"submitted",true,null,null,498,500,10,12,[[60,60],[180,180],[80,80],[109,110],[69,70]],{"input":209746,"output":10834,"cached":181827,"reasoning":5009}]', {
     worked: 'The report separated independent defects from related symptoms and identified where the evidence fell short.',
     missed: 'One test checked the number of results, but the report credited it with checking which item remained. One proposed validation step left the starting condition and success criterion unclear.',

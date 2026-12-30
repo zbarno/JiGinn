@@ -243,3 +243,18 @@ test('the RepoTriage report distinguishes equally scored configurations and revi
       ? 'provisional' : 'final')
   }
 })
+
+test('ChangeForge separates the independent replay ceiling from the internal readiness check', () => {
+  const task = development.find(t => t.name === 'ChangeForge')
+  const rows = Object.fromEntries(task.results.map(r => [r.profile, r]))
+  assert.equal(Object.keys(rows).length, 5)
+  const result = rows['JiGinn_gpt-6-sol_max']
+  assert.equal(result.ready, true)
+  assert.deepEqual([result.review.raw, result.review.cap, result.score], [446, 350, 350])
+  assert.match(result.review.note, /replay.*350.*production/)
+  assert.match(result.review.screenNote, /No screenshots/)
+  const matched = rows['Codex_gpt-6-sol_max']
+  assert.deepEqual([matched.review.raw, matched.review.cap, matched.score], [450, 350, 350])
+  assert.equal(matched.review.screens.base, 'codex/changeforge-sol-max')
+  assert.equal(new Set(task.results.map(r => r.review.missed)).size, 5)
+})

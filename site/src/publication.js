@@ -196,7 +196,7 @@ export const curated = [
     ],
   },
   {
-    number: 10, name: 'ChangeForge',
+    number: 10, name: 'ChangeForge', visual: true,
     topic: 'Incident history',
     stack: ['Python', 'unittest', 'JSON snapshots', 'SQL migrations'],
     problem: 'Atomic updates and crash recovery',

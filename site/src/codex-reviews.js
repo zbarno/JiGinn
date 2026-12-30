@@ -153,7 +153,8 @@ export const codexReviews = {
   ChangeForge: {
     worked: 'The escalation workflow preserved acknowledgements and history across ordinary restarts. Existing checks and independent verification passed.',
     missed: 'A rejected edit still reached storage. Restarting then duplicated events, leaving the history out of step with the response the user saw.',
-    note: 'Saving a rejected change capped 388 points at 350.',
+    note: 'Emitting the same event twice on restart capped 388 points at 350.',
+    screenNote: 'This review included no screenshots.',
     cap: 350,
     points: [
       ['Repository integration', 113, 125],
