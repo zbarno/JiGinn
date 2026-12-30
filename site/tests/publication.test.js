@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import { lstatSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -154,11 +155,12 @@ test('every imported breakdown uses its own raw points and the published group o
   }
 })
 
-function original(base, view) {
+function original({ base, sha256 }, view) {
   const file = 'public/benchmarks/' + base + '-' + view + '.png'
   assert.ok(lstatSync(file).isFile(), file)
   const image = readFileSync(file)
   assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file)
+  assert.equal(createHash('sha256').update(image).digest('hex'), sha256?.[view], file)
   return image.readUInt32BE(16)
 }
 
@@ -199,11 +201,13 @@ test('verified screenshots belong to the exact app, harness, model and effort sh
       assert.ok(!linked.has(screens.base), 'Repeated screenshot ' + screens.base)
       linked.add(screens.base)
       if (screens.context !== undefined) nonempty(screens.context)
+      const available = ['desktop', 'mobile'].filter(view => screens[view])
+      assert.deepEqual(Object.keys(screens.sha256).sort(), available, screens.base)
       const widths = {}
       for (const view of ['desktop', 'mobile']) {
         if (!Object.hasOwn(screens, view)) continue
         nonempty(screens[view])
-        widths[view] = original(screens.base, view)
+        widths[view] = original(screens, view)
       }
       assert.ok(widths.desktop || widths.mobile, screens.base)
       if (widths.desktop && widths.mobile) assert.ok(widths.desktop > widths.mobile, screens.base)

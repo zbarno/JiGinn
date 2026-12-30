@@ -66,7 +66,7 @@ function gallery(name, screens, grade) {
     button.dataset.zoomTitle = [name, view, grade].join(' · ')
     button.setAttribute('aria-label', 'Enlarge ' + view + ' screenshot of ' + name)
     button.setAttribute('aria-description', caption)
-    image.src = '/benchmarks/' + screens.base + '-' + view + '.png'
+    image.src = '/benchmarks/' + screens.base + '-' + view + '.png?v=' + screens.sha256[view]
   }
 }
 

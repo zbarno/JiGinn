@@ -234,15 +234,24 @@
           </details>
           <details>
             <summary>Can I use my own model?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Yes. Select a signed-in Codex or Claude Code CLI, or connect a local or hosted OpenAI-compatible chat endpoint. Use <code>/provider</code> to switch connections and <code>/model</code> to choose a model.</p>
+            <p>Yes. JiGinn checks sign-in and model lists without using inference tokens. Choose a signed-in Codex or Claude Code CLI, or connect a local or hosted OpenAI-compatible endpoint. Maximum quality is recommended. Review the exact model and reasoning level before saving.</p>
+            <p>Open <code>/settings</code> to preview a look, set approvals or change defaults for new assignments. Use <code>/provider</code> and <code>/model</code> for the current task. Your preferences alone cannot authorize changes to your project.</p>
+            <figure class="approval-example">
+              <button class="screenshot" type="button" data-open="zoom" data-zoom-title="JiGinn Settings" aria-label="Open the full-size settings example">
+                <img src="/terminal/settings.png" width="1000" height="700" loading="lazy" alt="JiGinn Settings shows GPT-6 Sol at max reasoning and a shared eight-call subagent allowance.">
+                <svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#maximize"></use></svg>
+              </button>
+              <figcaption><strong>Scripted example</strong> · The terminal shows an account that allows recursive delegation and screenshot sharing. You can decline either separately.</figcaption>
+            </figure>
           </details>
           <details>
             <summary>Can a Jig ask the model for help while it runs?<svg class="icon plus" aria-hidden="true"><use href="/icons/ui.svg#plus"></use></svg></summary>
-            <p>Delegation is off by default. Enabling it lets the author Jig and its subprocesses send text and files from the sandbox to your signed-in OpenAI subscription through Rust. Only enable it for material you can share.</p>
-            <p>Set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Parallel tasks can each receive different files, questions and observations. Results return in the order requested.</p>
+            <p>First launch recommends subagents. You choose whether to enable them. Enabling them lets the author Jig and its subprocesses send text and files from the sandbox to your signed-in OpenAI subscription through Rust. Only enable it for material you can share.</p>
+            <p>Yes allows eight extra calls. Set <code>JIGINN_DELEGATE_CALLS=4</code> when starting a new run to allow up to four extra calls across the whole assignment. Each task uses one call. Parallel tasks can each receive different files, questions and observations. Results return in the order requested.</p>
             <p>Delegates inherit the primary model and reasoning effort. Use <code>/delegates</code> before a new assignment to change either setting for routine, standard, complex or exceptional work. A Jig can request one of those levels. The provider stays the same.</p>
-            <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access, provider credentials or further model calls.</p>
-            <p>For visual questions, also enable <code>JIGINN_DELEGATE_IMAGES=1</code> before starting. With a compatible model, a Jig can send selected PNGs, keep the app open and test the answer against the same live session. Visible text goes with the image. Only enable this for content you can share.</p>
+            <p>A Jig calls <code>agents.ask</code> for a text answer. With <code>agents.run</code>, the model writes a Python program. Rust runs it in a separate sandbox with copies of only the supplied files. It has no network access or provider credentials.</p>
+            <p>With recursive delegation enabled, that program can ask another agent for help or a separate proposal. One additional level shares the same call budget. For automation, use <code>JIGINN_DELEGATE_RECURSIVE=1</code> with a call allowance.</p>
+            <p>For visual questions, allow screenshot sharing in Tools &amp; MCP or set <code>JIGINN_DELEGATE_IMAGES=1</code> before starting. With a compatible model, a Jig can send selected PNGs, keep the app open and test the answer against the same live session. Visible text goes with the image. Only enable this for content you can share.</p>
             <p>Only actual file edits become proposals. Printing a patch leaves the files unchanged. The calling Jig decides which changes to apply.</p>
             <p>The next author Jig can use <code>agents.previous</code> to inspect its parent’s saved answer or proposed edits without spending another model call. Applying changes to your project still requires independent review.</p>
           </details>

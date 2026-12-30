@@ -11,6 +11,10 @@ const showModel = new Set(scored.map(({ result }) => {
   return model + ' · ' + effort
 })).size > 1
 
+function capture(screens, view) {
+  return '/benchmarks/' + screens.base + '-' + view + '.png?v=' + screens.sha256[view]
+}
+
 function views(screens) {
   return ['desktop', 'mobile'].filter(view => screens?.[view])
 }
@@ -119,7 +123,7 @@ test('each score opens its own findings, marks, caps and original captures', asy
       await expect(button).toHaveAccessibleDescription(review.screens[view])
       const image = button.locator('img')
       await expect(image).toHaveAttribute('alt', review.screens[view])
-      await expect(image).toHaveAttribute('src', '/benchmarks/' + review.screens.base + '-' + view + '.png')
+      await expect(image).toHaveAttribute('src', capture(review.screens, view))
       await image.evaluate(img => img.decode())
     }
     await page.keyboard.press('Escape')
@@ -179,7 +183,7 @@ for (const [width, height] of [[320, 568], [568, 320], [1280, 900]]) {
         await page.keyboard.press('Enter')
         const grade = result.score + '/500' + (result.status === 'final' ? '' : ' · ' + result.status)
         await expect(zoom).toHaveAccessibleName([task.name, harness, model, effort, view, grade].join(' · '))
-        await expect(zoom.locator('img')).toHaveAttribute('src', new URL('/benchmarks/' + screens.base + '-' + view + '.png', page.url()).href)
+        await expect(zoom.locator('img')).toHaveAttribute('src', new URL(capture(screens, view), page.url()).href)
         await expect(zoom.locator('#zoom-description')).toHaveText(screens[view])
         await expect(zoom.locator('[data-close]')).toBeInViewport()
         expect(await zoom.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
@@ -247,7 +251,7 @@ test.describe('touch reviews', () => {
       await expect(zoom).toBeVisible()
       const { harness, model, effort } = profiles[result.profile]
       await expect(zoom.locator('#zoom-title')).toContainText([task.name, harness, model, effort, view].join(' · '))
-      const source = new URL('/benchmarks/' + screens.base + '-' + view + '.png', page.url())
+      const source = new URL(capture(screens, view), page.url())
       await expect(zoom.locator('img')).toHaveAttribute('src', source.href)
       await expect(zoom.locator('.step-controls')).toBeHidden()
       await zoom.locator('[data-close]').tap()

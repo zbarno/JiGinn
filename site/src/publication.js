@@ -36,6 +36,7 @@ export const curated = [
         review: {
           screens: {
             base: 'jiginn/opsboard-luna-medium',
+            sha256: { desktop: '5c25f4ec9eedb112e634380f177f0a03ded6b3a9de3a1d6531cf7f9e3310310b', mobile: '5bcc5adc3771eace7a1e48d7c089d467f05a4aef9fea80ecd9ced6cb9e581289' },
             desktop: 'A dark incident board with the payment authorization failure and its timeline open.',
             mobile: 'A blocked notification incident and an unresolved dependency warning below the list.',
             context: 'These screenshots show the saved version assessed in staging.',

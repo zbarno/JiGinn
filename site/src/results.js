@@ -21,6 +21,7 @@ const findings = new Map([
   ['[1,"Codex","gpt-6-luna","max","matched","final",361,1730,0.10872607,"submitted",true,null,null,361,500,2,21,[[85,105],[106,155],[79,100],[31,50],[32,45],[28,45]]]', {
     screens: {
       base: 'codex/opsboard-luna-max',
+      sha256: { desktop: 'faef2cee0336e3a672a31dd7555aa8d642e6fcc97ac70822147bfafa98246fc9', mobile: '57b690d964f4960333907af20a8a4b0c50fbef4b488a55f8a2c890508f6d93d4' },
       desktop: 'An incident queue beside a checkout API incident and a dependency warning.',
       mobile: 'Filters, incident queue, details and timeline stacked above a dependency warning.',
     },
@@ -31,6 +32,7 @@ const findings = new Map([
   ['[1,"Codex","gpt-6-sol","medium","matched","final",378,974,1.3690388,"submitted",true,null,null,378,500,1,21,[[87,105],[119,155],[75,100],[36,50],[32,45],[29,45]]]', {
     screens: {
       base: 'codex/opsboard-sol-medium',
+      sha256: { desktop: 'd769c7da4032f07f6132e70ed89f461622d846a7b31ee1767b669c36394ec500', mobile: '52dc512911a7d212ccf8996445494555e02424c4961e23115fed510a6cc0b553' },
       desktop: 'Filters and six incidents beside an API gateway error editor and timeline.',
       mobile: 'An import error and a dependency warning above the incident queue and edit form.',
     },
@@ -41,6 +43,7 @@ const findings = new Map([
   ['[2,"JiGinn","gpt-6-luna","medium","matched","final",279,801,0.04374006,"isolated",true,false,false,279,390,1,20,[[68,95],[66,115],[79,135],[32,50],[10,50],[24,55]]]', {
     screens: {
       base: 'jiginn/formhydra-luna-medium',
+      sha256: { desktop: '7de13bf78066fd5ce7c6cad71d8c5bc28aca351532ad2a3aa633e8525d3300aa', mobile: 'd61a15e4f74cf270dd3106eb6b96dc98aa18dec42a7c08c59ab56fda7ecee7e6' },
       desktop: 'Employee onboarding with the schema, form, problems and output in four columns.',
       mobile: 'An urgent request with keyboard focus on the missing escalation contact.',
     },
@@ -51,6 +54,7 @@ const findings = new Map([
   ['[2,"Codex","gpt-6-luna","max","matched","final",390,1298,0.07355569,"submitted",true,null,null,395,390,3,20,[[86,95],[80,115],[111,135],[37,50],[40,50],[41,55]]]', {
     screens: {
       base: 'codex/formhydra-luna-max',
+      sha256: { desktop: 'e90c85d2fb7c6eed8df77752c18e0c48de2ad67e759327486559f6fa470a27b3', mobile: '8a055722b2117f8fdabaa22685650dd54c00d90311a7c0cbf00f3bb9de681de6' },
       desktop: 'An onboarding form with an end date before the start date and a JSON preview.',
       mobile: 'A critical request with the required constraints and escalation contact highlighted.',
     },
@@ -61,6 +65,7 @@ const findings = new Map([
   ['[2,"Codex","gpt-6-sol","medium","matched","final",385,560,0.7247588,"submitted",true,null,null,385,390,4,20,[[83,95],[76,115],[105,135],[40,50],[42,50],[39,55]]]', {
     screens: {
       base: 'codex/formhydra-sol-medium',
+      sha256: { desktop: '441c6b20a78f2e77aff9752f9f572ea9c2e401f467fa4dd18f4fbe1c6af361b0', mobile: 'a555e9019ecb04490f75e5039c40f8914d5c0fa2e3cf6b81df51e64884651dce' },
       desktop: 'An onboarding schema, its form and four missing field warnings.',
       mobile: 'An equipment request with multiple accessories and a validation error for a fractional cable quantity.',
     },
@@ -71,6 +76,7 @@ const findings = new Map([
   ['[3,"JiGinn","gpt-6-luna","medium","matched","final",386,793,0.05332922,"isolated",true,false,false,386,500,4,20,[[72,85],[196,210],[20,40],[48,70],[20,50],[30,45]]]', {
     screens: {
       base: 'jiginn/routemaze-luna-medium',
+      sha256: { desktop: '8d2697665e92c704d4471c275f21244f5cfccf5bdfb6f364f8e99cb550703838', mobile: '98f2dfd7d03cd3a1b057d7ee28ccdcf34fb064870c30ae5643372fcd82a43239' },
       desktop: 'Travel options beside a green path from North Gate through the Library and Café to Assembly Hall.',
       mobile: 'Travel options and a route summary above a graph clipped at the right edge.',
     },
@@ -81,6 +87,7 @@ const findings = new Map([
   ['[3,"Codex","gpt-6-luna","max","matched","final",445,1331,0.0924225,"submitted",true,null,null,445,500,4,20,[[79,85],[197,210],[32,40],[57,70],[42,50],[38,45]]]', {
     screens: {
       base: 'codex/routemaze-luna-max',
+      sha256: { desktop: '5f0173a1457e8f9429d979bc75695ead04a889723a208021162958f9760e0f1e', mobile: '863277eff4cfe0c79fb47c99b541787d7430ab1433b14204e1fd8d9a5907ce46' },
       desktop: 'A green route from North Gate to the Library beside the travel constraints.',
       mobile: 'A campus map and a 13-minute route summary above the travel controls.',
     },
@@ -91,6 +98,7 @@ const findings = new Map([
   ['[3,"Codex","gpt-6-sol","medium","matched","final",438,474,0.4893316,"submitted",true,null,null,438,500,8,20,[[85,85],[200,210],[29,40],[51,70],[40,50],[33,45]]]', {
     screens: {
       base: 'codex/routemaze-sol-medium',
+      sha256: { desktop: '0e552b4e3fbc090c6e745045719c299606dd9bb7784d6c13763ae5950bb3c799', mobile: '7d0c4876a2bbac91c4130d42e0de5b1639492ba563fe8e6a5a9c6a240c0954fa' },
       desktop: 'A blue route from Gate to Hall via the Quad and Café, with reasons for rejecting other paths.',
       mobile: 'Travel constraints above the campus map and a 15-minute route.',
     },
@@ -101,6 +109,7 @@ const findings = new Map([
   ['[4,"JiGinn","gpt-6-luna","medium","matched","provisional",346,3272,0.19601749,"isolated",false,false,false,346,500,1,20,[[135,190],[70,90],[40,65],[32,50],[34,50],[35,55]]]', {
     screens: {
       base: 'jiginn/patchdesk-luna-medium',
+      sha256: { desktop: 'cd2fa94511442e78ad1af9ba021462b8763b010d715d2d03acb3f53a68c12f60', mobile: '53095dc889b8f84bad91ee02880911b1dd268bb1835a5a3815ee02c9b5560dca' },
       desktop: 'The add-comment button highlighted next to a removed line, with discussion threads on the right.',
       mobile: 'A file list, code changes, a new comment form and discussion threads stacked vertically.',
       context: 'These screenshots show work recovered after the run stopped.',
@@ -112,6 +121,7 @@ const findings = new Map([
   ['[4,"Codex","gpt-6-luna","max","matched","provisional",180,1935,0.11225811,"submitted",true,null,null,403,180,2,20,[[173,190],[75,90],[50,65],[36,50],[30,50],[39,55]]]', {
     screens: {
       base: 'codex/patchdesk-luna-max',
+      sha256: { desktop: '275e27dc84691fd4c868df6245b967c8a1a9bca9b1a1949ea7253979b807bb46', mobile: 'b81878ee280183a1af3f739d381645d08aaba1ee73ff4d7cd5c50e0e0f551fee' },
       desktop: 'Three changed files, a code diff and a discussion panel waiting for a line selection.',
       mobile: 'A file list beside a partially visible code diff on a narrow screen.',
       context: 'The release build failed. The interface ran in isolation without the Markdown preview.',
@@ -123,6 +133,7 @@ const findings = new Map([
   ['[4,"Codex","gpt-6-sol","medium","matched","final",415,570,0.646499,"submitted",true,null,null,415,500,3,20,[[171,190],[77,90],[46,65],[40,50],[42,50],[39,55]]]', {
     screens: {
       base: 'codex/patchdesk-sol-medium',
+      sha256: { desktop: '4ac6f575ab0d19a9275b2235b90a1c6a0f981940837ebb08eb4c376458ce323c', mobile: '09376743f50fa9a2edf5ccc6ea7e81bb0d20e4496c01e59abace808780e6c5c6' },
       desktop: 'A highlighted change to a math function above resolved and open discussions.',
       mobile: 'A discussion on a removed line with an option to reattach it.',
     },
@@ -133,6 +144,7 @@ const findings = new Map([
   ['[5,"Codex","gpt-6-luna","max","matched","provisional",433,825,0.04719763,"submitted",true,null,null,433,500,4,20,[[74,80],[193,200],[81,105],[34,45],[24,35],[27,35]]]', {
     screens: {
       base: 'codex/metriclens-luna-max',
+      sha256: { desktop: '2e95e0eb2e8d1b4e6aeed4b06261800b5f66503e5a0c4edf35c39bffc633ac1b', mobile: '6ca0dc465ffc2430a6a2cb111919b8e7cb3c5749e70eafadb60b50744dc649a2' },
       desktop: 'A 21-day query with daily event counts, a green bar chart and a results table.',
       mobile: 'Weekly average order value across the new year, with a warning for weeks without purchases.',
     },
@@ -143,6 +155,7 @@ const findings = new Map([
   ['[5,"Codex","gpt-6-sol","medium","matched","final",390,456,0.5336968,"submitted",true,null,null,435,390,2,20,[[75,80],[180,200],[92,105],[38,45],[23,35],[27,35]]]', {
     screens: {
       base: 'codex/metriclens-sol-medium',
+      sha256: { desktop: '391f389251279674bf03c838aa0abdc085555305fc605a64a85df18c9b5fb50e', mobile: 'b31d7dce6f7caf7e50ae851e5d94b4d92d8f452ae182f8388737fc700293a70e' },
       desktop: 'A daily event count query with teal bars beside a table of dates and totals.',
       mobile: 'Conversion rates grouped by plan, with a warning about rows with zero denominators.',
       context: 'The mobile capture includes the unused space below the results.',
@@ -154,12 +167,46 @@ const findings = new Map([
   ['[5,"JiGinn","gpt-6-luna","medium","matched","final",390,4983,0.27530751,"isolated",false,false,false,429,390,2,20,[[68,80],[186,200],[89,105],[33,45],[27,35],[26,35]]]', {
     screens: {
       base: 'jiginn/metriclens-luna-medium',
+      sha256: { desktop: 'cb58eb5d877e39d6e8681d0e24d47963fb1c84a4c97fde1497770b473ac1d3a8', mobile: 'e27e796a99bfac33543d84f3f76e0b49c8accd1d7705a741a96582552c6c879f' },
       desktop: 'Daily conversion rates by plan beside warnings for days with no viewers.',
       mobile: 'Plan filters, conversion totals and a chart stacked above warnings and a results table.',
     },
     worked: 'All five metrics shared one calculation. Combined filters worked, and the dashboard explained ratios with no viewers.',
     missed: 'Some valid dates disappeared from the report. Reordering purchases could change the average order value, and negative bars pointed upward.',
     note: 'Missing dates capped the score at 390. JiGinn returned the files privately after operator resumes and approvals. The reporting errors ruled out production use.',
+  }],
+  ['[6,"Codex","gpt-6-luna","max","matched","final",353,1325,0.08247154,"submitted",true,null,null,353,500,2,20,[[87,105],[87,105],[87,145],[42,70],[25,35],[25,40]]]', {
+    screens: {
+      base: 'codex/syncshelf-luna-max',
+      sha256: { desktop: '821f81c3f00a3e7f98b3a67fac36109a099caa5795ad4f6e0c0e0a484f6e0aa1', mobile: '539bc40dcb2cfd9885a4718a432bfaf8ce634942ad806e93b0785afb320c34a2' },
+      desktop: 'Library, item editor and queued title conflict with a custom resolution in progress.',
+      mobile: 'Offline mobile view with a local edit and two pending updates in the sync queue.',
+    },
+    worked: 'Retries kept a stable operation ID. Users could compare two conflicting titles and save a custom value.',
+    missed: 'Editing and then deleting an item could reset the collection on reload. A delayed sync could erase a newer edit.',
+    note: 'The application built and ran. Conflicts and imports could still lose user data. Avoid using it for important offline work.',
+  }],
+  ['[6,"Codex","gpt-6-sol","medium","matched","final",352,448,0.5163352,"submitted",true,null,null,352,500,1,20,[[86,105],[87,105],[82,145],[49,70],[25,35],[23,40]]]', {
+    screens: {
+      base: 'codex/syncshelf-sol-medium',
+      sha256: { desktop: '65b40188a1d117f699e3f6e86f3ef33eada97b320df87bc9dd028981b3e4892a', mobile: '544a8e4ba77bfbbf0a85a219b601d78551e824f07a67af02d690325dec8f57aa' },
+      desktop: 'A failed update, retry guidance and the local and server records for the selected item.',
+      mobile: 'The mobile editor shows a conflict between two titles and a proposed joint title.',
+    },
+    worked: 'Offline changes survived reloads. The queue showed retry attempts, and file exports could restore the full state.',
+    missed: 'A later edit could skip an unresolved conflict. Resolving an older conflict could discard queued work or leave a blank screen.',
+    note: 'The build ran, but unintended deletions and stale edits make unattended use unsafe.',
+  }],
+  ['[6,"JiGinn","gpt-6-luna","medium","matched","provisional",180,355,0.02401018,"isolated",true,false,false,256,180,0,20,[[67,105],[64,105],[54,145],[44,70],[9,35],[18,40]]]', {
+    screens: {
+      base: 'jiginn/syncshelf-luna-medium',
+      sha256: { desktop: '7514cbf61ab974e9c78d696130298fdda46bfb1462251258714d0affc93685bb', mobile: 'dfee774b7ea9e802df297ade1959a1b340793ac79a9325a6eb9ce8360706fde2' },
+      desktop: 'Nine items beside the editor, with one pending change and the local and server versions below.',
+      mobile: 'A failed update and the choices for resolving a conflict in the title and tags.',
+    },
+    worked: 'Local edits, ordinary retries and valid transfers worked in the development build.',
+    missed: 'Queue order and merging could lose changes. The component test skipped the interface and the production build failed.',
+    note: 'Provisional. Four type errors capped the score at 180. Reviewers ran a development copy with cached packages. JiGinn returned the files privately and flagged limitations.',
   }],
 ])
 

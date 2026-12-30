@@ -14,6 +14,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/opsboard',
+      sha256: { desktop: '28885daff9b01bc8dead30a19c90ea5e4704b439451f5d5bbe79d2bbd8be720a', mobile: '5ed23a1f51ec60469fcb62fb247d93c6e9def7d44db6c53c04d37175a38deb65' },
       desktop: 'The incident queue beside an editor and activity timeline.',
       mobile: 'A blocked incident and its dependency warning below the queue.',
     },
@@ -33,6 +34,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/formhydra',
+      sha256: { desktop: '0125cba3ad527d9bd09f5401c5bcb6fc50f45b59b2a0604ca79b0da508c47b70', mobile: '8d553e76ebf2b58c47862d93f6f47fdca7dd2933ec5c825b2661224efcfae3e4' },
       desktop: 'The onboarding form with a field list, validation messages and output preview.',
       mobile: 'The same onboarding form with the field list above the live preview.',
     },
@@ -50,6 +52,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/routemaze',
+      sha256: { desktop: '43a6dfbbd728389ffb70e971cd3c2cfd9b5c09a8264817cef1087c6a113da512', mobile: 'a51d2b4079122a41c8ae2499d60695b258973dc7156ee3d0bad30a5eb2393986' },
       desktop: 'A campus map with the selected route and a list of rejected paths.',
       mobile: 'Route settings and the campus graph in a single column.',
     },
@@ -69,6 +72,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/patchdesk',
+      sha256: { desktop: '1320c17d4b42793b9a54e2586dfde02054b46d9727a674109b4c28eb0f19e62e', mobile: '769eb207d3cfbd90632a605210bd7f712c4ae2b35ce894ede1303e4febcd2b43' },
       desktop: 'An isolated code review component with a file list, changes and discussion threads.',
       mobile: 'The isolated component with file changes and the discussion stacked vertically.',
       context: 'The reviewer opened this component with sample data. The full app did not start.',
@@ -89,6 +93,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/metriclens',
+      sha256: { desktop: 'ba92ea6cad6832b676d82bd98e1fd64510d2455dd5ef57d6d9764743e283a7af', mobile: '9097e2410493a47ecbceae90b331aab4580a2b19482db28f6306c104a23d7f43' },
       desktop: 'Filters, headline counts, a daily activity chart and its supporting rows.',
       mobile: 'Dashboard filters and metrics above a narrow chart and data table.',
     },
@@ -108,6 +113,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/syncshelf',
+      sha256: { desktop: '80ce10bc67cb89890e4b0b2457bca5ed1d259043da18112690113b20c5f2b74f', mobile: 'b43953fc80e383ddd49281b5fab41b29d1ce384f2f6aea1ab3b4cbd87f9678c5' },
       desktop: 'A book collection beside the item editor, sync queue and conflict panel.',
       mobile: 'The collection, selected book and sync controls in a vertical layout.',
     },
@@ -127,6 +133,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/assumptionforge',
+      sha256: { desktop: '09fe2a0fe66f8796bcd50a60637bda2253caeaa51713b588efb43311d4812483', mobile: 'e6a5c48dac58cfdc5894e9576a41f9f5fa14de548a55ac5e45fc21bd28ed815f' },
       desktop: 'A document queue with the selected proposal, reviewer decisions and activity.',
       mobile: 'The team list and document queue in a narrow viewport.',
     },
@@ -185,6 +192,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/needlework',
+      sha256: { desktop: 'a2faec82eb28a888ab6d358904b6b4b412a9c9e44fb71476d0d30386cfbf208b', mobile: '5c00936db14780c913654df87e50852cdce950e1443a7225575314c6db5c0b51' },
       desktop: 'The final development preview with source text, rendered output and editing controls.',
       mobile: 'The preview with source, input values and rendered output stacked vertically.',
       context: 'These captures show the third development preview. The production build failed.',
@@ -203,6 +211,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/afterledger',
+      sha256: { desktop: '98d9fd7b069c6a870475bd2b0ead51667dae504d27cd473f7d75ad6f5f72fbdd', mobile: 'fc3d9ed1e76c110c58605622060d5d3e8fb6da1e4821061664eb4e7b304a9b56' },
       desktop: 'A correction with earlier and later royalty balances and a list of changes.',
       mobile: 'The event history and two balance views stacked for a phone.',
     },
@@ -222,6 +231,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/switchyard',
+      sha256: { desktop: 'b23c635ae3e8c541d5dd770a3574a80e8fb217555323638a895c946d79b225d5', mobile: 'f6dbff7e08b45192dff4bc37eeb15fa59cfb39ef878a7a6b5671491516f57785' },
       desktop: 'A freight dispatch preview showing chosen routes and a time grid.',
       mobile: 'The dispatch request above the proposed schedule and time grid.',
       context: 'These captures show the development preview. The production build failed.',
@@ -242,6 +252,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/confluence',
+      sha256: { desktop: 'dc6b9f75bbcdbca9322034c635639af31df8ffd59be11578d7965a423f84a77d', mobile: '8653870d712e34ec413a355cbd8e095c16732ac500b8ff90c73e780a1ffa3135' },
       desktop: 'An incident consolidation preview above the board and selected incident.',
       mobile: 'A consolidation preview, incident queue and details on a phone.',
     },
@@ -259,6 +270,7 @@ export const codexReviews = {
     ],
     screens: {
       base: 'codex/escrow',
+      sha256: { desktop: '90b6ed5721738a7ab0cc236fe6f1cdbe83268f46f3c1e8ad2fcd947d4e5e07cd', mobile: '9efaa893d19d132e25b40b09c6c45af1f4dcc4684207a21e645f4f0638536e2c' },
       desktop: 'Royalty balances, event history and controls for reserving and releasing funds.',
       mobile: 'The comparison and payment controls in a single column.',
     },
