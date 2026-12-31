@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mergeResults } from '../import-results.js'
+import { snapshot } from '../import-results.js'
 import { cacheRate, costPerPoint } from '../src/usage.js'
 import { development } from '../src/publication.js'
 import updates from '../src/results.json' with { type: 'json' }
@@ -44,13 +44,13 @@ test('usage cannot expose private fields or inconsistent counts', () => {
     { delegates: { ...delegates, usd: row.usd + 1 } },
     { delegates: { ...delegates, cached: 0, input: usage.input } },
     { delegates: { ...delegates, output: usage.output + 1 } },
-  ]) assert.throws(() => mergeResults([], [{ ...row, usage: { ...usage, ...change } }]))
+  ]) assert.throws(() => snapshot([{ ...row, usage: { ...usage, ...change } }]))
 })
 
 test('a replacement cannot inherit token counts from an older score', () => {
   const row = updates[0]
   const { usage, ...legacy } = row
-  assert.deepEqual(mergeResults([row], [legacy]), [row])
+  assert.deepEqual(snapshot([legacy]), [legacy])
   const replacement = { ...legacy, seconds: legacy.seconds + 1 }
-  assert.deepEqual(mergeResults([row], [replacement]), [replacement])
+  assert.deepEqual(snapshot([replacement]), [replacement])
 })

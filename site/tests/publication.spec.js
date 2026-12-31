@@ -323,7 +323,7 @@ test.describe('score explanations by touch', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
   test('benchmark names open the right details on touch and reset scroll', async ({ page }) => {
     const dialog = page.getByRole('dialog')
-    for (const { name, problem, why } of development) {
+    for (const { name, problem, why } of development.filter(t => t.results.length)) {
       await page.locator('.spec button').filter({ hasText: name }).tap()
       await expect(dialog).toHaveAccessibleName(name)
       await expect(dialog.getByRole('heading', { name: problem, exact: true })).toBeInViewport()
@@ -339,7 +339,7 @@ test.describe('score explanations by touch', () => {
 })
 
 test('every benchmark names the engineering problem, individual checks and technologies', async ({ page }) => {
-  for (const [index, task] of development.entries()) {
+  for (const [index, task] of development.filter(t => t.results.length).entries()) {
     const trigger = page.locator('.spec button').nth(index)
     await trigger.press('Enter')
     const dialog = page.getByRole('dialog', { name: task.name })
@@ -360,9 +360,12 @@ test('How we measure explains scoring separately from the benchmarks', async ({ 
   await trigger.press('Enter')
   const method = page.getByRole('dialog', { name: 'How we measure' })
   await expect(method).toContainText('out of 500')
-  await expect(method).toContainText('Historical staging')
+  await expect(method).toContainText('Independent reviewers')
+  await expect(method).toContainText('The lowest applicable cap sets the maximum')
   await expect(method).toContainText('no product to assess scores zero')
-  await expect(method).toContainText('grading infrastructure failure leaves the result ungraded')
+  await expect(method).toContainText('latest valid score')
+  await expect(method).toContainText('match the model and reasoning effort on the same task')
+  await expect(method).not.toContainText(/historical staging|provisional|restricted|readiness|autonomous completion|workspace/i)
   for (const task of development) await expect(method).not.toContainText(task.name)
   await method.getByRole('region').press('End')
   await expect(method.locator('p').last()).toBeInViewport()

@@ -34,31 +34,15 @@ The [scene animations](src/sky.js) use the illustrations’ native coordinates. 
 
 [src/publication.js](src/publication.js) supplies the release and benchmark data. Set `release` to `null` for **Release info** and the [starter spec](public/reading-list.md). To show **Get JiGinn**, provide a `version`, a Linux `platform` including architecture and an HTTPS `url` for the binary or archive.
 
-- Keep the reviewed baseline in `curated`. Give each specification open to updates its stable public `number`. The restricted record has no import key.
-- Give each entry in `development` a name and a short application `topic`. Name the general engineering challenge in `problem`. In `why`, pose the question a developer needs to solve and identify the constraint that makes it difficult. Put scenario details in `checks` and list the verified technology `stack`.
-- Each result has a `profile`, grade `status`, `score`, `review`, full-run `seconds` and estimated API cost in `usd`. Round time to the nearest second. Preserve provisional and restricted labels.
-- Always include `usd`. Supply a nonnegative number for a complete estimate or `null` when usage or pricing is incomplete. The table shows **Unknown** for `null`. Reserve `0` for a confirmed zero estimate.
-- Identify the work in `source`, including historical staging, privately returned changes or an applied product. Record `autonomous`, `applied` and `ready` separately as booleans or null for unknown. An unsuccessful run with no product gets 0 and a reason. For grading infrastructure failures, retain any prior qualifying grade or show an ungraded row with a null score.
+Publish a complete snapshot with `npm run import:results -- /path/to/publication.json`. Keep the private evaluation files outside this repository. Version 2 includes the latest independently established measurement for each specification, harness, model and reasoning level. Updating the snapshot removes withdrawn measurements. Preserve low grades and verified failures. Missing submissions receive zero. Skip cancellations, diagnostic copies, incomplete assessments and invalid environments until resolved.
 
-In the [score explanations](src/codex-reviews.js), record what worked and what fell short. Where a breakdown exists, group the marks into categories totaling 500 available points. Mark unassessed credit with `null`. The displayed score uses the lower of the raw total and any applicable cap. Explain caps and qualifications in `note`.
+[Specifications](src/specifications.json) provide the engineering question, checks, stack and public group weights. [Results](src/results.json) include the raw total, lowest applicable cap, score, elapsed seconds, estimated inference cost in USD and available token counts. Include delegate consumption in totals. Use null for unknown costs and counts. External grading is separate.
 
-**Quality & cost** shows US cents per point using the full estimated cost divided by the displayed score after any cap. A zero score has no cost per point. **Token efficiency** shows rounded counts and the share of input served from cache. Select a score for exact counts. Cached input and reasoning output are subsets. Totals include delegates, retries and internal reviews, and exclude independent grading.
+For each new measurement, independently review its explanation and captures in [findings](src/findings.json). Use its opaque measurement ID and the SHA-256 of the exact imported JSON row as `binding`. Describe the strengths, failures and reason for a binding cap. A changed measurement needs a fresh review.
 
-**How we measure** explains the review process and grade labels. Hover over or focus a score to preview the findings. Select it for the full review. Escape closes the current dialog or preview. See [AGENTS.md](AGENTS.md) for publication checks.
+Use original PNGs from the exact reviewed product. Verify the SHA-256 of both phone and desktop views, retain alt text and inspect for sensitive details before copying to `public/benchmarks/`. Explain missing views. Remove unused captures. The build rejects mismatched rows and images.
 
-### Refresh scores
-
-Run `npm run import:results -- /path/to/publication.json` in `site/` with the independently checked, latest public measurements. Keep the input and full histories outside the repository. This manual command updates [src/results.json](src/results.json). The site bundles it at build time.
-
-The input is an array with one row per specification number, harness, model and reasoning effort. Only matched profiles qualify here. Missing rows keep their prior result. Identical baseline measurements keep their verified review and screenshots. A replacement gets a new summary from the category counts, raw points, cap and qualifications. A grade of zero remains visible. Omit ungraded infrastructure failures from this file.
-
-Supply the optional numeric `usage` object from the same run as the score. Include `input`, `output`, `cached` and `reasoning`. Use null for unreported cached or reasoning counts. If measured, `usage.delegates` contains the same four counts plus `requests` and `usd`. Keep this subset within the run totals. Use the importer’s canonical key order for reviewed rows. A replacement without usage has no counters. Reimporting an identical legacy record keeps its counts. Never import receipts or logs.
-
-For assessed work, optional `points` contains one `[earned, maximum]` integer pair per group in the order of the [public Codex breakdown](src/codex-reviews.js). The maxima must match that breakdown and total 500. Earned points must total `raw` before any cap. The site supplies the labels. Omit `points` when no breakdown is available or no product exists. A changed breakdown requires a fresh review before the site shows specific findings again.
-
-Attach reviewed findings and screenshots in [src/results.js](src/results.js). Use `JSON.stringify(Object.values(row))` on the imported row as the key. Keep the original approved PNGs in `public/benchmarks/` and set `screens.base` to the lowercase harness and configuration, for example `jiginn/opsboard-luna-medium`. Include a `desktop` or `mobile` caption for each verified view, matching the `-desktop.png` or `-mobile.png` suffix. Copy the SHA-256 digest for each approved PNG from its review receipt to `screens.sha256.desktop` or `screens.sha256.mobile`. The build checks the actual files and each image URL changes with its digest. Every graded interface needs both views. If a safe capture is unavailable, omit that view and explain why in `screenNote` on the review. Omit `screens` when neither view is available. Describe limitations of published captures in `screens.context`.
-
-Check the diff, each model identifier, score, cost, time and delivery status against the authorized export. Run the build and browser tests before committing. Publishing remains a separate manual step.
+Run the production build and browser tests, compare the complete export and review the diff before committing.
 
 ## Deploy manually
 

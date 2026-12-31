@@ -1,6 +1,14 @@
 const exact = new Intl.NumberFormat('en-US')
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 })
 
+export function elapsed(seconds) {
+  if (seconds == null) return '—'
+  const hours = Math.floor(seconds / 3600)
+  const minutes = Math.floor(seconds / 60) % 60
+  const pad = n => String(n).padStart(2, '0')
+  return hours + ':' + pad(minutes) + ':' + pad(seconds % 60)
+}
+
 export function costPerPoint({ usd, score }) {
   if (!score) return '—'
   if (usd == null) return 'Unknown'
@@ -53,7 +61,7 @@ export function showUsage(result) {
   const reading = box.parentElement
   // Lead with consumption when the visitor opens a score from the token view.
   const tokens = document.querySelector('.runs').dataset.view === 'tokens'
-  reading.insertBefore(box, reading.querySelector(tokens ? '#score-delivery' : '#score-note'))
+  reading.insertBefore(box, reading.querySelector(tokens ? '#worked-title' : '#score-note'))
   const list = box.querySelector('dl')
   list.replaceChildren()
   const rate = cacheRate(usage)
@@ -67,6 +75,7 @@ export function showUsage(result) {
   } else {
     metric(list, 'Token counts', 'Unavailable')
   }
+  metric(list, 'Elapsed time', elapsed(result.seconds))
   metric(list, 'Estimated cost', usd == null ? 'Unknown' : '$' + usd.toFixed(8))
   metric(list, 'Cost per point', costPerPoint(result))
   const delegates = usage?.delegates

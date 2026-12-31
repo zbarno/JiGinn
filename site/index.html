@@ -162,7 +162,7 @@
         <div class="center">
           <p class="eyebrow"><svg class="icon chart-no-axes-column" aria-hidden="true"><use href="/icons/ui.svg#chart-no-axes-column"></use></svg> Benchmarks</p>
           <h2 id="bench-title"><span id="bench-match">Same model.</span> <span class="gradient">Different harness.</span></h2>
-          <p class="intro" id="study-model">GPT-6-Luna · Medium reasoning effort · Scores out of 500</p>
+          <p class="intro" id="study-model">Independent scores out of 500</p>
         </div>
         <div class="comparison">
           <div class="versus">
@@ -178,7 +178,7 @@
             </div>
             <button class="text-link" data-open="method">How we measure <svg class="icon arrow-right" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"></use></svg></button>
           </div>
-          <p id="score-help">Select a benchmark to see its tests. Hover or focus a score for highlights. Select it for the review, tokens and screenshots.</p>
+          <p id="score-help">Select a benchmark to see its tests. Hover or focus a score for highlights. Select it for the breakdown and available screenshots.</p>
           <div class="bench-tools">
             <div class="bench-switch" role="group" aria-label="Benchmark view">
               <button type="button" data-view="quality" aria-pressed="true" aria-controls="benchmark-table">Quality &amp; cost</button>
@@ -201,7 +201,7 @@
               </tr>
             </thead>
           </table>
-          <p class="bench-footer">Time (h:mm:ss) includes checks and approval waits. Tokens and estimated API cost (USD) include retries, delegates and internal reviews. All figures exclude external grading. Cost per point uses the unrounded estimate and displayed score. A dash means no points or unavailable data.</p>
+          <p class="bench-footer">Time (h:mm:ss) covers the full run. Token counts and estimated cost at API rates (USD) include all model calls during the run. Independent grading is separate. Cost per point uses the unrounded estimate and displayed score. A dash means no points or unavailable data.</p>
         </div>
       </div>
     </section>
@@ -479,13 +479,14 @@
     <button class="icon-button close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="/icons/ui.svg#x"></use></svg></button>
     <h2 id="method-title">How we measure</h2>
     <div class="reading" tabindex="0" role="region" aria-label="Scoring method">
-      <h3>Same starting point</h3>
-      <p>Each matched comparison uses the same task, starter files, model and reasoning effort, including any delegated calls.</p>
-      <h3>What reviewers test</h3>
-      <p>Independent reviewers score the best available work out of 500 against the same requirements. They run the software where possible, inspect the submitted tests and try their own cases. For example, can a failed save erase a later edit? Does the software handle ambiguous input safely?</p>
-      <h3>Reading the scores</h3>
-      <p>Each row shows the latest qualifying result for that harness version and model. Historical staging means reviewers graded a saved version from a run that didn’t deliver it. A score measures product quality. Autonomous completion means the harness returned work on its own. Each review also shows whether it applied changes and whether its own checks indicated production readiness. The independent review can find issues those checks missed.</p>
-      <p>A run with no product to assess scores zero. A grading infrastructure failure leaves the result ungraded. A provisional grade has unresolved limitations. A restricted grade covers only part of the task. If score caps apply, the lowest cap sets the maximum.</p>
+      <h3>What the tasks test</h3>
+      <p>Can the software handle ambiguous input, recover from failed operations and preserve earlier work? Each specification tests a different engineering problem. Select its name for the requirements and checks.</p>
+      <h3>Independent checks</h3>
+      <p>Both harnesses get the same task and starter files. Independent reviewers examine the submitted code and tests, run the software where possible and try their own cases. For example, they can delay a failed save to see whether it erases a newer edit.</p>
+      <h3>Points and caps</h3>
+      <p>Each task has a rubric worth 500 points. Reviewers add the points earned across categories. A broken build or a serious functional defect can cap the score. The lowest applicable cap sets the maximum. A run with no product to assess scores zero.</p>
+      <h3>Comparing results</h3>
+      <p>Each row shows the latest valid score out of 500 for that task, harness, model and reasoning effort. To compare harnesses directly, match the model and reasoning effort on the same task.</p>
     </div>
   </dialog>
 
@@ -512,20 +513,12 @@
       <h2 id="score-title"></h2>
     </header>
     <div class="reading" tabindex="0" role="region" aria-label="Review findings">
-      <dl id="score-delivery">
-        <dt>Work assessed</dt><dd id="score-source"></dd>
-        <dt>Autonomous completion</dt><dd id="score-completion"></dd>
-        <dt>Applied to workspace</dt><dd id="score-applied"></dd>
-        <dt>Internal readiness check</dt><dd id="score-readiness"></dd>
-      </dl>
-      <p id="score-cost" hidden></p>
       <h3 id="worked-title">What worked</h3>
       <p id="score-worked"></p>
       <h3 id="missed-title">What fell short</h3>
       <p id="score-missed"></p>
       <section id="score-gallery">
         <h3>Review screenshots</h3>
-        <p id="screen-context"></p>
         <div class="captures">
           <figure>
             <button type="button" class="screenshot" data-open="zoom" data-view="desktop">
@@ -555,7 +548,7 @@
           <h4>Delegates · included in totals</h4>
           <dl></dl>
         </div>
-        <p>Totals include retries and internal reviews. External grading is separate.</p>
+        <p>Totals include all calls during the run. Independent grading is separate.</p>
       </section>
       <p id="score-note"></p>
     </div>

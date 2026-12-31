@@ -16,7 +16,6 @@ test('the token view preserves every score and its own full-run counts', async (
   const rows = development.flatMap(t => t.results)
   for (const [i, r] of rows.entries()) {
     const row = page.locator('.runs tbody tr').nth(i)
-    if (r.score === null) continue
     if (!r.usage) {
       await expect(row.locator('.input, .cached, .output')).toHaveText(['—', '—', '—'])
       await row.locator('.score').press('Enter')
@@ -52,7 +51,8 @@ test('the token view preserves every score and its own full-run counts', async (
   await quality.press('Enter')
   await expect(page.locator('.runs .input').first()).toBeHidden()
   await page.locator('.score').first().click()
-  await expect(dialog.locator('.reading > :first-child')).toHaveId('score-delivery')
+  await expect(dialog.locator('.reading > :first-child')).toHaveId('worked-title')
+  await expect(dialog.locator('.reading > h3:visible').first()).toBeInViewport()
 })
 
 test('both comparison views fit a phone, tablet and desktop', async ({ browser }) => {

@@ -14,19 +14,15 @@ function pointRow(label, value, total) {
   const name = document.createElement('dt')
   const points = document.createElement('dd')
   name.textContent = label
-  if (value === null) {
-    points.textContent = total + ' unassessed'
-  } else {
-    const meter = document.createElement('span')
-    meter.style.setProperty('--fraction', value / total * 100 + '%')
-    points.append(meter, value + ' / ' + total)
-  }
+  const meter = document.createElement('span')
+  meter.style.setProperty('--fraction', value / total * 100 + '%')
+  points.append(meter, value + ' / ' + total)
   row.append(name, points)
   return row
 }
 
 export function rawScore({ points = [], raw }) {
-  return raw ?? points.reduce((sum, [, value]) => sum + (value ?? 0), 0)
+  return raw ?? points.reduce((sum, [, value]) => sum + value, 0)
 }
 
 function showPoints(review) {
@@ -38,8 +34,7 @@ function showPoints(review) {
   if (!hasMarks) return list.replaceChildren()
   const rows = points.map(([label, value, total]) => pointRow(label, value, total))
   const total = rawScore(review)
-  const partial = points.some(([, value]) => value === null)
-  const summary = pointRow(partial ? 'Observed points' : 'Raw score', total, 500)
+  const summary = pointRow('Raw score', total, 500)
   summary.className = 'subtotal'
   rows.push(summary)
   if (cap != null) rows.push(pointRow('Score cap', cap, 500))
@@ -49,7 +44,6 @@ function showPoints(review) {
 function gallery(name, screens, grade) {
   const section = document.querySelector('#score-gallery')
   section.hidden = !screens
-  showCopy('#screen-context', screens?.context)
   for (const button of section.querySelectorAll('[data-view]')) {
     const view = button.dataset.view
     const caption = screens?.[view]
@@ -72,27 +66,20 @@ function gallery(name, screens, grade) {
 }
 
 export function fillReview(task, result) {
-  const { review, score, status } = result
+  const { review, score } = result
   const { harness, model, effort } = profiles[result.profile]
-  showCopy('#score-profile', [harness, model, effort, status].join(' · '))
+  showCopy('#score-profile', [harness, model, effort].join(' · '))
   const title = document.querySelector('#score-title')
   const mark = document.createElement('span')
   mark.textContent = score + ' / 500'
   title.replaceChildren(task.name, mark)
-  const yesNo = value => value === null ? 'Not recorded' : value ? 'Yes' : 'No'
-  showCopy('#score-source', result.source)
-  showCopy('#score-completion', yesNo(result.autonomous))
-  showCopy('#score-applied', yesNo(result.applied))
-  showCopy('#score-readiness', result.ready === null ? 'No internal assessment' : result.ready ? 'Passed' : 'Not established')
-  showCopy('#score-cost', result.usd === null ? unknownCost : '')
   document.querySelector('#worked-title').hidden = !review.worked
   document.querySelector('#missed-title').hidden = !review.missed
   showCopy('#score-worked', review.worked)
   showCopy('#score-missed', review.missed)
   showPoints(review)
   showUsage(result)
-  const grade = score + '/500' + (status === 'final' ? '' : ' · ' + status)
-  gallery([task.name, harness, model, effort].join(' · '), review.screens, grade)
+  gallery([task.name, harness, model, effort].join(' · '), review.screens, score + '/500')
 }
 
 export function scorePreview() {

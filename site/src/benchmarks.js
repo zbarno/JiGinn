@@ -1,28 +1,34 @@
 import { fillReview, rawScore, scorePreview, unknownCost } from './reviews.js'
-import { costPerPoint, tokenCell } from './usage.js'
+import { costPerPoint, elapsed, tokenCell } from './usage.js'
 import { development, profiles } from './publication.js'
 
-export function elapsed(seconds) {
-  if (seconds === null) return '—'
-  const hours = Math.floor(seconds / 3600)
-  const minutes = Math.floor(seconds / 60) % 60
-  const pad = n => String(n).padStart(2, '0')
-  return hours + ':' + pad(minutes) + ':' + pad(seconds % 60)
-}
+export { elapsed }
 
 function configuration(profile) {
   return profile.model + ' · ' + profile.effort
 }
 
+function measured(tasks) {
+  return tasks.map(task => ({ ...task, results: task.results.filter(r => r.score != null) }))
+    .filter(task => task.results.length)
+}
+
 export function scoreSummary(tasks = development) {
-  const rows = tasks.flatMap(task => task.results).filter(row => row.score !== null)
+  const measuredTasks = measured(tasks)
   const counts = new Map()
-  for (const row of rows) {
+  for (const row of measuredTasks.flatMap(task => task.results)) {
     const { harness } = profiles[row.profile]
     counts.set(harness, (counts.get(harness) || 0) + 1)
   }
   const totals = Array.from(counts, ([name, n]) => n + ' ' + name + (n === 1 ? ' score' : ' scores'))
-  return [tasks.length + (tasks.length === 1 ? ' specification' : ' specifications'), ...totals].join(' · ')
+  const n = measuredTasks.length
+  return [n + (n === 1 ? ' specification' : ' specifications'), ...totals].join(' · ')
+}
+
+function hasMatch(task) {
+  const candidates = task.results.map(row => profiles[row.profile])
+  return candidates.some(a => a.harness === 'JiGinn' && candidates.some(b =>
+    b.harness === 'Codex' && a.model === b.model && a.effort === b.effort))
 }
 
 function element(tag, text) {
@@ -33,10 +39,6 @@ function element(tag, text) {
 
 function scoreCell(result, name, id, task) {
   const cell = element('td')
-  if (result.score === null) {
-    cell.append(element('small', 'Ungraded'))
-    return cell
-  }
   const score = element('button')
   score.append(element('span', result.score))
   score.className = 'score'
@@ -50,17 +52,16 @@ function scoreCell(result, name, id, task) {
   // A scrollable preview must not take focus from the score during Tab navigation.
   tip.tabIndex = -1
   tip.hidden = true
-  const { worked, missed, screens, points, cap } = result.review
+  const { worked, missed, screens, cap } = result.review
   const heading = element('header')
   heading.append(element('span', name), element('b', result.score + ' / 500'))
   tip.append(heading)
   const total = rawScore(result.review)
-  if (points && cap < total) tip.append(element('p', 'The cap reduced the score from ' + total + ' to ' + cap + '.'))
+  if (cap != null && cap < total) tip.append(element('p', 'The cap reduced the score from ' + total + ' to ' + cap + '.'))
   if (worked) tip.append(element('strong', 'What worked'), element('p', worked))
   if (missed) tip.append(element('strong', 'What fell short'), element('p', missed))
   if (result.usd === null) tip.append(element('p', unknownCost))
-  const qualification = result.status === 'final' ? result.source : result.source + ' · ' + result.status
-  tip.append(element('small', qualification + (screens ? ' · Select for review and screenshots' : ' · Select for full review')))
+  tip.append(element('small', screens ? 'Select for review and screenshots' : 'Select for full review'))
   score.setAttribute('aria-describedby', tip.id)
   cell.append(score, tip)
   return cell
@@ -85,7 +86,7 @@ function measurements(result) {
   return cells
 }
 
-function specGroup(task, index, showModel) {
+function specGroup(task, index) {
   const group = element('tbody')
   const spec = element('th')
   spec.scope = 'rowgroup'
@@ -97,26 +98,16 @@ function specGroup(task, index, showModel) {
     const profile = profiles[result.profile]
     const row = group.insertRow()
     row.dataset.harness = profile.harness
-    row.dataset.status = result.status
     if (group.rows.length === 1) row.append(spec)
     const label = element('th')
     label.className = 'harness'
     label.scope = 'row'
     label.append(element('strong', profile.harness))
-    if (showModel) {
-      const settings = element('small')
-      settings.className = 'profile'
-      settings.append(element('span', profile.model), element('span', ' · '), profile.effort)
-      label.append(settings)
-    }
-    const tags = result.source === 'Submitted product' ? [] : [result.source]
-    if (['provisional', 'restricted'].includes(result.status)) tags.push(result.status)
-    for (const tag of tags) {
-      const badge = element('small', tag[0].toUpperCase() + tag.slice(1))
-      badge.className = 'grade'
-      label.append(badge)
-    }
-    const name = [task.name, profile.harness, showModel && configuration(profile)].filter(Boolean).join(' · ')
+    const settings = element('small')
+    settings.className = 'profile'
+    settings.append(element('span', profile.model), element('span', ' · '), profile.effort)
+    label.append(settings)
+    const name = [task.name, profile.harness, configuration(profile)].join(' · ')
     row.append(label, scoreCell(result, name, index + '-' + result.profile, task),
       ...measurements(result))
   }
@@ -140,14 +131,16 @@ function specButton(task) {
 }
 
 export function initBenchmarks() {
-  const models = new Set(development.flatMap(task => task.results.map(r => configuration(profiles[r.profile]))))
+  const tasks = measured(development)
+  const models = new Set(tasks.flatMap(task => task.results.map(r => configuration(profiles[r.profile]))))
+  const matches = tasks.filter(hasMatch).length
   document.querySelector('#bench-match').textContent = models.size === 1 ? 'Same model.' : 'Same task.'
-  document.querySelector('#study-model').textContent = models.size === 1
-    ? [...models][0] + ' reasoning effort · Scores out of 500'
-    : 'Compare rows with the same model and reasoning effort · Scores out of 500'
+  document.querySelector('#study-model').textContent = matches
+    ? 'Same model and reasoning effort on ' + matches + ' of ' + tasks.length + ' specifications · Scores out of 500'
+    : 'Scores out of 500 · No matched comparisons yet'
   document.querySelector('#study-scope').textContent = scoreSummary()
   const table = document.querySelector('.runs')
-  table.append(...development.map((task, i) => specGroup(task, i, models.size > 1)))
+  table.append(...tasks.map(specGroup))
   const buttons = document.querySelectorAll('.bench-switch button')
   for (const button of buttons) {
     button.addEventListener('click', () => {
